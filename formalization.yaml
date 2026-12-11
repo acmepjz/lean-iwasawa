@@ -129,7 +129,7 @@ automation:
         Z_p-extension structure, and recover the original layers without
         adding hypotheses or axioms.
     - method: "agent"
-      models: "DeepSeek-V4.1-Flash"
+      models: ["DeepSeek-V4.1-Flash"]
       framework: "pi"
       tool_setup: >-
         Fix compile warnings of root package 'Iwasawalib'.

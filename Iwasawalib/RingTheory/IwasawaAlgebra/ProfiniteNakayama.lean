@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.Nakayama
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.Topology.Separation.Profinite
+public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Algebra.ClopenNhdofOne
 
 @[expose] public section

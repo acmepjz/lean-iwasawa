@@ -9,7 +9,8 @@ public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.FieldTheory.PrimitiveElement
 public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.NumberTheory.RamificationInertia.Galois
-public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
 
 @[expose] public section
 

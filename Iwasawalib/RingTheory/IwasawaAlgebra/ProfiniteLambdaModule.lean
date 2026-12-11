@@ -8,7 +8,7 @@ public import Iwasawalib.RingTheory.IwasawaAlgebra.LambdaTopology
 public import Iwasawalib.RingTheory.IwasawaAlgebra.ProfiniteModule
 public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 public import Mathlib.Topology.Algebra.ClopenNhdofOne
-public import Mathlib.Topology.Separation.Profinite
+public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UniformSpace.Compact
 public import Mathlib.RingTheory.PowerSeries.Trunc
 public import Mathlib.Topology.Algebra.InfiniteSum.Module

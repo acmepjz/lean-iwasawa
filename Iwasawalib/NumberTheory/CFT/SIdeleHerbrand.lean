@@ -498,7 +498,7 @@ theorem herbrand_sIdele_eq_prod_local [IsGalois K L] [Fintype S]
     (τ₁ : ∀ v : InfinitePlace K, MulAction.stabilizer (L ≃ₐ[K] L) (w₁ v))
     (hτ₁ : ∀ (v : InfinitePlace K) (d : MulAction.stabilizer (L ≃ₐ[K] L) (w₁ v)),
       ∃ m : ℕ, (τ₁ v) ^ m = d)
-    (w₂ : ∀ v : S, HeightOneSpectrum (𝓞 L))
+    (w₂ : ∀ _v : S, HeightOneSpectrum (𝓞 L))
     (hw₂ : ∀ v : S, w₂ v ∈ placesOver K L (v : HeightOneSpectrum (𝓞 K)))
     [∀ v : S, Fintype (decompositionGroup K L (w₂ v))]
     (τ₂ : ∀ v : S, decompositionGroup K L (w₂ v))

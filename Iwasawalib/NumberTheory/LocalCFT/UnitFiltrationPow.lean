@@ -388,7 +388,7 @@ def IsPowData.powHom (hd : IsPowData F n m δ) {k : ℕ} (hk : m ≤ k) :
     unitFiltration (F := F) k →* unitFiltration (F := F) (k + δ) where
   toFun u := ⟨(u : (integers (F := F))ˣ) ^ n, hd.pow_mem hk u.2⟩
   map_one' := Subtype.ext (one_pow n)
-  map_mul' u v := Subtype.ext (mul_pow _ _ n)
+  map_mul' _u _v := Subtype.ext (mul_pow _ _ n)
 
 @[simp] theorem IsPowData.coe_powHom (hd : IsPowData F n m δ) {k : ℕ} (hk : m ≤ k)
     (u : unitFiltration (F := F) k) :

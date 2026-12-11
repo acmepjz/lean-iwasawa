@@ -161,7 +161,7 @@ instance localProductIntegerUnitsMulDistribMulAction (v : HeightOneSpectrum (�
   one_smul x := Subtype.ext (one_smul _ (x : (LocalProduct K L v)ˣ))
   mul_smul σ τ x := Subtype.ext (mul_smul σ τ (x : (LocalProduct K L v)ˣ))
   smul_one σ := Subtype.ext (smul_one σ)
-  smul_mul σ x y := Subtype.ext (smul_mul' σ (x : (LocalProduct K L v)ˣ) _)
+  smul_mul σ x _y := Subtype.ext (smul_mul' σ (x : (LocalProduct K L v)ˣ) _)
 
 variable {K L}
 
@@ -183,7 +183,7 @@ instance finiteSIdeleMulDistribMulAction (S : Set (HeightOneSpectrum (𝓞 K))) 
   one_smul u := Subtype.ext (one_smul _ (u : (FiniteAdeleRing (𝓞 L) L)ˣ))
   mul_smul σ τ u := Subtype.ext (mul_smul σ τ (u : (FiniteAdeleRing (𝓞 L) L)ˣ))
   smul_one σ := Subtype.ext (smul_one σ)
-  smul_mul σ u w := Subtype.ext (smul_mul' σ (u : (FiniteAdeleRing (𝓞 L) L)ˣ) _)
+  smul_mul σ u _w := Subtype.ext (smul_mul' σ (u : (FiniteAdeleRing (𝓞 L) L)ˣ) _)
 
 variable {K L}
 

@@ -259,7 +259,7 @@ theorem powIndex_integers_units [Finite (ResidueField (integers (F := F)))]
 
 /-- **`v n = exp (-(a e))`** for `n = p^a · s` with `p ∤ s`: the factor `q^{a e}` of
 `LocalCFT.powIndex_integers_units` is exactly `|n|_F^{-1}`. -/
-theorem valued_natCast_eq_of_factorization (hp : p.Prime) (he : 1 ≤ e)
+theorem valued_natCast_eq_of_factorization (_hp : p.Prime) (he : 1 ≤ e)
     (hpv : (Valued.v ((p : F)) : ℤᵐ⁰) = exp (-(e : ℤ))) (hs : Nat.Coprime s p) :
     (Valued.v (((p ^ a * s : ℕ) : F)) : ℤᵐ⁰) = exp (-((a * e : ℕ) : ℤ)) := by
   push_cast

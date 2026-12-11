@@ -208,7 +208,7 @@ theorem localProductIntegerUnitsEquivPiUnits_smul (v : HeightOneSpectrum (𝓞 K
     (σ : L ≃ₐ[K] L) (x : localProductIntegerUnits K L v) :
     localProductIntegerUnitsEquivPiUnits K L v (σ • x)
       = σ • localProductIntegerUnitsEquivPiUnits K L v x :=
-  Units.ext (funext fun w ↦ Subtype.ext rfl)
+  Units.ext (funext fun _w ↦ Subtype.ext rfl)
 
 end NumberField
 

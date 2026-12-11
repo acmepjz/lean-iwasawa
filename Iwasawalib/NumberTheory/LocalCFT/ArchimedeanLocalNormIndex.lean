@@ -254,7 +254,7 @@ theorem herbrand_completion_units_eq_one_of_isUnramified
 
 /-- **`h(D_w, L_wˣ) = 1` at a real place of `K` that stays real in `L`.** -/
 theorem herbrand_completion_units_eq_one_of_isReal
-    [Fintype (MulAction.stabilizer (L ≃ₐ[K] L) w)] (hv : v.IsReal) (hw : w.IsReal)
+    [Fintype (MulAction.stabilizer (L ≃ₐ[K] L) w)] (_hv : v.IsReal) (hw : w.IsReal)
     (σ : MulAction.stabilizer (L ≃ₐ[K] L) w) :
     CyclicTate.herbrand (MulAction.stabilizer (L ≃ₐ[K] L) w)
       (Additive (w.Completion)ˣ) σ = 1 :=

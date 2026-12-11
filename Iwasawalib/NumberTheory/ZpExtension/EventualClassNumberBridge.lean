@@ -145,7 +145,7 @@ In particular it has no fixed-`gamma` tail hypothesis `(gamma - 1) Xinf <= Y_n`
 theorem multiplicity_classNumber_Kn_eq₁_of_eventual_Yn_data
     [Unique ι]
     (γ : H.GG ⧸ H.Xinf)
-    (hγ : Dense (Subgroup.zpowers γ : Set (H.GG ⧸ H.Xinf)))
+    (_hγ : Dense (Subgroup.zpowers γ : Set (H.GG ⧸ H.Xinf)))
     (e : ℕ) (a : Finset (Additive ↑H.Xinf))
     (hgen : letI := H.XinfZpModule
       letI := H.XinfLambdaModule γ

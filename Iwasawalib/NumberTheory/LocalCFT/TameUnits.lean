@@ -224,7 +224,7 @@ instance unitFiltrationMulDistribMulAction [IsIsometricSMul F G] (n : ℕ) :
   one_smul u := Subtype.ext (one_smul G (u : (integers (F := F))ˣ))
   mul_smul g g' u := Subtype.ext (mul_smul g g' (u : (integers (F := F))ˣ))
   smul_one g := Subtype.ext (smul_one g)
-  smul_mul g u u' := Subtype.ext (smul_mul' g (u : (integers (F := F))ˣ) _)
+  smul_mul g u _u' := Subtype.ext (smul_mul' g (u : (integers (F := F))ˣ) _)
 
 @[simp] theorem coe_smul_unitFiltration [IsIsometricSMul F G] {n : ℕ} (g : G)
     (u : unitFiltration (F := F) n) :

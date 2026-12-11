@@ -54,7 +54,7 @@ instance isUnramifiedEverywhere_Ln'In (n : ℕ) :
 `Gal(L∞/K∞)`. -/
 theorem inertiaSubgroup_Linf_eq_bot (w : AbsoluteValue ↥H.Linf ℝ) :
     w.inertiaSubgroup Kinf = ⊥ :=
-  AbsoluteValue.inertiaSubgroup_eq_bot_of_iSup_eq_top H.Ln'In H.iSup_Ln'In w fun n ↦
+  AbsoluteValue.inertiaSubgroup_eq_bot_of_iSup_eq_top H.Ln'In H.iSup_Ln'In w fun _n ↦
     AbsoluteValue.inertiaSubgroup_eq_bot_of_isUnramifiedEverywhere Kinf _
 
 /-! ### The same, inside `L∞ / K` -/

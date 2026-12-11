@@ -80,7 +80,7 @@ theorem exists_isOpen_isClosed_submodule_subset {U : Set Z} (hU : U ∈ 𝓝 (0 
 /-- An infinite sum of elements of a closed submodule lies in that submodule. -/
 theorem mem_of_hasSum_mem {ι : Type*} (V : Submodule ℤ_[p] Z) (hV : IsClosed (V : Set Z))
     {f : ι → Z} {a : Z} (hf : HasSum f a) (hmem : ∀ i, f i ∈ V) : a ∈ V :=
-  hV.mem_of_tendsto hf (Filter.Eventually.of_forall fun s ↦ Submodule.sum_mem _ fun i _ ↦ hmem i)
+  hV.mem_of_tendsto hf (Filter.Eventually.of_forall fun _s ↦ Submodule.sum_mem _ fun i _ ↦ hmem i)
 
 end Basis
 
@@ -158,7 +158,7 @@ theorem lsmul_smul_right (hd : IsUnifTopNilpotent d) (f : ℤ_[p]⟦X⟧) (a : �
     rw [map_smul, smul_comm]
   exact h.tsum_eq
 
-theorem lsmul_monomial (hd : IsUnifTopNilpotent d) (n : ℕ) (a : ℤ_[p]) (z : Z) :
+theorem lsmul_monomial (_hd : IsUnifTopNilpotent d) (n : ℕ) (a : ℤ_[p]) (z : Z) :
     lsmul d ((Polynomial.monomial n a : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) z = a • ((d ^ n) z) := by
   have hfun : (fun i : ℕ ↦ (coeff i ((Polynomial.monomial n a : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧))
       • ((d ^ i) z)) = fun i : ℕ ↦ if i = n then a • ((d ^ n) z) else 0 := by

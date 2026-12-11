@@ -207,10 +207,10 @@ omit [MulSemiringAction G (integers (F := F))] in
 include hG hcompat in
 /-- **The kernel of the order map on `Ĥ⁰(G, Fˣ)` is the image of `Ĥ⁰(G, 𝒪ˣ)`.**  One inclusion
 is that units of `𝒪` have order zero; the other divides off a norm to reduce to order zero. -/
-theorem ker_tateOrd (hn : Nat.card G ≠ 0)
+theorem ker_tateOrd (_hn : Nat.card G ≠ 0)
     (hsurj : ∀ m : ℤ, ∃ y : Additive Fˣ, ordHom y = m) (σ : G) :
     (tateOrd hG σ).ker = (tateH0Map (unitsInclusion hcompat) σ).range := by
-  haveI : NeZero (Nat.card G) := NeZero.mk hn
+  haveI : NeZero (Nat.card G) := NeZero.mk _hn
   apply le_antisymm
   · intro t ht
     obtain ⟨x, hx, rfl⟩ := TateH0.mk_surjective t

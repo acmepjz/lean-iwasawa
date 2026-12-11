@@ -103,10 +103,10 @@ def sUnitToSIdele :
   toFun x := Additive.ofMul ⟨IdeleGroup.principalEmbedding (𝓞 L) L
       ((Additive.toMul x : SUnitGroup K L S) : Lˣ),
     (IdeleGroup.principalEmbedding_mem_sIdeleSubgroup_iff _).2 (Additive.toMul x).2⟩
-  map_smul' σ x := congrArg Additive.ofMul (Subtype.ext
+  map_smul' σ _x := congrArg Additive.ofMul (Subtype.ext
     (galIdeleAut_principalEmbedding σ _).symm)
   map_zero' := congrArg Additive.ofMul (Subtype.ext (map_one _))
-  map_add' x y := congrArg Additive.ofMul (Subtype.ext (map_mul _ _ _))
+  map_add' _x _y := congrArg Additive.ofMul (Subtype.ext (map_mul _ _ _))
 
 omit [NumberField K] [Fintype (placesOverSet K L S)] in
 @[simp]
@@ -123,9 +123,9 @@ def sIdeleToIdeleClass :
   toFun u := Additive.ofMul (IdeleClassGroup.mk (𝓞 L) L
     ((Additive.toMul u : IdeleGroup.sIdeleSubgroup L (placesOverSet K L S))
       : IdeleGroup (𝓞 L) L))
-  map_smul' σ u := congrArg Additive.ofMul (galIdeleClassAut_mk σ _).symm
+  map_smul' σ _u := congrArg Additive.ofMul (galIdeleClassAut_mk σ _).symm
   map_zero' := congrArg Additive.ofMul (map_one _)
-  map_add' u v := congrArg Additive.ofMul (map_mul _ _ _)
+  map_add' _u _v := congrArg Additive.ofMul (map_mul _ _ _)
 
 omit [NumberField K] [Fintype (placesOverSet K L S)] in
 @[simp]

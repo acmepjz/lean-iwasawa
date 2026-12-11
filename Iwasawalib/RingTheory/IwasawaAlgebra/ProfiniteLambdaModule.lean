@@ -54,7 +54,7 @@ instance NonarchimedeanAddGroup.of_profinite {Z : Type*} [AddCommGroup Z] [Unifo
     NonarchimedeanAddGroup Z where
   is_nonarchimedean U hU := by
     obtain ⟨O, hOU, hOopen, hO0⟩ := mem_nhds_iff.1 hU
-    obtain ⟨W, hWclopen, hW0, hWO⟩ := compact_exists_isClopen_in_isOpen hOopen hO0
+    obtain ⟨W, hWclopen, hW0, hWO⟩ := exists_isClopen_mem_of_isOpen hOopen hO0
     obtain ⟨H, hH⟩ :=
       IsTopologicalAddGroup.exist_openAddSubgroup_sub_clopen_nhds_of_zero hWclopen hW0
     exact ⟨H, hH.trans (hWO.trans hOU)⟩
@@ -211,7 +211,7 @@ theorem continuous_lsmul_left (hd : IsUnifTopNilpotent d) (z : Z) :
     (Finset.range N).finite_toSet.isOpen_biInter fun i _ ↦
       (hopen i).preimage (WithPiTopology.continuous_coeff ℤ_[p] i)
   have hW0 : (0 : ℤ_[p]⟦X⟧) ∈ W := by
-    simp only [hW, Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [hW, Set.mem_iInter, Set.mem_preimage, Set.mem_ofPred_eq]
     intro i _
     simpa using V.zero_mem
   rw [Filter.mem_map]
@@ -219,7 +219,7 @@ theorem continuous_lsmul_left (hd : IsUnifTopNilpotent d) (z : Z) :
   show lsmul d f z ∈ U
   refine hVU (mem_of_hasSum_mem V hVclosed (hasSum_lsmul hd f z) fun i ↦ ?_)
   by_cases hi : i < N
-  · simp only [hW, Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq] at hf
+  · simp only [hW, Set.mem_iInter, Set.mem_preimage, Set.mem_ofPred_eq] at hf
     exact hf i (Finset.mem_range.2 hi)
   · exact V.smul_mem _ (hN i (not_lt.1 hi) z)
 
@@ -270,12 +270,12 @@ theorem lsmul_mul_X_pow (hd : IsUnifTopNilpotent d) (f : ℤ_[p]⟦X⟧) (n : �
     have hin : i < n := by
       by_contra h
       exact hi ⟨i - n, by show i - n + n = i; omega⟩
-    rw [PowerSeries.coeff_mul_X_pow', if_neg (by omega)]
+    rw [PowerSeries.coeff_mul_X_pow', ite_eq_right (by omega)]
     simp
   have hcomp : (fun j : ℕ ↦ (coeff (j + n) (f * X ^ n)) • ((d ^ (j + n)) z))
       = fun j : ℕ ↦ (coeff j f) • ((d ^ j) ((d ^ n) z)) := by
     funext j
-    rw [PowerSeries.coeff_mul_X_pow' , if_pos (by omega),
+    rw [PowerSeries.coeff_mul_X_pow' , ite_eq_left (by omega),
       show j + n - n = j by omega, pow_add, Module.End.mul_apply]
   have h : HasSum (fun i : ℕ ↦ (coeff i (f * X ^ n)) • ((d ^ i) z))
       (lsmul d f ((d ^ n) z)) := by
@@ -415,7 +415,7 @@ theorem continuous_lsmul_uncurry (hd : IsUnifTopNilpotent d) (hdc : Continuous d
   refine Filter.mem_of_superset (prod_mem_nhds hS hT) ?_
   rintro ⟨f, w⟩ ⟨hf, hw⟩
   simp only [Set.mem_preimage] at hf
-  simp only [Set.mem_setOf_eq] at hw
+  simp only [Set.mem_ofPred_eq] at hw
   show lsmul d f w ∈ U
   have hsum : lsmul d f w = lsmul d f₀ w₀ +
       ((lsmul d f₀ w - lsmul d f₀ w₀) + lsmul d (f - f₀) w) := by

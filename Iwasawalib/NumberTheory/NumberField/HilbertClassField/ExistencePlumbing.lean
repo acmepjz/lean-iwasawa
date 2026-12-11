@@ -67,7 +67,7 @@ noncomputable def EmbeddedFiniteUnramifiedAbelianModel.layerInMaximal
     le_maximalUnramifiedAbelianExtension F Ω model.field
   let E : IntermediateField F (maximalUnramifiedAbelianExtension F Ω) :=
     IntermediateField.restrict hE0
-  let e1 : model.field ≃ₐ[F] E := IntermediateField.restrict_algEquiv hE0
+  let e1 : model.field ≃ₐ[F] E := IntermediateField.restrictAlgEquiv hE0
   let eLE : L ≃ₐ[F] E := model.equiv.trans e1
   letI : IsAbelianGalois F E := IsAbelianGalois.of_algEquiv e1
   letI : NumberField.IsUnramifiedEverywhere F E :=

@@ -83,8 +83,8 @@ theorem le_lift_maximalAbelianExtension_iff (L E : IntermediateField F K) :
     E ≤ lift (maximalAbelianExtension F L) ↔ E ≤ L ∧ IsAbelianGalois F E := by
   refine ⟨fun h ↦ ⟨h.trans (lift_le _), ?_⟩, fun ⟨h1, h2⟩ ↦ ?_⟩
   · have := IsAbelianGalois.of_algEquiv (liftAlgEquiv (maximalAbelianExtension F L))
-    exact .of_algEquiv (restrict_algEquiv h).symm
-  · have := IsAbelianGalois.of_algEquiv (restrict_algEquiv h1)
+    exact .of_algEquiv (restrictAlgEquiv h).symm
+  · have := IsAbelianGalois.of_algEquiv (restrictAlgEquiv h1)
     have := le_maximalAbelianExtension (restrict h1)
     intro x h
     have := @this ⟨x, h1 h⟩ ((mem_restrict h1 _).2 h)
@@ -184,7 +184,7 @@ theorem isGalois_maximalAbelianExtension_of_isGalois
   intro σ
   let σH := ((restrictScalars F H).map σ.toAlgHom).toSubfield.toIntermediateField
       fun (x : K) ↦ by
-    simp only [toSubfield_map, AlgHomClass.toRingHom_toAlgHom, restrictScalars_toSubfield,
+    simp only [toSubfield_map, AlgHomClass.toRingHom_ofClass, restrictScalars_toSubfield,
       Subfield.mem_map, mem_toSubfield, RingHom.coe_coe]
     use algebraMap K L (σ.symm.restrictNormal K x), algebraMap_mem ..
     simp
@@ -236,7 +236,7 @@ theorem maximalAbelianSExtension_eq_sSup_finiteDimensional :
   rw [E.eq_sSup_of_isGalois_of_isSExtension S]
   refine sSup_le fun E' ⟨h, h1, h2, h3⟩ ↦ le_sSup ⟨h1, ?_, h3⟩
   have := IsAbelianGalois.tower_bot F (restrict h) E
-  exact .of_algEquiv (restrict_algEquiv h).symm
+  exact .of_algEquiv (restrictAlgEquiv h).symm
 
 variable {F K} in
 theorem le_maximalAbelianSExtension (E : IntermediateField F K) [IsAbelianGalois F E]
@@ -256,7 +256,7 @@ theorem le_maximalAbelianSExtension_iff (E : IntermediateField F K) :
   refine ⟨fun h ↦ ?_, fun ⟨_, _⟩ ↦ E.le_maximalAbelianSExtension S⟩
   have := IsAbelianGalois.tower_bot F (restrict h) (maximalAbelianSExtension F K S)
   have := IsSExtension.tower_bot F (restrict h) S (maximalAbelianSExtension F K S)
-  exact ⟨.of_algEquiv (restrict_algEquiv h).symm, .of_algEquiv S (restrict_algEquiv h).symm⟩
+  exact ⟨.of_algEquiv (restrictAlgEquiv h).symm, .of_algEquiv S (restrictAlgEquiv h).symm⟩
 
 variable {F K S} in
 theorem maximalAbelianSExtension_le_iff (E : IntermediateField F K) :
@@ -269,8 +269,8 @@ theorem maximalAbelianSExtension_le_iff (E : IntermediateField F K) :
 variable {F K} in
 theorem le_lift_maximalAbelianSExtension {L E : IntermediateField F K} (h : E ≤ L)
     [IsAbelianGalois F E] [IsSExtension F E S] : E ≤ lift (maximalAbelianSExtension F L S) := by
-  have := IsAbelianGalois.of_algEquiv (restrict_algEquiv h)
-  have := IsSExtension.of_algEquiv S (restrict_algEquiv h)
+  have := IsAbelianGalois.of_algEquiv (restrictAlgEquiv h)
+  have := IsSExtension.of_algEquiv S (restrictAlgEquiv h)
   have := le_maximalAbelianSExtension S (restrict h)
   intro x h'
   have := @this ⟨x, h h'⟩ ((mem_restrict h _).2 h')
@@ -285,7 +285,7 @@ theorem le_lift_maximalAbelianSExtension_iff (L E : IntermediateField F K) :
   have := IsSExtension.tower_bot F (restrict h) S (lift (maximalAbelianSExtension F L S))
   have := IsAbelianGalois.of_algEquiv (liftAlgEquiv (maximalAbelianSExtension F L S))
   have := IsAbelianGalois.tower_bot F (restrict h) (lift (maximalAbelianSExtension F L S))
-  exact ⟨.of_algEquiv (restrict_algEquiv h).symm, .of_algEquiv S (restrict_algEquiv h).symm⟩
+  exact ⟨.of_algEquiv (restrictAlgEquiv h).symm, .of_algEquiv S (restrictAlgEquiv h).symm⟩
 
 variable {F K S} in
 theorem lift_maximalAbelianSExtension_le_iff (L E : IntermediateField F K) :
@@ -311,7 +311,7 @@ theorem lift_maximalAbelianSExtension_eq_sSup_finiteDimensional (L : Intermediat
   rw [E.eq_sSup_of_isGalois_of_isSExtension S]
   refine sSup_le fun _ ⟨h1, h2, _, h4⟩ ↦ le_sSup ⟨h1.trans h, h2, ?_, h4⟩
   have := IsAbelianGalois.tower_bot F (restrict h1) E
-  exact .of_algEquiv (restrict_algEquiv h1).symm
+  exact .of_algEquiv (restrictAlgEquiv h1).symm
 
 theorem maximalAbelianSExtension_le_maximalAbelianExtension :
     maximalAbelianSExtension F K S ≤ maximalAbelianExtension F K := lift_le ..

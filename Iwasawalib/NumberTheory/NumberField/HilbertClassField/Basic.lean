@@ -71,7 +71,7 @@ theorem AbsoluteValue.isUnramified_iSup {F K : Type*} [Field F] [Field K] [Algeb
       rw [AbsoluteValue.liesOver_iff]
       ext t
       rw [AbsoluteValue.comp_apply, AbsoluteValue.comp_apply, halg]
-      exact congr($(AbsoluteValue.LiesOver.comp_eq w u) _)
+      exact congr($(AbsoluteValue.LiesOver.under_eq w u) _)
     have h2 := (AbsoluteValue.isUnramified_spec F _ w).1 (H i)
     rw [AbsoluteValue.IsUnramifiedOfIsScalarTower,
       IntermediateField.range_restrictRestrictAlgEquivMapHom_eq_fixingSubgroup] at h2
@@ -269,7 +269,7 @@ instance isUnramifiedOutside_maximalExtensionUnramifiedOutside (L : Type*) [Fiel
       (IntermediateField.inclusion_injective (hle i))).LiesOver v := by
     rw [AbsoluteValue.liesOver_iff]
     ext t
-    have := congr($(AbsoluteValue.LiesOver.comp_eq u v) t)
+    have := congr($(AbsoluteValue.LiesOver.under_eq u v) t)
     simpa [AbsoluteValue.comp_apply, AbsoluteValue.under] using this
   exact IsUnramifiedOutside.isUnramifiedIn F (i : IntermediateField F K) F T v hv hv' _ this
 
@@ -352,7 +352,7 @@ theorem isGalois_maximalExtensionUnramifiedOutside_of_isGalois
   intro σ
   let σH := ((restrictScalars F H).map σ.toAlgHom).toSubfield.toIntermediateField
       fun (x : K) ↦ by
-    simp only [toSubfield_map, AlgHomClass.toRingHom_toAlgHom, restrictScalars_toSubfield,
+    simp only [toSubfield_map, AlgHomClass.toRingHom_ofClass, restrictScalars_toSubfield,
       Subfield.mem_map, mem_toSubfield, RingHom.coe_coe]
     use algebraMap K M (σ.symm.restrictNormal K x), _root_.algebraMap_mem ..
     simp

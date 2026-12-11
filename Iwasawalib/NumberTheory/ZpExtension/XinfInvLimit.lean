@@ -71,7 +71,7 @@ theorem monotone_Ln'In : Monotone H.Ln'In := fun m n h x hx ↦
   (H.mem_Ln'In n x).2 (H.monotone_Ln' h ((H.mem_Ln'In m x).1 hx))
 
 instance isGalois_Ln'In (n : ℕ) : IsGalois Kinf ↥(H.Ln'In n) :=
-  (IntermediateField.restrict_algEquiv (H.Ln'_le_Linf n)).transfer_galois.1 inferInstance
+  (IntermediateField.restrictAlgEquiv (H.Ln'_le_Linf n)).transfer_galois.1 inferInstance
 
 /-- The layers exhaust `L∞`. -/
 theorem iSup_Ln'In : ⨆ n, H.Ln'In n = ⊤ := by
@@ -84,7 +84,7 @@ theorem iSup_Ln'In : ⨆ n, H.Ln'In n = ⊤ := by
 
 /-- `Xₙ` computed inside `L∞` is `Xₙ = Gal(K∞Lₙ/K∞)`. -/
 noncomputable def XnMulEquiv (n : ℕ) : Gal(↥(H.Ln'In n)/Kinf) ≃* Gal(↥(H.Ln' n)/Kinf) :=
-  AlgEquiv.autCongr (IntermediateField.restrict_algEquiv (H.Ln'_le_Linf n)).symm
+  AlgEquiv.autCongr (IntermediateField.restrictAlgEquiv (H.Ln'_le_Linf n)).symm
 
 /-! ### `X∞` as an inverse limit -/
 

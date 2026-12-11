@@ -122,7 +122,7 @@ theorem finite_mulSupport_frobAt_zpow (I : FractionalIdeal (𝓞 F)⁰ F) :
       frobAt (K := K) p ^ count F p I).Finite := by
   refine Set.Finite.subset (Filter.eventually_cofinite.1 (finite_factors I)) ?_
   intro p hp
-  simp only [Function.mem_mulSupport, Set.mem_setOf_eq] at hp ⊢
+  simp only [Function.mem_mulSupport, Set.mem_ofPred_eq] at hp ⊢
   intro h
   exact hp (by rw [h, zpow_zero])
 

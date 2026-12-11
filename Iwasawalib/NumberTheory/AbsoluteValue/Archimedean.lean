@@ -194,7 +194,7 @@ theorem isNontrivial_iff_of_liesOver
     {K L : Type*} [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
     (v : AbsoluteValue K ℝ) (w : AbsoluteValue L ℝ) [w.LiesOver v] :
     v.IsNontrivial ↔ w.IsNontrivial := by
-  rw [← LiesOver.comp_eq w v]
+  rw [← LiesOver.under_eq w v]
   refine ⟨w.isNontrivial_of_isNontrivial_comp, fun h ↦ ?_⟩
   contrapose! h
   have hn : IsNonarchimedean w := by
@@ -387,7 +387,7 @@ theorem prime_adic {K : Type*} [Field K] [CharZero K] {v : AbsoluteValue K ℝ}
     (h1 : (v.comp (algebraMap ℚ K).injective).IsNontrivial) (h2 : IsNonarchimedean v) :
     v.adic.Prime := by
   rw [← isNonarchimedean_iff_of_liesOver (v.comp (algebraMap ℚ K).injective) v] at h2
-  rw [adic, dif_pos h1]
+  rw [adic, dite_eq_left h1]
   split_ifs with h3
   · simp [isNonarchimedean_iff_of_equiv h3] at h2
   · exact (Rat.AbsoluteValue.equiv_real_or_padic _ h1).resolve_left h3

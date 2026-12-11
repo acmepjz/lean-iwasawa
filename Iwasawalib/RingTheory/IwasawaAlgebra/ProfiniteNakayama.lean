@@ -52,7 +52,7 @@ of `0`. -/
 theorem exists_isOpen_submodule_subset_of_mem_nhds {U : Set Z} (hU : U ∈ 𝓝 (0 : Z)) :
     ∃ V : Submodule R Z, IsOpen (V : Set Z) ∧ (V : Set Z) ⊆ U := by
   obtain ⟨O, hOU, hOopen, hO0⟩ := mem_nhds_iff.1 hU
-  obtain ⟨W, hWclopen, hW0, hWO⟩ := compact_exists_isClopen_in_isOpen hOopen hO0
+  obtain ⟨W, hWclopen, hW0, hWO⟩ := exists_isClopen_mem_of_isOpen hOopen hO0
   obtain ⟨H, hH⟩ :=
     IsTopologicalAddGroup.exist_openAddSubgroup_sub_clopen_nhds_of_zero hWclopen hW0
   exact ⟨H.toAddSubgroup.moduleCore R, H.toAddSubgroup.isOpen_moduleCore H.isOpen,

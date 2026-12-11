@@ -134,7 +134,7 @@ theorem exists_apply_eq_one_and_forall_apply_le_one (hW : IsNonarchimedean W)
     (fun p : ↥S ↦ if (p : AbsoluteValue N ℝ) = W then 1 else 0) hε0
   have hsW : W (s - 1) < ε := by
     have := hs ⟨W, hWS⟩
-    rwa [if_pos rfl] at this
+    rwa [ite_eq_left rfl] at this
   have hs1 : W s = 1 := by
     have h1 : W (s - 1) < 1 := hsW.trans_le hε1
     have h2 : W s ≤ 1 := by
@@ -152,7 +152,7 @@ theorem exists_apply_eq_one_and_forall_apply_le_one (hW : IsNonarchimedean W)
   have hother : ∀ p : ↥S, (p : AbsoluteValue N ℝ) ≠ W → (p : AbsoluteValue N ℝ) s < ε := by
     intro p hp
     have := hs p
-    rwa [if_neg hp, sub_zero] at this
+    rwa [ite_eq_right hp, sub_zero] at this
   have key : ∀ p : ↥S, (p : AbsoluteValue N ℝ) s ≤ 1 ∧ (p : AbsoluteValue N ℝ) (s * x) ≤ 1 := by
     intro p
     by_cases hp : (p : AbsoluteValue N ℝ) = W
@@ -195,7 +195,7 @@ def galIntegers (hW : IsNonarchimedean W) : Subring N where
   carrier := {y | ∀ ρ : N ≃ₐ[E] N, W (ρ y) ≤ 1}
   mul_mem' {a} {b} ha hb ρ := by
     rw [map_mul, map_mul]
-    exact mul_le_one₀ (ha ρ) (W.nonneg _) (hb ρ)
+    exact (mul_le_of_le_one_left (W.nonneg _) (ha ρ)).trans (hb ρ)
   one_mem' ρ := by simp
   add_mem' {a} {b} ha hb ρ := by
     rw [map_add]
@@ -655,7 +655,7 @@ theorem exists_algHom_residue {w : AbsoluteValue L ℝ} (hw : IsNonarchimedean w
   obtain ⟨ϕ, hϕ⟩ := zorn_le₀ P key
   have hcar : ϕ.carrier = ⊤ := by
     by_contra hne
-    obtain ⟨α, -, hα⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.2 hne)
+    obtain ⟨α, -, hα⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.2 hne)
     haveI hEnormal : Normal F ϕ.carrier := hϕ.1.2.1
     set E := ϕ.carrier with hE
     set tau0 : L →ₐ[F] L := ϕ.emb.liftNormal L with htau0

@@ -354,7 +354,7 @@ theorem continuous_padicSMul_uncurry :
   have h1 : padicSMul q.1 q.2 - padicSMul a₀ q.2 ∈ U := hN q.1 a₀ hq.1 q.2
   have h2 : padicSMul a₀ q.2 - padicSMul a₀ x₀ ∈ U := by
     have h := hq.2
-    rw [Set.mem_setOf_eq, padicSMul_sub_right hA] at h
+    rw [Set.mem_ofPred_eq, padicSMul_sub_right hA] at h
     exact h
   have h3 : padicSMul q.1 q.2 - padicSMul a₀ x₀ ∈ U := by
     have := U.toAddSubgroup.add_mem h1 h2

@@ -79,7 +79,7 @@ theorem mem_idealAX_pow_of_coeff_mem {K : ℕ} {g : A⟦X⟧}
       refine ih fun i hi ↦ ?_
       have : coeff i t = coeff (i + 1) g := by
         have := congr(coeff (i + 1) $ht)
-        rwa [map_sub, coeff_succ_X_mul, coeff_C, if_neg (Nat.succ_ne_zero i), sub_zero,
+        rwa [map_sub, coeff_succ_X_mul, coeff_C, ite_eq_right (Nat.succ_ne_zero i), sub_zero,
           eq_comm] at this
       rw [this]
       have := h (i + 1) (by omega)

@@ -181,7 +181,7 @@ theorem inertiaSubgroup_comp_algEquiv_eq_comap {K' : Type*} [Ring K'] [Algebra F
   · simp only [IsNonarchimedean, comp_apply, RingHom.coe_coe, map_add, le_sup_iff, not_forall,
       not_or, not_le]
     refine ⟨fun ⟨x, y, H⟩ ↦ ⟨f x, f y, ?_⟩, fun ⟨x, y, H⟩ ↦ ⟨f.symm x, f.symm y, ?_⟩⟩ <;> simpa
-  · simp only [comp_apply, RingHom.coe_coe, map_sub, MonoidHom.coe_coe, AlgEquiv.autCongr_apply,
+  · simp only [comp_apply, RingHom.coe_coe, map_sub, MonoidHom.coe_ofClass, AlgEquiv.autCongr_apply,
       AlgEquiv.trans_apply]
     refine ⟨fun H x hx ↦ ?_, fun H x hx ↦ ?_⟩
     · simpa using H (f.symm x) (by simpa)
@@ -202,7 +202,7 @@ theorem inertiaSubgroup_comp_ringEquiv_eq_comap
   · simp only [IsNonarchimedean, comp_apply, RingHom.coe_coe, map_add, le_sup_iff, not_forall,
       not_or, not_le]
     refine ⟨fun ⟨x, y, H⟩ ↦ ⟨g x, g y, ?_⟩, fun ⟨x, y, H⟩ ↦ ⟨g.symm x, g.symm y, ?_⟩⟩ <;> simpa
-  · simp only [comp_apply, RingHom.coe_coe, map_sub, MonoidHom.coe_coe,
+  · simp only [comp_apply, RingHom.coe_coe, map_sub, MonoidHom.coe_ofClass,
       AlgEquiv.autCongrOfSurjective_apply_apply]
     refine ⟨fun H x hx ↦ ?_, fun H x hx ↦ ?_⟩
     · simpa using H (g.symm x) (by simpa)
@@ -214,7 +214,7 @@ theorem inertiaSubgroup_comp_algEquiv_eq_smul (f : K ≃ₐ[F] K) :
       (MulAut.conj f)⁻¹ • v.inertiaSubgroup F := by
   rw [inertiaSubgroup_comp_algEquiv_eq_comap]
   ext σ
-  simp only [Subgroup.mem_comap, MonoidHom.coe_coe, AlgEquiv.autCongr_apply,
+  simp only [Subgroup.mem_comap, MonoidHom.coe_ofClass, AlgEquiv.autCongr_apply,
     Subgroup.mem_pointwise_smul_iff_inv_smul_mem, inv_inv, MulAut.smul_def, MulAut.conj_apply]
   rfl
 

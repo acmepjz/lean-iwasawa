@@ -318,7 +318,7 @@ theorem IntermediateField.eq_sSup_of_isAlgebraic_of_isSExtension (L : Intermedia
     replace hx : F⟮x⟯ ≤ L := by simpa
     refine ⟨hx, adjoin.finiteDimensional halg.isIntegral, ?_⟩
     have := IsSExtension.tower_bot F (restrict hx) S L
-    exact .of_algEquiv S (restrict_algEquiv hx).symm
+    exact .of_algEquiv S (restrictAlgEquiv hx).symm
   · rw [sSup_le_iff]
     exact fun _ h ↦ h.1
 
@@ -441,7 +441,7 @@ theorem le_maximalGaloisSExtension_iff_of_isGalois (E : IntermediateField F K) [
     E ≤ maximalGaloisSExtension F K S ↔ IsSExtension F E S := by
   refine ⟨fun h ↦ ?_, fun _ ↦ E.le_maximalGaloisSExtension S⟩
   have := IsSExtension.tower_bot F (IntermediateField.restrict h) S (maximalGaloisSExtension F K S)
-  exact .of_algEquiv S (IntermediateField.restrict_algEquiv h).symm
+  exact .of_algEquiv S (IntermediateField.restrictAlgEquiv h).symm
 
 variable {F K S} in
 theorem maximalGaloisSExtension_le_iff (E : IntermediateField F K) :
@@ -453,8 +453,8 @@ theorem maximalGaloisSExtension_le_iff (E : IntermediateField F K) :
 variable {F K} in
 theorem le_lift_maximalGaloisSExtension {L E : IntermediateField F K} (h : E ≤ L)
     [IsGalois F E] [IsSExtension F E S] : E ≤ lift (maximalGaloisSExtension F L S) := by
-  have := IsGalois.of_algEquiv (restrict_algEquiv h)
-  have := IsSExtension.of_algEquiv S (restrict_algEquiv h)
+  have := IsGalois.of_algEquiv (restrictAlgEquiv h)
+  have := IsSExtension.of_algEquiv S (restrictAlgEquiv h)
   have := le_maximalGaloisSExtension S (restrict h)
   intro x h'
   have := @this ⟨x, h h'⟩ ((mem_restrict h _).2 h')
@@ -467,7 +467,7 @@ theorem le_lift_maximalGaloisSExtension_iff_of_isGalois
   refine ⟨fun h ↦ ⟨h.trans (lift_le _), ?_⟩, fun ⟨h, _⟩ ↦ le_lift_maximalGaloisSExtension S h⟩
   have := IsSExtension.of_algEquiv S (liftAlgEquiv (maximalGaloisSExtension F L S))
   have := IsSExtension.tower_bot F (restrict h) S (lift (maximalGaloisSExtension F L S))
-  exact .of_algEquiv S (restrict_algEquiv h).symm
+  exact .of_algEquiv S (restrictAlgEquiv h).symm
 
 variable {F K S} in
 theorem lift_maximalGaloisSExtension_le_iff (L E : IntermediateField F K) :
@@ -507,7 +507,7 @@ theorem primeFactors_finrank_subset_of_le_maximalGaloisSExtension
     {E : IntermediateField F K} (h : E ≤ maximalGaloisSExtension F K S) :
     ↑(Module.finrank F E).primeFactors ⊆ S := by
   have := IsSExtension.tower_bot F (restrict h) S (maximalGaloisSExtension F K S)
-  have := IsSExtension.of_algEquiv S (restrict_algEquiv h).symm
+  have := IsSExtension.of_algEquiv S (restrictAlgEquiv h).symm
   exact IsSExtension.primeFactors_subset ..
 
 variable {F K p} in
@@ -515,7 +515,7 @@ theorem exists_finrank_eq_pow_of_le_maximalGaloisSExtension_singleton
     {E : IntermediateField F K} (h : E ≤ maximalGaloisSExtension F K {p}) [FiniteDimensional F E] :
     ∃ n, Module.finrank F E = p ^ n := by
   have := IsSExtension.tower_bot F (restrict h) {p} (maximalGaloisSExtension F K {p})
-  have := IsSExtension.of_algEquiv {p} (restrict_algEquiv h).symm
+  have := IsSExtension.of_algEquiv {p} (restrictAlgEquiv h).symm
   rwa [isSExtension_singleton_iff_of_finiteDimensional] at this
 
 variable {F K S} in
@@ -540,7 +540,7 @@ theorem isGalois_maximalGaloisSExtension_of_isGalois
   intro σ
   let σH := ((restrictScalars F H).map σ.toAlgHom).toSubfield.toIntermediateField
       fun (x : K) ↦ by
-    simp only [toSubfield_map, AlgHomClass.toRingHom_toAlgHom, restrictScalars_toSubfield,
+    simp only [toSubfield_map, AlgHomClass.toRingHom_ofClass, restrictScalars_toSubfield,
       Subfield.mem_map, mem_toSubfield, RingHom.coe_coe]
     use algebraMap K L (σ.symm.restrictNormal K x), algebraMap_mem ..
     simp

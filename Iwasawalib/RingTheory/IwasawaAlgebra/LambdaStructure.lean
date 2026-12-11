@@ -83,7 +83,7 @@ theorem not_p_dvd_of_isDistinguishedAt {F : Polynomial ℤ_[p]}
     PowerSeries.C_dvd_iff] at h
   have h1 := h F.natDegree
   rw [Polynomial.coeff_coe, hF.monic.coeff_natDegree] at h1
-  exact (PadicInt.prime_p (p := p)).not_unit (isUnit_of_dvd_one h1)
+  exact (PadicInt.prime_p (p := p)).not_isUnit (isUnit_of_dvd_one h1)
 
 /-- Existence of the Weierstrass normal form. -/
 theorem exists_isWeierstrassNormalForm {f : ℤ_[p]⟦X⟧} (hf : f ≠ 0) :
@@ -179,7 +179,7 @@ theorem weierstrassData_spec {f : ℤ_[p]⟦X⟧} (hf : f ≠ 0) :
   classical
   have h : ∃ (m : ℕ) (F : Polynomial ℤ_[p]) (u : ℤ_[p]⟦X⟧), IsWeierstrassNormalForm f m F u :=
     exists_isWeierstrassNormalForm hf
-  rw [mu, weierstrassData, dif_pos h]
+  rw [mu, weierstrassData, dite_eq_left h]
   exact ⟨h.choose_spec.choose_spec.choose, h.choose_spec.choose_spec.choose_spec⟩
 
 /-- The `μ`- and `λ`-invariants read off any Weierstrass normal form. -/

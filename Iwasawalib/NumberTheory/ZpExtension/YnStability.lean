@@ -60,7 +60,7 @@ instance isGalois_K_LnInK (n : ℕ) : IsGalois K (H.LnInK n) := by
     rw [H.restrictScalars_Ln'_eq_sup n]
     exact ⟨⟩
   unfold LnInK
-  exact ((IntermediateField.restrict_algEquiv (H.Ln'_le_Linf n)).restrictScalars K).transfer_galois.1 hG
+  exact ((IntermediateField.restrictAlgEquiv (H.Ln'_le_Linf n)).restrictScalars K).transfer_galois.1 hG
 
 /-- S2: the fixing subgroup of `LnInK n`, restricted to `Xinf`, is exactly `YnIn n`. -/
 theorem fixingSubgroup_LnInK_subgroupOf_Xinf_eq_YnIn (n : ℕ) :

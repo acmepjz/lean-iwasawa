@@ -29,7 +29,7 @@ theorem continuous_autCongr
   have := (L.equivMap ϕ.symm.toAlgHom).toLinearEquiv.finiteDimensional
   convert (L.map ϕ.symm.toAlgHom).fixingSubgroup_isOpen
   ext f
-  simp only [MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_comap, MonoidHom.coe_coe, autCongr_apply,
+  simp only [MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_comap, MonoidHom.coe_ofClass, autCongr_apply,
     IntermediateField.mem_fixingSubgroup_iff, trans_apply]
   change _ ↔ ∀ x ∈ (L.map _).toSubalgebra, _
   simp only [IntermediateField.toSubalgebra_map, Subalgebra.mem_map, and_imp, forall_exists_index,
@@ -129,7 +129,7 @@ theorem continuous_autCongrOfSurjective : Continuous (autCongrOfSurjective hsurj
     simpa using this
   convert L'.fixingSubgroup_isOpen
   ext σ
-  simp only [MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_comap, MonoidHom.coe_coe,
+  simp only [MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_comap, MonoidHom.coe_ofClass,
     IntermediateField.mem_fixingSubgroup_iff, autCongrOfSurjective_apply_apply, ϕ]
   change _ ↔ ∀ x ∈ L.toSubfield.map g.symm.toRingHom, _
   simp only [RingEquiv.toRingHom_eq_coe, Subfield.mem_map, Subfield.mem_mk, Subring.mem_mk,

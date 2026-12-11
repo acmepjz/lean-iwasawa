@@ -46,7 +46,7 @@ theorem PrimeSpectrum.localization_comap_range_eq_of_isDomain_of_height_eq_one
       rw [hs hq]; nofun
     have hle' := hs hq ▸ Ideal.height_mono hle
     rcases eq_or_ne p.1.height 1 with hh | hh
-    · have hmem := Ideal.mem_minimalPrimes_of_height_eq hle <| by
+    · have hmem := Ideal.mem_minimalPrimes_of_height_le hle <| by
         rw [hs hq, hh]
       rw [Ideal.minimalPrimes_eq_subsingleton_self, Set.mem_singleton_iff,
         ← PrimeSpectrum.ext_iff] at hmem
@@ -167,7 +167,7 @@ private theorem IsIntegrallyClosed.finite_heightOne_mem {a : A} (ha : a ≠ 0) :
   rintro _ ⟨p, ⟨h1, hmem⟩, rfl⟩
   have hfh : p.asIdeal.FiniteHeight := p.asIdeal.finiteHeight_iff.2 <| Or.inr <| by
     rw [h1]; nofun
-  refine Ideal.mem_minimalPrimes_of_height_eq ((Ideal.span_singleton_le_iff_mem _).2 hmem) ?_
+  refine Ideal.mem_minimalPrimes_of_height_le ((Ideal.span_singleton_le_iff_mem _).2 hmem) ?_
   rw [h1]
   exact Ideal.one_le_height_span_singleton_of_mem_nonZeroDivisors
     (mem_nonZeroDivisors_of_ne_zero ha)
@@ -724,7 +724,7 @@ private theorem exists_isPseudoIsomorphism_of_forall_nonempty_linearEquiv
         rcases eq_or_lt_of_le hle' with h | h
         · exact PrimeSpectrum.ext h
         · exact absurd (Ideal.height_strict_mono_of_isPrime_of_isPrime h) (by rw [h1, h2]; simp)
-      obtain ⟨c, hc1, hc2⟩ := SetLike.not_le_iff_exists.1 hnle
+      obtain ⟨c, hc1, hc2⟩ := IsConcreteLE.not_le_iff_exists.1 hnle
       exact ⟨c, fun _ ↦ ⟨hc1, hc2⟩⟩
     · exact ⟨0, fun h ↦ absurd h hq⟩
   choose cc hcc using hC
@@ -851,7 +851,7 @@ private noncomputable def piSubtypeEquivOfSubsingleton {R : Type*} [CommRing R] 
       · exact @Subsingleton.elim _ (h i hi) _ _,
      fun z ↦ ⟨fun i ↦ if hi : P i then z ⟨i, hi⟩ else 0, by
        funext i
-       simp [dif_pos i.2]⟩⟩
+       simp [dite_eq_left i.2]⟩⟩
 
 /-- **Local structure theorem**: the localization of a finitely generated torsion module at a
 height one prime `q` is a finite product of modules of the form `(A ⧸ q ^ e)_q` with `e > 0`. -/
@@ -1388,7 +1388,7 @@ theorem Module.isPseudoIsomorphic_torsion_prod_quotient
         rcases eq_or_lt_of_le hle' with h | h
         · exact PrimeSpectrum.ext h
         · exact absurd (Ideal.height_strict_mono_of_isPrime_of_isPrime h) (by rw [h1, h2]; simp)
-      obtain ⟨c, hc1, hc2⟩ := SetLike.not_le_iff_exists.1 hnle
+      obtain ⟨c, hc1, hc2⟩ := IsConcreteLE.not_le_iff_exists.1 hnle
       exact ⟨c, fun _ ↦ ⟨hc1, hc2⟩⟩
     · exact ⟨0, fun h ↦ absurd h hq⟩
   choose cc hcc using hC

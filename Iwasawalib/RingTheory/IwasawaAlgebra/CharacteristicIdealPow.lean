@@ -134,7 +134,7 @@ theorem charIdeal_quotient_span_singleton_pow (hq : Prime q)
     have hbase : Module.charIdeal A (A ⧸ (Ideal.span {q} : Ideal A)) = Ideal.span {q} := by
       have := Module.charIdeal_quotient_prime_eq_of_one_le_height
         (⟨Ideal.span {q}, inferInstance⟩ : PrimeSpectrum A) (le_of_eq hqh.symm)
-      rwa [if_pos hqh] at this
+      rwa [ite_eq_left hqh] at this
     rw [(isTorsion_quotient_span_pow hq.ne_zero (c + 1)).charIdeal_eq_mul_of_exact
       (mulQMap q c) (projQMap q c) (mulQMap_injective c hq.ne_zero) (projQMap_surjective q c)
       (exact_mulQMap_projQMap c), ih, hbase, pow_succ]
@@ -144,7 +144,7 @@ theorem charIdeal_quotient_span_pow_of_prime (hq : Prime q) (c : ℕ) :
     Module.charIdeal A (A ⧸ (Ideal.span {q ^ c} : Ideal A)) = Ideal.span {q ^ c} := by
   rw [charIdeal_quotient_span_singleton_pow hq
     (Ideal.height_span_singleton_eq_one_of_mem_nonZeroDivisors
-      (mem_nonZeroDivisors_of_ne_zero hq.ne_zero) hq.not_unit) c,
+      (mem_nonZeroDivisors_of_ne_zero hq.ne_zero) hq.not_isUnit) c,
     Ideal.span_singleton_pow]
 
 end

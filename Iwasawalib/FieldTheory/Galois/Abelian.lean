@@ -59,24 +59,24 @@ intermediate fields of `K / F` which are normal over `F`. -/
 noncomputable def piRestrictNormalHom' (E' : IntermediateField F K) (h : ⨆ i, E i = E') :
     Gal(E'/F) →* ((i : ι) → Gal(E i/F)) :=
   haveI h' (i : ι) : E i ≤ E' := h ▸ le_iSup E i
-  haveI (i : ι) : Normal F (restrict (h' i)) := .of_algEquiv (restrict_algEquiv (h' i))
+  haveI (i : ι) : Normal F (restrict (h' i)) := .of_algEquiv (restrictAlgEquiv (h' i))
   letI f := piRestrictNormalHom fun i ↦ restrict (h' i)
-  letI g := MulEquiv.piCongrRight fun i ↦ (restrict_algEquiv (h' i)).symm.autCongr
+  letI g := MulEquiv.piCongrRight fun i ↦ (restrictAlgEquiv (h' i)).symm.autCongr
   MonoidHom.comp g f
 
 theorem continuous_piRestrictNormalHom' (E' : IntermediateField F K) (h : ⨆ i, E i = E') :
     Continuous (piRestrictNormalHom' E E' h) := by
   have h' (i : ι) : E i ≤ E' := h ▸ le_iSup E i
-  have (i : ι) : Normal F (restrict (h' i)) := .of_algEquiv (restrict_algEquiv (h' i))
+  have (i : ι) : Normal F (restrict (h' i)) := .of_algEquiv (restrictAlgEquiv (h' i))
   let g := Homeomorph.piCongrRight fun i ↦
-    (restrict_algEquiv (h' i)).symm.continuousAutCongr.toHomeomorph
+    (restrictAlgEquiv (h' i)).symm.continuousAutCongr.toHomeomorph
   exact g.continuous.comp (continuous_piRestrictNormalHom fun i ↦ restrict (h' i))
 
 theorem injective_piRestrictNormalHom' (E' : IntermediateField F K) (h : ⨆ i, E i = E') :
     Function.Injective (piRestrictNormalHom' E E' h) := by
   have h' (i : ι) : E i ≤ E' := h ▸ le_iSup E i
-  have (i : ι) : Normal F (restrict (h' i)) := .of_algEquiv (restrict_algEquiv (h' i))
-  simp only [piRestrictNormalHom', MonoidHom.coe_comp, MonoidHom.coe_coe, EquivLike.comp_injective]
+  have (i : ι) : Normal F (restrict (h' i)) := .of_algEquiv (restrictAlgEquiv (h' i))
+  simp only [piRestrictNormalHom', MonoidHom.coe_comp, MonoidHom.coe_ofClass, EquivLike.comp_injective]
   refine injective_piRestrictNormalHom_of_iSup_eq_top _ ?_
   apply_fun _ using lift_injective _
   simp_rw [lift_top, ← h, iSup_eq_adjoin, lift_adjoin, Set.image_iUnion]

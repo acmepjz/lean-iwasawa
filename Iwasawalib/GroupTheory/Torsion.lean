@@ -123,7 +123,7 @@ and its `m`-primary component. -/
       /-- A torsion additive abelian group is canonically isomorphic to the product of its
       prime-to-`m` component and its `m`-primary component. -/]
 noncomputable def CommGroup.equivPrimeToComponentProdPrimaryComponent
-    [CommGroup G] (m : ℕ) (ht : Monoid.IsTorsion G) :
+    [CommGroup G] (m : ℕ) (ht : IsMulTorsion G) :
     G ≃* CommGroup.primeToComponent G m × CommGroup.primaryComponent G m :=
   letI toFun (g : G) : CommGroup.primeToComponent G m × CommGroup.primaryComponent G m := by
     letI n : ℕ := orderOf g
@@ -190,7 +190,7 @@ noncomputable def CommGroup.equivPrimeToComponentProdPrimaryComponent
 
 @[to_additive]
 theorem CommGroup.card_primeToComponent_mul_card_primaryComponent
-    [CommGroup G] (m : ℕ) (ht : Monoid.IsTorsion G) :
+    [CommGroup G] (m : ℕ) (ht : IsMulTorsion G) :
     Nat.card (primeToComponent G m) * Nat.card (primaryComponent G m) = Nat.card G := by
   simpa only [Nat.card_prod] using Nat.card_congr
     (equivPrimeToComponentProdPrimaryComponent G m ht).toEquiv.symm

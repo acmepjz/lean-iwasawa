@@ -265,7 +265,7 @@ theorem isCompleteFiltration_shift [CompleteSpace F] (n : ℕ) :
     have hgge : ∀ j, n ≤ j → g j = (f (j - n) : (integers (F := F))ˣ) := by
       intro j hj
       rw [hgdef]
-      simp only [if_neg (Nat.not_lt.2 hj)]
+      simp only [ite_eq_right (Nat.not_lt.2 hj)]
     have hcauchy : ∀ j, g j / g (j + 1) ∈ unitFiltration (F := F) j := by
       intro j
       by_cases hj : n ≤ j
@@ -278,11 +278,11 @@ theorem isCompleteFiltration_shift [CompleteSpace F] (n : ℕ) :
       · push Not at hj
         by_cases hj1 : n ≤ j + 1
         · rw [hgdef]
-          simp only [if_pos hj, if_neg (Nat.not_lt.2 hj1),
+          simp only [ite_eq_left hj, ite_eq_right (Nat.not_lt.2 hj1),
             show j + 1 - n = 0 by omega, div_self']
           exact (unitFiltration (F := F) j).one_mem
         · rw [hgdef]
-          simp only [if_pos hj, if_pos (by omega : j + 1 < n), div_self']
+          simp only [ite_eq_left hj, ite_eq_left (by omega : j + 1 < n), div_self']
           exact (unitFiltration (F := F) j).one_mem
     obtain ⟨y, hy⟩ := (isCompleteFiltration_unitFiltration
       (G := G) IsIsometricSMul.valued_smul).complete g hcauchy

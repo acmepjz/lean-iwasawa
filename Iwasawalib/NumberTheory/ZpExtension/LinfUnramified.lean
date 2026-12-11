@@ -48,7 +48,7 @@ variable (H : MvZpExtension p ι K Kinf)
 instance isUnramifiedEverywhere_Ln'In (n : ℕ) :
     NumberField.IsUnramifiedEverywhere Kinf ↥(H.Ln'In n) :=
   NumberField.IsUnramifiedEverywhere.of_algEquiv
-    (IntermediateField.restrict_algEquiv (H.Ln'_le_Linf n))
+    (IntermediateField.restrictAlgEquiv (H.Ln'_le_Linf n))
 
 /-- **`L∞ / K∞` is unramified.**  Every place of `L∞` has trivial inertia subgroup in
 `Gal(L∞/K∞)`. -/

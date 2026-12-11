@@ -94,7 +94,7 @@ theorem isCyclotomicExtension [NeZero (p : K)] (s : Set ℕ) (h1 : s ⊆ {0} ∪
     specialize h1 ha
     rw [Set.mem_union, Set.mem_singleton_iff, Set.mem_range] at h1
     obtain ⟨n, rfl⟩ := h1.resolve_left ha'
-    obtain ⟨x, hx⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (SeparableClosure K) (p ^ n)
+    obtain ⟨x, hx⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (SeparableClosure K) (p ^ n)
     refine ⟨⟨x, ?_⟩, Subtype.val_injective hx.1, fun l hl ↦ hx.2 l congr($hl.1)⟩
     apply IntermediateField.subset_adjoin
     rw [Set.mem_ofPred_eq]
@@ -158,7 +158,7 @@ noncomputable def cyclotomicZpSubfield : IntermediateField K (CyclotomicPinfFiel
 theorem cyclotomicZpSubfield_eq_fixedField [NeZero p] :
     open scoped IsMulCommutative in
     cyclotomicZpSubfield p K = .fixedField (CommGroup.torsion _) := by
-  rw [cyclotomicZpSubfield, dif_pos NeZero.out]
+  rw [cyclotomicZpSubfield, dite_eq_left NeZero.out]
 
 end CyclotomicPinfField
 
@@ -188,7 +188,7 @@ theorem IntermediateField.adjoin_le_fixedField_ker_continuousCyclotomicCharacter
       fixedField (continuousCyclotomicCharacter p K L).ker := by
   intro x h
   simp only [ContinuousMonoidHom.coe_toMonoidHom, mem_fixedField_iff, MonoidHom.mem_ker,
-    MonoidHom.coe_coe, continuousCyclotomicCharacter_apply]
+    MonoidHom.coe_ofClass, continuousCyclotomicCharacter_apply]
   intro f hf
   induction h using adjoin_induction with
   | mem y hy =>
@@ -215,7 +215,7 @@ theorem IntermediateField.adjoin_eq_fixedField_ker_continuousCyclotomicCharacter
       ⟨_, isClosed_ker_continuousCyclotomicCharacter p K L⟩]
   intro f h
   rw [mem_fixingSubgroup_iff] at h
-  rw [ContinuousMonoidHom.coe_toMonoidHom, MonoidHom.mem_ker, MonoidHom.coe_coe,
+  rw [ContinuousMonoidHom.coe_toMonoidHom, MonoidHom.mem_ker, MonoidHom.coe_ofClass,
     continuousCyclotomicCharacter_apply, Units.ext_iff, ← PadicInt.ext_of_toZModPow]
   intro n
   rcases eq_or_ne n 0 with rfl | hn
@@ -223,10 +223,10 @@ theorem IntermediateField.adjoin_eq_fixedField_ker_continuousCyclotomicCharacter
     exact Subsingleton.elim _ _
   have : Fact (1 < p ^ n) := ⟨Nat.one_lt_pow hn ‹Fact p.Prime›.out.one_lt⟩
   have : NeZero (p ^ n) := NeZero.mk (zero_lt_one.trans this.out).ne'
-  obtain ⟨r, hr⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot L (p ^ n)
+  obtain ⟨r, hr⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot L (p ^ n)
   specialize h r (subset_adjoin _ _ ⟨n, hr.1⟩)
   have := cyclotomicCharacter.spec p f r hr.1
-  rw [AlgEquiv.coe_ringEquiv, h] at this
+  rw [AlgEquiv.coe_toRingEquiv, h] at this
   nth_rw 1 [← pow_one r] at this
   simpa using congr(($(hr.pow_inj (ZMod.val_lt _) Fact.out this.symm) : ZMod (p ^ n)))
 
@@ -257,7 +257,7 @@ theorem IsCyclotomicPinfExtension.finite_torsion_gal [IsCyclotomicPinfExtension 
     Finite (CommGroup.torsion Gal(L/K)) := by
   have := IsCyclotomicExtension.isAbelianGalois (Set.range (p ^ ·)) K L
   open scoped IsMulCommutative in
-  refine Set.Finite.subset ?_ <| CommGroup.torsion_le_comap_torsion <| MonoidHomClass.toMonoidHom
+  refine Set.Finite.subset ?_ <| CommGroup.torsion_le_comap_torsion <| MonoidHom.ofClass
     <| continuousCyclotomicCharacter p K L
   refine Set.Finite.preimage (s := (CommGroup.torsion ℤ_[p]ˣ : Set ℤ_[p]ˣ))
     (continuousCyclotomicCharacter_injective p K L).injOn ?_

@@ -69,7 +69,7 @@ theorem maximalIdeal_eq_span_pair :
     constructor
     · rw [SetLike.mem_coe, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
         PowerSeries.isUnit_iff_constantCoeff, hp, PowerSeries.constantCoeff_C]
-      exact fun h ↦ (PadicInt.prime_p (p := p)).not_unit h
+      exact fun h ↦ (PadicInt.prime_p (p := p)).not_isUnit h
     · rw [SetLike.mem_coe, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
         PowerSeries.isUnit_iff_constantCoeff, PowerSeries.constantCoeff_X]
       simp

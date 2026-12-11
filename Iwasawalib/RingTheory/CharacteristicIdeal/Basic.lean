@@ -47,7 +47,7 @@ theorem Module.IsTorsion.finite_height_one_support
     ext1
     have : q.1.FiniteHeight := ⟨.inr (by simp [h2])⟩
     have := (h2 ▸ hp).antisymm (Ideal.height_mono h1)
-    have := Ideal.mem_minimalPrimes_of_height_eq h1 this.le
+    have := Ideal.mem_minimalPrimes_of_height_le h1 this.le
     simpa [Ideal.minimalPrimes_eq_subsingleton_self] using this
   | exact N₁ N₂ N₃ f g hf hg hfg h₁ h₃ =>
     specialize h₁ (H.injective hf)
@@ -63,14 +63,14 @@ theorem Module.length_localizedModule_primeCompl_quotient_prime_eq_of_height_le
       if p = q then 1 else 0 := by
   have : p.1.FiniteHeight := ⟨.inr hp⟩
   by_cases hpq : p ≠ q
-  · rw [if_neg hpq, Module.length_eq_zero_iff]
+  · rw [ite_eq_right hpq, Module.length_eq_zero_iff]
     rw [← Module.notMem_support_iff, Ring.support_quotient,
       PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe, PrimeSpectrum.asIdeal_le_asIdeal]
     intro h
     simpa using lt_of_le_of_lt hq <|
       Ideal.height_strict_mono_of_isPrime_of_isPrime (h.lt_of_ne hpq.symm)
   rw [ne_eq, not_not] at hpq
-  rw [if_pos hpq, Module.length_eq_one_iff, ← hpq, ← LinearMap.isSimpleModule_iff_of_bijective _
+  rw [ite_eq_left hpq, Module.length_eq_one_iff, ← hpq, ← LinearMap.isSimpleModule_iff_of_bijective _
     (localizedQuotientEquiv p.1.primeCompl p.1).bijective, isSimpleModule_iff_quot_maximal]
   refine ⟨_, IsLocalRing.maximalIdeal.isMaximal (Localization p.1.primeCompl),
     ⟨Submodule.Quotient.equiv _ _ (LocalizedModule.equivTensorProduct p.1.primeCompl A ≪≫ₗ

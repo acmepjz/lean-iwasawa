@@ -199,7 +199,7 @@ theorem decompositionSubgroup_comp_algEquiv_eq_comap {K' : Type*} [Semiring K'] 
       (v.decompositionSubgroup F).comap f.autCongr := by
   ext σ
   simp only [mem_decompositionSubgroup_iff_forall_apply_eq, comp_apply, RingHom.coe_coe,
-    Subgroup.mem_comap, MonoidHom.coe_coe, AlgEquiv.autCongr_apply, AlgEquiv.trans_apply]
+    Subgroup.mem_comap, MonoidHom.coe_ofClass, AlgEquiv.autCongr_apply, AlgEquiv.trans_apply]
   refine ⟨fun h ↦ by simp [h], fun h x ↦ ?_⟩
   obtain ⟨y, rfl⟩ := f.symm.surjective x
   simp [h]
@@ -214,7 +214,7 @@ theorem decompositionSubgroup_comp_ringEquiv_eq_comap
       (v.decompositionSubgroup M).comap (AlgEquiv.autCongrOfSurjective hsurj hcomp) := by
   ext σ
   simp only [mem_decompositionSubgroup_iff_forall_apply_eq, comp_apply, RingHom.coe_coe,
-    Subgroup.mem_comap, MonoidHom.coe_coe, AlgEquiv.autCongrOfSurjective_apply_apply]
+    Subgroup.mem_comap, MonoidHom.coe_ofClass, AlgEquiv.autCongrOfSurjective_apply_apply]
   refine ⟨fun h ↦ by simp [h], fun h x ↦ ?_⟩
   obtain ⟨y, rfl⟩ := g.symm.surjective x
   simp [h]
@@ -225,7 +225,7 @@ theorem decompositionSubgroup_comp_algEquiv_eq_smul (f : K ≃ₐ[F] K) :
       (MulAut.conj f)⁻¹ • v.decompositionSubgroup F := by
   rw [decompositionSubgroup_comp_algEquiv_eq_comap]
   ext σ
-  simp only [Subgroup.mem_comap, MonoidHom.coe_coe, AlgEquiv.autCongr_apply,
+  simp only [Subgroup.mem_comap, MonoidHom.coe_ofClass, AlgEquiv.autCongr_apply,
     Subgroup.mem_pointwise_smul_iff_inv_smul_mem, inv_inv, MulAut.smul_def, MulAut.conj_apply]
   rfl
 
@@ -738,7 +738,7 @@ theorem exists_smul_eq_of_comp_eq_of_finiteDimensional [Normal F K] [FiniteDimen
     set p : ↥S := ⟨σ⁻¹ • v, Or.inl ⟨σ⁻¹, rfl⟩⟩ with hp
     have hPv : (∃ τ : Gal(K/F), (p : AbsoluteValue K ℝ) = τ • v) := ⟨σ⁻¹, rfl⟩
     have h1 := hx p
-    rw [if_pos hPv] at h1
+    rw [ite_eq_left hPv] at h1
     have h2 : |(p : AbsoluteValue K ℝ) (big p) - (p : AbsoluteValue K ℝ) x| ≤
         (p : AbsoluteValue K ℝ) (big p - x) := AbsoluteValue.abs_abv_sub_le_abv_sub _ _ _
     rw [AbsoluteValue.map_sub] at h2
@@ -757,7 +757,7 @@ theorem exists_smul_eq_of_comp_eq_of_finiteDimensional [Normal F K] [FiniteDimen
       rintro ⟨τ, hτ⟩
       exact hdisj τ σ⁻¹ hτ.symm
     have h1 := hx p
-    rw [if_neg hPv] at h1
+    rw [ite_eq_right hPv] at h1
     have h5 : (p : AbsoluteValue K ℝ) (x - 0) = w (σ x) := by
       simp only [hp, algEquiv_smul_apply, sub_zero]
       congr 1
@@ -864,7 +864,7 @@ theorem exists_algHom_apply_eq_of_comp_eq [Normal F K] {v w : AbsoluteValue K �
   obtain ⟨ϕ, hϕ⟩ := zorn_le₀ P key
   have hcar : ϕ.carrier = ⊤ := by
     by_contra hne
-    obtain ⟨α, -, hα⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.2 hne)
+    obtain ⟨α, -, hα⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.2 hne)
     haveI hEnormal : Normal F ϕ.carrier := hϕ.1.1
     set E := ϕ.carrier with hE
     -- extend the embedding to the whole of `K`
@@ -964,7 +964,7 @@ theorem map_decompositionSubgroup_eq_of_liesOver
     (w.decompositionSubgroup F).map (AlgEquiv.restrictNormalHom K) =
       v.decompositionSubgroup F := by
   ext σ
-  simp only [← LiesOver.comp_eq w v, Subgroup.mem_map]
+  simp only [← LiesOver.under_eq w v, Subgroup.mem_map]
   refine ⟨fun ⟨τ, hτ, hτ2⟩ ↦ ?_, fun hσ ↦ ?_⟩
   · rw [← hτ2]
     rw [mem_decompositionSubgroup_iff_forall_apply_eq] at hτ ⊢

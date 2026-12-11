@@ -90,7 +90,7 @@ noncomputable def Γpow' (n : ℕ) : Subgroup H.Γ :=
 
 /-- An element is in `Γ ^ (p ^ n)` if and only if it is `p ^ n`-th power of some element. -/
 theorem mem_Γpow'_iff (n : ℕ) (σ : H.Γ) : σ ∈ H.Γpow' n ↔ ∃ τ, σ = τ ^ p ^ n := by
-  rw [Γpow', Subgroup.mem_comap, MonoidHom.coe_coe]
+  rw [Γpow', Subgroup.mem_comap, MonoidHom.coe_ofClass]
   change _ ∈ Multiplicative.toAdd ⁻¹' _ ↔ _
   rw [Set.mem_preimage]
   change _ ∈ (_ : Ideal (ι → ℤ_[p])) ↔ _
@@ -274,7 +274,7 @@ theorem topologicalGenerator_spec :
   rw [topologicalGenerator, ← Set.image_singleton]
   have := MonoidHom.map_closure (G := Multiplicative ℤ_[p]) (N := H.Γ)
     H.continuousMulEquiv₁.symm {Multiplicative.ofAdd 1}
-  rw [MonoidHom.coe_coe] at this
+  rw [MonoidHom.coe_ofClass] at this
   rw [← this]
   change closure (H.continuousMulEquiv₁.symm.toHomeomorph '' _) = _
   rw [← Homeomorph.image_closure]
@@ -309,7 +309,7 @@ theorem eq_Γpow_of_isOpen (O : Subgroup H.Γ) (h : IsOpen (O : Set H.Γ)) :
     convert O.comap_id.symm
     ext; simp
   have hmem (σ : H.Γ) : σ ∈ O ↔ ∃ τ, σ = τ ^ p ^ n := by
-    rw [hO, Subgroup.mem_comap, MonoidHom.coe_coe]
+    rw [hO, Subgroup.mem_comap, MonoidHom.coe_ofClass]
     change _ ∈ Multiplicative.toAdd ⁻¹' _ ↔ _
     rw [Set.mem_preimage]
     change _ ∈ Ideal.span {(p ^ n : ℤ_[p])} ↔ _

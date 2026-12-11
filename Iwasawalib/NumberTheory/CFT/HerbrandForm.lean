@@ -277,7 +277,7 @@ theorem exists_equivariant_equiv
   have hcomp₂ : (Matrix.toLin v₁ v₂ W') ∘ₗ (Matrix.toLin v₂ v₁ W) = LinearMap.id := by
     rw [← Matrix.toLin_mul v₂ v₁ v₂, hW'W, Matrix.toLin_one]
   set ψ : V ≃ₗ[K] V :=
-    LinearEquiv.ofLinear (Matrix.toLin v₂ v₁ W) (Matrix.toLin v₁ v₂ W') hcomp₁ hcomp₂ with hψdef
+    LinearEquiv.ofLinearMap (Matrix.toLin v₂ v₁ W) (Matrix.toLin v₁ v₂ W') hcomp₁ hcomp₂ with hψdef
   have hψapp : ∀ x, ψ x = Matrix.toLin v₂ v₁ W x := fun x ↦ rfl
   -- equivariance
   have hequiv : ∀ (g : G) (x : V), ψ (g • x) = g • ψ x := by

@@ -120,7 +120,7 @@ noncomputable def L0In : IntermediateField K ↥(H.Linf.restrictScalars K) :=
 /-- The bridge `L₀ ≅ L₀In`. -/
 noncomputable def l0InEquiv : ↥(H.Ln 0) ≃ₐ[K] ↥H.L0In :=
   (IntermediateField.restrictScalarsAlgEquiv K (H.Ln 0)).symm.trans
-    (IntermediateField.restrict_algEquiv H.Ln_zero_le_Linf)
+    (IntermediateField.restrictAlgEquiv H.Ln_zero_le_Linf)
 
 instance isGalois_K_L0In : IsGalois K ↥H.L0In :=
   H.l0InEquiv.transfer_galois.1 (H.isGalois_K_Ln 0)

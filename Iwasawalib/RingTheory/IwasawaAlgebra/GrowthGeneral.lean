@@ -238,7 +238,7 @@ theorem prime_of_prime_coe {F : Polynomial ℤ_[p]}
   refine ⟨hF.monic.ne_zero, fun hu ↦ ?_, fun a c hac ↦ ?_⟩
   · have h1 : F ∣ 1 := isUnit_iff_dvd_one.1 hu
     rw [dvd_iff_coe_dvd hF, Polynomial.coe_one] at h1
-    exact h.not_unit (isUnit_of_dvd_one h1)
+    exact h.not_isUnit (isUnit_of_dvd_one h1)
   · rw [dvd_iff_coe_dvd hF, Polynomial.coe_mul] at hac
     rcases h.2.2 _ _ hac with h1 | h1
     · exact Or.inl ((dvd_iff_coe_dvd hF).2 h1)

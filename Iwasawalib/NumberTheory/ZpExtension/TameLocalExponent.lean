@@ -68,7 +68,7 @@ theorem exists_heightOneSpectrum_isEquiv_of_liesOver_adicAbv
   -- (i) the restriction of `vL` to `K` is the `q`-adic absolute value
   have hcomp : vL.comp (algebraMap K L).injective =
       NumberField.HeightOneSpectrum.adicAbv K q := by
-    rw [← AbsoluteValue.LiesOver.comp_eq v (NumberField.HeightOneSpectrum.adicAbv K q)]
+    rw [← AbsoluteValue.LiesOver.under_eq v (NumberField.HeightOneSpectrum.adicAbv K q)]
     ext x
     change v (algebraMap L E (algebraMap K L x)) = v (algebraMap K E x)
     rw [← IsScalarTower.algebraMap_apply K L E]

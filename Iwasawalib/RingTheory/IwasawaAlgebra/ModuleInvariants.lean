@@ -167,7 +167,7 @@ theorem muMod_eq_and_lambdaMod_eq {a : ℤ_[p]⟦X⟧} (ha : a ≠ 0)
   have hassoc : Associated hex.choose a :=
     Ideal.span_singleton_eq_span_singleton.1 (hb.symm.trans h)
   obtain ⟨h1, h2⟩ := mu_of_associated hb0 hassoc
-  rw [muMod, lambdaMod, dif_pos hex, dif_pos hex, h1, h2]
+  rw [muMod, lambdaMod, dite_eq_left hex, dite_eq_left hex, h1, h2]
   exact ⟨rfl, rfl⟩
 
 theorem muMod_eq {a : ℤ_[p]⟦X⟧} (ha : a ≠ 0)

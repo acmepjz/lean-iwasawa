@@ -87,7 +87,7 @@ variable {N S}
 
 theorem outsideMergeFun_mem (z : (∀ i : S, X i) × (∀ i : ↥(Sᶜ), N i)) {i : ι} (hi : i ∉ S) :
     outsideMergeFun N S z i ∈ N i := by
-  rw [outsideMergeFun, dif_neg hi]
+  rw [outsideMergeFun, dite_eq_right hi]
   exact (z.2 ⟨i, hi⟩).2
 
 variable (hS : S.Finite)
@@ -120,14 +120,14 @@ def outsideSubgroupEquiv :
     show outsideMergeFun N S (outsideSplit N S y) i = _
     rw [outsideMergeFun]
     by_cases h : i ∈ S
-    · rw [dif_pos h]; rfl
-    · rw [dif_neg h]; rfl
+    · rw [dite_eq_left h]; rfl
+    · rw [dite_eq_right h]; rfl
   right_inv z := by
     refine Prod.ext (funext fun i ↦ ?_) (funext fun i ↦ Subtype.ext ?_)
     · show outsideMergeFun N S z (i : ι) = _
-      rw [outsideMergeFun, dif_pos i.2]
+      rw [outsideMergeFun, dite_eq_left i.2]
     · show outsideMergeFun N S z (i : ι) = _
-      rw [outsideMergeFun, dif_neg i.2]
+      rw [outsideMergeFun, dite_eq_right i.2]
   map_mul' y z := rfl
 
 @[simp]

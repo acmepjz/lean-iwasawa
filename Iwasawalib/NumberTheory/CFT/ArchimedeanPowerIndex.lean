@@ -62,7 +62,7 @@ theorem powIndex_congr (e : A ≃+ B) : powIndex n A = powIndex n B := by
     (H := (nsmulAddMonoidHom (α := B) n).range) (f := (e : A →+ B)) e.surjective]
   congr 1
   ext x
-  simp only [AddSubgroup.mem_comap, AddMonoidHom.coe_coe, mem_nsmul_range]
+  simp only [AddSubgroup.mem_comap, AddMonoidHom.coe_ofClass, mem_nsmul_range]
   constructor
   · rintro ⟨y, hy⟩
     exact ⟨e y, by rw [← map_nsmul, hy]⟩

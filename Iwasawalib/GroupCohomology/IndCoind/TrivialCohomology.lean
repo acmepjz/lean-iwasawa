@@ -147,7 +147,7 @@ instance trivialTateCohomology_coind₁AsPi : TrivialTateCohomology (Rep.coind�
   · -- First, let's prove the 0-th cohomology group is trivial.
     simp only [res_obj_V, res_obj_ρ, Representation.norm, MonoidHom.coe_comp, Subgroup.coe_subtype,
       Function.comp_apply, ModuleCat.isZero_of_iff_subsingleton,
-      Submodule.Quotient.subsingleton_iff, Submodule.submoduleOf_eq_top, SetLike.le_def,
+      Submodule.Quotient.subsingleton_iff, Submodule.submoduleOf_eq_top, IsConcreteLE.le_iff,
       Representation.mem_invariants, funext_iff, Representation.coind₁AsPi_apply, Subtype.forall,
       LinearMap.mem_range, LinearMap.coe_sum, Finset.sum_apply]
     intro f hf
@@ -166,7 +166,7 @@ instance trivialTateCohomology_coind₁AsPi : TrivialTateCohomology (Rep.coind�
   · -- Second, let's prove the -1-st cohomology group is trivial.
     simp only [res_obj_V, res_obj_ρ, Representation.norm, MonoidHom.coe_comp, Subgroup.coe_subtype,
       Function.comp_apply, ModuleCat.isZero_of_iff_subsingleton,
-      Submodule.Quotient.subsingleton_iff, Submodule.submoduleOf_eq_top, SetLike.le_def,
+      Submodule.Quotient.subsingleton_iff, Submodule.submoduleOf_eq_top, IsConcreteLE.le_iff,
       LinearMap.mem_ker, LinearMap.coe_sum, Finset.sum_apply, funext_iff,
       Representation.coind₁AsPi_apply, Pi.ofNat_apply]
     -- Assume we have such `f`.

@@ -65,7 +65,7 @@ theorem coeff_oneAddXPowSubOne_eq (i : ℕ) :
 
 theorem coeff_oneAddXPowSubOne_eq_one_of_ne_zero (hn : n ≠ 0) :
     (oneAddXPowSubOne R n).coeff n = 1 := by
-  simp [coeff_oneAddXPowSubOne_eq, if_neg hn]
+  simp [coeff_oneAddXPowSubOne_eq, ite_eq_right hn]
 
 theorem degree_oneAddXPowSubOne_of_ne_zero [Nontrivial R] (hn : n ≠ 0) :
     (oneAddXPowSubOne R n).degree = n := by
@@ -76,10 +76,10 @@ theorem degree_oneAddXPowSubOne_of_ne_zero [Nontrivial R] (hn : n ≠ 0) :
     rw [oneAddXPowSubOne]
     trans ∑ i ∈ Finset.range (n + 1), X ^ i * if i = 0 then 0 else (n.choose i : R[X])
     · simp_rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (show 0 < n + 1 by simp),
-        if_pos, mul_zero, zero_add]
+        ite_eq_left, mul_zero, zero_add]
       congr! 3 with i hi
       rw [Finset.mem_Ico] at hi
-      rw [if_neg (show i ≠ 0 by linarith only [hi.1])]
+      rw [ite_eq_right (show i ≠ 0 by linarith only [hi.1])]
     rw [Finset.sum_range]
     congr! 1 with i
     rw [(commute_X_pow _ i.1).eq]
@@ -236,7 +236,7 @@ theorem X_pow_natCast_pow_mem_span_natCast_oneAddXPowSubOne :
   use 1
   rw [one_mul, h, ← add_assoc, add_eq_right, neg_mul, neg_add_eq_zero, Finset.sum_mul]
   congr! 1 with i hi
-  rw [← (Nat.cast_commute _ _).eq, ← mul_assoc, dif_pos hi, hc i hi, map_mul, map_natCast]
+  rw [← (Nat.cast_commute _ _).eq, ← mul_assoc, dite_eq_left hi, hc i hi, map_mul, map_natCast]
 
 theorem span_natCast_X_pow_natCast_pow_le_span_natCast_oneAddXPowSubOne :
     Ideal.span {(p : R[X]), X} ^ (p ^ n) ≤ Ideal.span {(p : R[X]), oneAddXPowSubOne R (p ^ n)} := by

@@ -249,7 +249,7 @@ variable {G : Type*} [Group G] {σ : G}
 def toGalComplexReal (h1 : σ ≠ 1) (hσ : ∀ g : G, g = 1 ∨ g = σ) : G →* (ℂ ≃ₐ[ℝ] ℂ) :=
   letI := Classical.decEq G
   { toFun := fun g ↦ if g = σ then conjAe else 1
-    map_one' := if_neg (Ne.symm h1)
+    map_one' := ite_eq_right (Ne.symm h1)
     map_mul' := by
       have hss : σ * σ = 1 := by
         rcases hσ (σ * σ) with h | h
@@ -259,13 +259,13 @@ def toGalComplexReal (h1 : σ ≠ 1) (hσ : ∀ g : G, g = 1 ∨ g = σ) : G →
         AlgEquiv.ext fun z ↦ Complex.conj_conj z
       intro a b
       rcases hσ a with rfl | rfl <;> rcases hσ b with rfl | rfl <;>
-        simp [if_neg (Ne.symm h1), hss, hconj] }
+        simp [ite_eq_right (Ne.symm h1), hss, hconj] }
 
 theorem toGalComplexReal_apply_generator (h1 : σ ≠ 1) (hσ : ∀ g : G, g = 1 ∨ g = σ) :
     toGalComplexReal h1 hσ σ = conjAe := by
   classical
   show (if σ = σ then (conjAe : ℂ ≃ₐ[ℝ] ℂ) else 1) = conjAe
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem toGalComplexReal_bijective (h1 : σ ≠ 1) (hσ : ∀ g : G, g = 1 ∨ g = σ) :
     Function.Bijective (toGalComplexReal h1 hσ) := by

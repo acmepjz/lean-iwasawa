@@ -494,7 +494,7 @@ theorem decompositionGroup_eq_stabilizer :
 `[L_w : K_v] = e(w|v) · f(w|v)`. -/
 theorem finrank_adicCompletion_eq_ramificationIdx_mul_inertiaDeg :
     Module.finrank (v.adicCompletion K) (w.adicCompletion L)
-      = v.asIdeal.ramificationIdx' w.asIdeal * v.asIdeal.inertiaDeg' w.asIdeal := by
+      = v.asIdeal.ramificationIdx' w.asIdeal * w.asIdeal.inertiaDeg (𝓞 K) := by
   haveI : v.asIdeal.IsMaximal := v.isMaximal
   haveI : w.asIdeal.IsMaximal := w.isMaximal
   rw [finrank_adicCompletion v w, decompositionGroup_eq_stabilizer (K := K) w,
@@ -502,7 +502,7 @@ theorem finrank_adicCompletion_eq_ramificationIdx_mul_inertiaDeg :
     Ideal.ramificationIdxIn_eq_ramificationIdx v.asIdeal w.asIdeal (L ≃ₐ[K] L),
     Ideal.inertiaDegIn_eq_inertiaDeg v.asIdeal w.asIdeal (L ≃ₐ[K] L),
     Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal w.asIdeal v.ne_bot,
-    Ideal.inertiaDeg'_eq_inertiaDeg v.asIdeal w.asIdeal]
+    Ideal.inertiaDeg_eq_of_isMaximal v.asIdeal w.asIdeal]
 
 end Degree
 

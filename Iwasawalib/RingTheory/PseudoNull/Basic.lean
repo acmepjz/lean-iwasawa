@@ -395,7 +395,7 @@ theorem Module.IsTorsion.isPseudoIsomorphism_smul (H : Module.IsTorsion A M) (a 
       induction x with
       | h m s => simp [LocalizedModule.mk_smul_mk]
     let e : LocalizedModule p.1.primeCompl M ≃ₗ[Localization p.1.primeCompl]
-        LocalizedModule p.1.primeCompl M := LinearEquiv.ofLinear
+        LocalizedModule p.1.primeCompl M := LinearEquiv.ofLinearMap
       (DistribSMul.toLinearMap (Localization p.1.primeCompl)
         (LocalizedModule p.1.primeCompl M) (Localization.mk a (1 : p.1.primeCompl)))
       (DistribSMul.toLinearMap (Localization p.1.primeCompl)

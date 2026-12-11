@@ -91,7 +91,7 @@ theorem ord_eq_count {x : K} (hx : x ≠ 0) :
     rwa [spanSingleton_ne_zero_iff]
   have hI : spanSingleton R⁰ (IsLocalization.mk' K n d) =
       spanSingleton R⁰ ((algebraMap R K) (d : R))⁻¹ * ↑(Ideal.span {n} : Ideal R) := by
-    rw [coeIdeal_span_singleton, spanSingleton_mul_spanSingleton]
+    rw [coeIdeal_span_singleton, ← map_mul]
     apply congr_arg
     rw [IsFractionRing.mk'_eq_div, div_eq_mul_inv, mul_comm]
   rw [FractionalIdeal.count_well_defined K v h0 hI, ord, valuation_of_mk',
@@ -129,7 +129,7 @@ theorem exists_spanSingleton_eq_of_classGroup_mk_eq_one {I : (FractionalIdeal R�
     simpa only [FractionalIdeal.coe_spanSingleton] using hx
   have hx0 : x ≠ 0 := by
     rintro rfl
-    rw [spanSingleton_zero] at hI
+    rw [map_zero] at hI
     exact I.ne_zero hI
   exact ⟨Units.mk0 x hx0, hI.symm⟩
 

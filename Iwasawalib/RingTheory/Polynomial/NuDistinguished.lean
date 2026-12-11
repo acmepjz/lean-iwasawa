@@ -54,7 +54,7 @@ theorem IsDistinguishedAt.of_mul_right [I.IsPrime] {f g : A[X]}
     exact mul_right_cancel₀ (pow_ne_zero _ X_ne_zero) h1
   refine ⟨⟨fun {i} hi ↦ ?_⟩, hmono⟩
   have := congr(Polynomial.coeff $hmapf i)
-  rw [coeff_map, coeff_X_pow, if_neg hi.ne] at this
+  rw [coeff_map, coeff_X_pow, ite_eq_right hi.ne] at this
   exact Ideal.Quotient.eq_zero_iff_mem.1 this
 
 end Cancel

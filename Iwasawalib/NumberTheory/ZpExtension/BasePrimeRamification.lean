@@ -74,7 +74,7 @@ theorem finite_basePrimesAbove_p :
       simpa only [Submodule.zero_eq_bot, ne_eq, Ideal.span_singleton_eq_bot]
         using (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero : (p : 𝓞 K) ≠ 0)))
   intro q hq
-  rw [Set.mem_setOf_eq, Ideal.dvd_iff_le]
+  rw [Set.mem_ofPred_eq, Ideal.dvd_iff_le]
   exact (Ideal.span_singleton_le_iff_mem q.asIdeal).2 hq
 
 include H in
@@ -386,7 +386,7 @@ theorem exists_GG_conjugating_places_of_comp_equiv
   obtain ⟨v', hv'v, hv'K⟩ :=
     AbsoluteValue.exists_equiv_and_liesOver_of_comp_equiv v
       (w.comp (algebraMap K ↥(H.Linf.restrictScalars K)).injective) hdirect
-  obtain ⟨τ, hτ⟩ := AbsoluteValue.exists_algEquiv_comp_eq_of_comp_eq hv'K.comp_eq
+  obtain ⟨τ, hτ⟩ := AbsoluteValue.exists_algEquiv_comp_eq_of_comp_eq hv'K.under_eq
   exact ⟨τ, (hv'v.comp τ.injective).symm.trans (hτ ▸ AbsoluteValue.IsEquiv.rfl)⟩
 
 /-- Inertia at conjugate-equivalent places is controlled modulo the commutator. -/

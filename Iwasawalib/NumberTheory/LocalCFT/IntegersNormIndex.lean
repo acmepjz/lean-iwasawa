@@ -391,7 +391,7 @@ theorem card_tateH0_adicCompletionIntegersUnits
       = v.asIdeal.ramificationIdx' w.asIdeal := by
   have hn : Nat.card (decompositionGroup K L w) ≠ 0 := Nat.card_pos.ne'
   have hef : Nat.card (decompositionGroup K L w)
-      = v.asIdeal.ramificationIdx' w.asIdeal * v.asIdeal.inertiaDeg' w.asIdeal := by
+      = v.asIdeal.ramificationIdx' w.asIdeal * w.asIdeal.inertiaDeg (𝓞 K) := by
     rw [← finrank_adicCompletion v w, finrank_adicCompletion_eq_ramificationIdx_mul_inertiaDeg]
   have hfixG : ∀ x : Additive (w.adicCompletion L)ˣ, σ • x = x →
       ∀ d : decompositionGroup K L w, d • x = x := by
@@ -405,6 +405,7 @@ theorem card_tateH0_adicCompletionIntegersUnits
   obtain ⟨x, hx, hord⟩ := exists_invariant_ordHom_eq_ramificationIdx v w
   exact ⟨x, hx σ, hord⟩
 
+include v in
 /-- **The unramified quotient of the local norm index.**  On `Ĥ⁰(D_w, L_w^×) = K_v^×/N L_w^×`
 the order map `LocalCFT.tateOrd` has image of order exactly `f(w|v)`: the orders of the
 `D_w`-invariant units are the multiples of `e`, and `e · f = #D_w`.  Unlike
@@ -413,10 +414,10 @@ ramification, and it is the statement that the residue degree is the size of the
 quotient of the local norm index. -/
 theorem card_range_tateOrd (hσ : ∀ d : decompositionGroup K L w, d ∈ Subgroup.zpowers σ) :
     Nat.card (LocalCFT.tateOrd (valued_decomposition_smul w) σ).range
-      = v.asIdeal.inertiaDeg' w.asIdeal := by
+      = w.asIdeal.inertiaDeg (𝓞 K) := by
   have hn : Nat.card (decompositionGroup K L w) ≠ 0 := Nat.card_pos.ne'
   have hef : Nat.card (decompositionGroup K L w)
-      = v.asIdeal.ramificationIdx' w.asIdeal * v.asIdeal.inertiaDeg' w.asIdeal := by
+      = v.asIdeal.ramificationIdx' w.asIdeal * w.asIdeal.inertiaDeg (𝓞 K) := by
     rw [← finrank_adicCompletion v w, finrank_adicCompletion_eq_ramificationIdx_mul_inertiaDeg]
   have hfixG : ∀ x : Additive (w.adicCompletion L)ˣ, σ • x = x →
       ∀ d : decompositionGroup K L w, d • x = x := by

@@ -245,14 +245,14 @@ theorem isEquiv_normalization : v.IsEquiv v.normalization := by
 theorem isNormalized_normalization_of_isNontrivial
     (hv : (v.comp (algebraMap ℚ K).injective).IsNontrivial) : v.normalization.IsNormalized := by
   simp_rw [isNormalized_iff_forall_apply_natCast_eq, normalization_apply, normalizationExponent,
-    dif_pos hv]
+    dite_eq_left hv]
   by_cases h : v.comp (algebraMap ℚ K).injective ≈ Rat.AbsoluteValue.real
-  · left; simp_rw [dif_pos h]
+  · left; simp_rw [dite_eq_left h]
     obtain ⟨h1, h2⟩ := (isEquiv_iff_exists_rpow_eq.1 h.symm).choose_spec
     intro n
     replace h2 := congr($(h2.symm) n)
     simp_all [← Real.rpow_mul (show 0 ≤ (n : ℝ) by simp), mul_inv_cancel₀ h1.ne']
-  · right; simp_rw [dif_neg h]
+  · right; simp_rw [dite_eq_right h]
     have h0 := (Rat.AbsoluteValue.equiv_real_or_padic _ hv).resolve_left h |>.exists
     obtain ⟨h1, h2⟩ := h0.choose_spec
     obtain ⟨h3, h4⟩ := (isEquiv_iff_exists_rpow_eq.1 h2.symm).choose_spec

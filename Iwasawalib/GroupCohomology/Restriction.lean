@@ -36,8 +36,8 @@ variable (R) in
 def resEquiv (f : H ≃* G) : Rep.{w} R G ≌ Rep.{w} R H where
   functor := resFunctor f.toMonoidHom
   inverse := resFunctor f.symm.toMonoidHom
-  unitIso := resCongr f.coe_monoidHom_comp_coe_monoidHom_symm.symm ≪≫ resComp _ _
-  counitIso := (resComp _ _).symm ≪≫ resCongr f.coe_monoidHom_symm_comp_coe_monoidHom
+  unitIso := resCongr f.toMonoidHom_comp_toMonoidHom_symm.symm ≪≫ resComp _ _
+  counitIso := (resComp _ _).symm ≪≫ resCongr f.toMonoidHom_symm_comp_toMonoidHom
 
 @[simp] lemma resEquiv_functor (f : H ≃* G) :
     (resEquiv R f).functor = resFunctor f := rfl

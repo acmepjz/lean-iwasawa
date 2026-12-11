@@ -341,7 +341,7 @@ lemma exact_periodSeq₁ : (periodSeq₁ M).Exact := by
   -- This step transfers our task to exactness in `ModuleCat R[G]`.
   simp only [M.periodSeq₁.rep_exact_iff, periodSeq₁_X₂, coind₁'_obj, periodSeq₁_X₃, ind₁'_obj,
     periodSeq₁_g, map₁, ind₁'_iso_coind₁', NatIso.ofComponents.app, hom_comp, hom_ofHom,
-    periodSeq₁_X₁, periodSeq₁_f, coind₁'_ι_app, SetLike.le_def,
+    periodSeq₁_X₁, periodSeq₁_f, coind₁'_ι_app, IsConcreteLE.le_iff,
     Representation.IntertwiningMap.mem_ker, Representation.IntertwiningMap.comp_apply,
     Representation.IntertwiningMap.coe_mk, mkIso_inv_hom_apply _, Representation.Equiv.mk_symm,
     Representation.Equiv.mk_apply, EmbeddingLike.map_eq_zero_iff,
@@ -358,7 +358,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma exact_periodSeq₂ : (periodSeq₂ M).Exact := by
   simp only [M.periodSeq₂.rep_exact_iff, periodSeq₂_X₂, ind₁'_obj, periodSeq₂_X₃, periodSeq₂_g,
     periodSeq₂_X₁, coind₁'_obj, periodSeq₂_f, map₁, ind₁'_iso_coind₁', NatIso.ofComponents.app,
-    hom_comp, hom_ofHom, SetLike.le_def, Representation.IntertwiningMap.mem_ker,
+    hom_comp, hom_ofHom, IsConcreteLE.le_iff, Representation.IntertwiningMap.mem_ker,
     Representation.IntertwiningMap.mem_range, Representation.IntertwiningMap.comp_apply,
     Representation.IntertwiningMap.coe_mk, mkIso_inv_hom_apply _, Representation.Equiv.mk_symm,
     Representation.Equiv.mk_apply]

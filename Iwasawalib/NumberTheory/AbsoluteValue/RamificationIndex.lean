@@ -118,7 +118,7 @@ theorem ramificationIdxOfIsScalarTower_comp_algEquiv_eq
     (f := ((σ.restrictScalars F).autCongr.symm : Gal(L/F) →* Gal(L'/F))) _ _ (MulEquiv.injective _)
   rw [← Subgroup.comap_equiv_eq_map_symm]
   ext τ
-  simp only [MonoidHom.mem_range, Subgroup.mem_comap, MonoidHom.coe_coe, AlgEquiv.autCongr_apply]
+  simp only [MonoidHom.mem_range, Subgroup.mem_comap, MonoidHom.coe_ofClass, AlgEquiv.autCongr_apply]
   refine ⟨fun ⟨x, h⟩ ↦ ⟨σ.autCongr x, ?_⟩, fun ⟨x, h⟩ ↦ ⟨σ.autCongr.symm x, ?_⟩⟩
   · ext a
     simpa [IntermediateField.restrictRestrictAlgEquivMapHom] using congr($h (σ.symm a))
@@ -147,7 +147,7 @@ theorem ramificationIdxOfIsScalarTower_comp_ringEquiv_eq
     _ _ (MulEquiv.injective _)
   rw [← Subgroup.comap_equiv_eq_map_symm]
   ext τ
-  simp only [MonoidHom.mem_range, Subgroup.mem_comap, MonoidHom.coe_coe]
+  simp only [MonoidHom.mem_range, Subgroup.mem_comap, MonoidHom.coe_ofClass]
   refine ⟨fun ⟨x, h⟩ ↦ ⟨AlgEquiv.autCongrOfSurjective f.surjective hcomp x, ?_⟩,
     fun ⟨x, h⟩ ↦ ⟨(AlgEquiv.autCongrOfSurjective f.surjective hcomp).symm x, ?_⟩⟩
   · ext a
@@ -318,7 +318,7 @@ theorem ramificationIdx_comp_algEquiv_eq
   have : w.LiesOver v' := by
     rw [liesOver_iff]
     ext x
-    simp only [comp_apply, ← LiesOver.comp_eq w v, RingHom.coe_coe, v']
+    simp only [comp_apply, ← LiesOver.under_eq w v, RingHom.coe_coe, v']
     rfl
   rw [ramificationIdx_spec F v w, ramificationIdx_spec F v' w]
   simpa using ramificationIdxOfIsScalarTower_comp_ringEquiv_eq w (RingEquiv.refl F) (f : K' ≃+* K)
@@ -343,13 +343,13 @@ theorem ramificationIdx_comp_ringEquiv_eq
     ext x
     obtain ⟨y, rfl⟩ := f'.surjective x
     simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, RingEquiv.symm_apply_apply,
-      RingEquiv.coe_ringHom_refl, RingHomCompTriple.comp_eq]
+      RingEquiv.toRingHom_refl, RingHomCompTriple.comp_eq]
     rfl
   obtain ⟨w, _⟩ := v.exists_liesOver (AlgebraicClosure K)
   have : w.LiesOver v' := by
     rw [liesOver_iff]
     ext x
-    simp only [comp_apply, ← LiesOver.comp_eq w v, RingHom.coe_coe, v']
+    simp only [comp_apply, ← LiesOver.under_eq w v, RingHom.coe_coe, v']
     rfl
   rw [ramificationIdx_spec F v w, ramificationIdx_spec F' v' w]
   simpa using ramificationIdxOfIsScalarTower_comp_ringEquiv_eq w f' g

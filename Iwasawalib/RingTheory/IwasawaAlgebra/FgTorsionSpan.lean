@@ -257,7 +257,7 @@ theorem isCompact_coe_span_finset (a : Finset M) :
     IsCompact ((Submodule.span ℤ_[p] (a : Set M) : Submodule ℤ_[p] M) : Set M) := by
   classical
   have hcont : Continuous fun c : (↥(a : Set M) → ℤ_[p]) ↦ ∑ i : ↥(a : Set M), c i • (i : M) :=
-    continuous_finset_sum _ fun i _ ↦ (continuous_apply i).smul continuous_const
+    continuous_finsetSum _ fun i _ ↦ (continuous_apply i).smul continuous_const
   have hrange : Set.range (fun i : ↥(a : Set M) ↦ (i : M)) = (a : Set M) := Subtype.range_coe
   have himg : ((Submodule.span ℤ_[p] (a : Set M) : Submodule ℤ_[p] M) : Set M)
       = Set.range fun c : (↥(a : Set M) → ℤ_[p]) ↦ ∑ i : ↥(a : Set M), c i • (i : M) := by

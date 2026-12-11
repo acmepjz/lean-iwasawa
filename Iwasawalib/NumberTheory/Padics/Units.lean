@@ -114,11 +114,11 @@ theorem existsUnique_pow_eq_one_and_unitsMap_toZModPow_one_eq (x : (ZMod (p ^ 1)
   refine ⟨(IsUnit.of_pow_eq_one hz1 hp1).unit, ⟨?_, ?_⟩, fun y ⟨hy1, hy2⟩ ↦ ?_⟩
   · ext1; simpa
   · ext1
-    simp only [RingHom.toMonoidHom_eq_coe, Units.coe_map, IsUnit.unit_spec, MonoidHom.coe_coe]
+    simp only [RingHom.toMonoidHom_eq_coe, Units.coe_map, IsUnit.unit_spec, MonoidHom.coe_ofClass]
     rwa [← sub_eq_zero, ← map_sub, ← RingHom.mem_ker, ker_toZModPow, pow_one,
       Ideal.mem_span_singleton, ← norm_lt_one_iff_dvd]
   · replace hy2 := congr($(hy2).1)
-    simp only [RingHom.toMonoidHom_eq_coe, Units.coe_map, MonoidHom.coe_coe] at hy2
+    simp only [RingHom.toMonoidHom_eq_coe, Units.coe_map, MonoidHom.coe_ofClass] at hy2
     rw [← sub_eq_zero, ← map_sub, ← RingHom.mem_ker, ker_toZModPow, pow_one,
       Ideal.mem_span_singleton, ← norm_lt_one_iff_dvd] at hy2
     ext1
@@ -152,7 +152,7 @@ theorem existsUnique_pow_eq_one_and_unitsMap_toZModPow_torsionfreeUnitsExponent_
       · rfl
   revert x
   convert existsUnique_pow_eq_one_and_unitsMap_toZModPow_one_eq p using 0
-  rw [show torsionfreeUnitsExponent p = 1 by rw [torsionfreeUnitsExponent, if_neg hp]]
+  rw [show torsionfreeUnitsExponent p = 1 by rw [torsionfreeUnitsExponent, ite_eq_right hp]]
   simp_rw [pow_one, Nat.totient_prime Fact.out]
 
 /-- The Teichmüller map `(ℤ/pⁿℤ)ˣ →* ℤₚˣ` where `n = 2` if `p = 2`, and `n = 1` otherwise, which
@@ -511,7 +511,7 @@ theorem one_add_pow_torsionfreeUnitsExponent_toZModPow_mem_torsionfreeZModPowUni
       torsionfreeZModPowUnits p n := by
   rw [torsionfreeZModPowUnits, MonoidHom.mem_ker]
   ext1
-  rw [ZMod.unitsMap, Units.coe_map, IsUnit.unit_spec, MonoidHom.coe_coe, Units.val_one]
+  rw [ZMod.unitsMap, Units.coe_map, IsUnit.unit_spec, MonoidHom.coe_ofClass, Units.val_one]
   norm_cast
   rw [map_natCast]
   simp
@@ -522,10 +522,10 @@ theorem orderOf_one_add_pow_torsionfreeUnitsExponent_toZModPow :
       p ^ n := by
   rcases eq_or_ne p 2 with hp | hp
   · subst hp
-    dsimp [torsionfreeUnitsExponent, if_pos trivial]
+    dsimp [torsionfreeUnitsExponent, ite_eq_left trivial]
     convert ZMod.orderOf_five n
     norm_num
-  have : torsionfreeUnitsExponent p = 1 := by rw [torsionfreeUnitsExponent, if_neg hp]
+  have : torsionfreeUnitsExponent p = 1 := by rw [torsionfreeUnitsExponent, ite_eq_right hp]
   simp_rw [this, pow_one]
   convert ZMod.orderOf_one_add_prime Fact.out hp n
 
@@ -660,7 +660,7 @@ theorem toFun_mem_principalUnits_iff (x : ℤ_[p]) :
       x ∈ Ideal.span {(p ^ n : ℤ_[p])} := by
   have hle : n ≤ n + torsionfreeUnitsExponent p := by simp
   rw [principalUnits, MonoidHom.mem_ker, Units.ext_iff, Units.coe_map, IsUnit.unit_spec,
-    RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, toZModPow_toFun, Units.val_one, ← ker_toZModPow,
+    RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, toZModPow_toFun, Units.val_one, ← ker_toZModPow,
     RingHom.mem_ker, ← orderOf_dvd_iff_pow_eq_one,
     orderOf_one_add_pow_torsionfreeUnitsExponent_toZModPow, ← Nat.sub_add_cancel (appr_mono x hle),
     ← Nat.dvd_add_iff_right (dvd_appr_sub_appr x _ _ hle), ← ZMod.val_eq_zero,

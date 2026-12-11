@@ -52,7 +52,7 @@ theorem prime_C {q : R} (hq : Prime q) : Prime (C q : R⟦X⟧) := by
   classical
   refine ⟨fun h ↦ hq.ne_zero (by simpa using congr(constantCoeff $h)), ?_, ?_⟩
   · intro h
-    exact hq.not_unit (by simpa using h.map (constantCoeff (R := R)))
+    exact hq.not_isUnit (by simpa using h.map (constantCoeff (R := R)))
   · intro f g hfg
     by_contra! hcon
     obtain ⟨hf, hg⟩ := hcon
@@ -184,7 +184,7 @@ theorem exists_unique_distinguished_span_eq_of_height_eq_one {P : Ideal ℤ_[p]�
       have hz : h * (1 - (p : ℤ_[p]⟦X⟧) * k) = 0 := by linear_combination hk
       rcases mul_eq_zero.1 hz with h1 | h1
       · exact hh0 h1
-      · exact (prime_p p).not_unit ⟨⟨(p : ℤ_[p]⟦X⟧), k, by linear_combination -h1,
+      · exact (prime_p p).not_isUnit ⟨⟨(p : ℤ_[p]⟦X⟧), k, by linear_combination -h1,
           by linear_combination -h1⟩, rfl⟩
   have hmap : g.map (IsLocalRing.residue ℤ_[p]) ≠ 0 := fun h ↦ hgp (map_residue_eq_zero_iff.1 h)
   obtain ⟨F, u, hFu⟩ := PowerSeries.exists_isWeierstrassFactorization hmap

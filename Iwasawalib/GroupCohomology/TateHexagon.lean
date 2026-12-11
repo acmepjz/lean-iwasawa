@@ -215,7 +215,7 @@ theorem ker_delta0 (σ : G) : (h.delta0 σ).ker = (tateH0Map p σ).range := by
     rw [map_sub, map_smul, h.i_preim]
     rw [show h.sec (p b) = b + (h.sec (p b) - b) by abel]
     rw [smul_add, hb]
-    abel
+    abel_nf
 
 /-- Exactness at `Ĥ¹(A)`. -/
 theorem ker_tateH1Map_i (σ : G) : (tateH1Map i σ).ker = (h.delta0 σ).range := by
@@ -234,7 +234,7 @@ theorem ker_tateH1Map_i (σ : G) : (tateH1Map i σ).ker = (h.delta0 σ).range :=
     rw [map_sub, map_smul, h.i_preim, map_sub, h.i_preim]
     rw [show h.sec (p b) = b + (h.sec (p b) - b) by abel, smul_add]
     rw [show σ • b = i a + b by rw [← hbeq]; abel]
-    abel
+    abel_nf
   · rintro ⟨s, rfl⟩
     obtain ⟨c, hc, rfl⟩ := TateH0.mk_surjective s
     rw [AddMonoidHom.mem_ker, delta0_mk, tateH1Map_mk, TateH1.mk_eq_zero_iff]

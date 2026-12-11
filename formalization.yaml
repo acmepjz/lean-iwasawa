@@ -141,6 +141,17 @@ automation:
       cost:
         wall_time: "2 hours."
         spend_usd: "Unknown; token usage: input 20,907,471 (cached 20,633,088), output 74,218"
+    - method: "agent"
+      models: ["DeepSeek-V4.1-Flash"]
+      framework: "pi"
+      tool_setup: >-
+        Fix compile warnings of nested package 'IwasawalibCFT'.
+      prompting_notes: >-
+        Help me identify and classsify all the build warnings in the
+        nested package `IwasawalibCFT`. [...]
+      cost:
+        wall_time: "< 30 minutes."
+        spend_usd: "Unknown; token usage: input 1,059,701 (cached 974,848), output 11,767"
   notes: >-
     Model strings are literal identifiers in the recovered session records,
     not inferred product names. The session recovery covers the September completion

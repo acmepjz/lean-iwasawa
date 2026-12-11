@@ -2,7 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "NumberField.multiplicity_classNumber_eq_of_finrank_eq_pow"
+    "NumberField.multiplicity_classNumber_eq_of_finrank_eq_pow",
+    "IwasawaChallenge.ZpExtension.multiplicity_classNumber_layer_eq"
   ],
   "definition_names": [],
   "enable_nanoda": false,

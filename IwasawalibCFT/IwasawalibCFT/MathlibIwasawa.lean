@@ -54,12 +54,12 @@ i.e. the kernel of reduction modulo `p ^ n`. -/
 noncomputable def layer (n : ℕ) : IntermediateField K L :=
   IntermediateField.fixedField (E.reductionHom n).ker
 
-private theorem mem_ker_reductionHom (n : ℕ) (σ : Gal(L/K)) :
+theorem mem_ker_reductionHom (n : ℕ) (σ : Gal(L/K)) :
     σ ∈ (E.reductionHom n).ker ↔ (p : ℤ_[p]) ^ n ∣ (E.galEquiv σ).toAdd := by
   change PadicInt.toZModPow n (E.galEquiv σ).toAdd = 0 ↔ _
   rw [← RingHom.mem_ker, PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
 
-private theorem surjective_reductionHom (n : ℕ) :
+theorem surjective_reductionHom (n : ℕ) :
     Function.Surjective (E.reductionHom n) := by
   have h : Function.Surjective
       (PadicInt.toZModPow (p := p) n).toAddMonoidHom.toMultiplicative := by
@@ -68,7 +68,7 @@ private theorem surjective_reductionHom (n : ℕ) :
     exact ⟨Multiplicative.ofAdd x, by simp [hx]⟩
   exact h.comp E.galEquiv.surjective
 
-private theorem isClosed_ker_reductionHom (n : ℕ) :
+theorem isClosed_ker_reductionHom (n : ℕ) :
     IsClosed ((E.reductionHom n).ker : Set Gal(L/K)) := by
   have h : Continuous (fun σ : Gal(L/K) ↦ ‖(E.galEquiv σ).toAdd‖) :=
     continuous_norm.comp (continuous_toAdd.comp E.galEquiv.continuous)

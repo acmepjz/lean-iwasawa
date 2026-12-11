@@ -52,6 +52,9 @@ related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
     note: "Reuses Mathlib's algebra, number theory, topology, and proof infrastructure."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/53445a2072f8b02edac1151bc367cc3c4a725463/TauCeti/FieldTheory/Galois/ZpExtension.lean"
+    relationship: "adapts"
+    note: "A minimal definition of 'ZpExtension' is adapted from Tau Ceti, used in Challenge file."
 classification:
   arxiv: ["math.NT"]
   msc2020: ["11R23", "11R37"]

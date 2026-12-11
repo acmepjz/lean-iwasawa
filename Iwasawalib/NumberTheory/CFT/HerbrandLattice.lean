@@ -117,8 +117,8 @@ theorem moduleFinite_kerNorm : Module.Finite ℤ (kerNorm G M) :=
 /-- **The `Ĥ⁰` of a lattice is finite.** -/
 theorem finite_tateH0_of_moduleFinite (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = g) :
     Finite (TateH0 G M σ) := by
-  haveI := moduleFinite_kerSub (G := G) (M := M) (σ := σ)
-  haveI : Module.Finite ℤ (TateH0 G M σ) :=
+  have := moduleFinite_kerSub (G := G) (M := M) (σ := σ)
+  have : Module.Finite ℤ (TateH0 G M σ) :=
     Module.Finite.of_surjective
       ((QuotientAddGroup.mk' ((rangeNorm G M).addSubgroupOf (kerSub G M σ))).toIntLinearMap)
       (QuotientAddGroup.mk'_surjective _)
@@ -132,8 +132,8 @@ theorem finite_tateH0_of_moduleFinite (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = g
 /-- **The `Ĥ¹` of a lattice is finite.** -/
 theorem finite_tateH1_of_moduleFinite (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = g) :
     Finite (TateH1 G M σ) := by
-  haveI := moduleFinite_kerNorm (G := G) (M := M)
-  haveI : Module.Finite ℤ (TateH1 G M σ) :=
+  have := moduleFinite_kerNorm (G := G) (M := M)
+  have : Module.Finite ℤ (TateH1 G M σ) :=
     Module.Finite.of_surjective
       ((QuotientAddGroup.mk' ((rangeSub G M σ).addSubgroupOf (kerNorm G M))).toIntLinearMap)
       (QuotientAddGroup.mk'_surjective _)
@@ -206,13 +206,13 @@ theorem herbrand_eq_of_injective_of_torsion_coker (hgen : ∀ g : G, ∃ k : ℕ
     (hinj : Function.Injective f)
     (htor : ∀ y : N, ∃ d : ℤ, d ≠ 0 ∧ d • y ∈ f.toAddMonoidHom.range) :
     herbrand G M σ = herbrand G N σ := by
-  haveI : Finite (f.toAddMonoidHom.ker) := by
-    haveI : Subsingleton (f.toAddMonoidHom.ker) :=
+  have : Finite (f.toAddMonoidHom.ker) := by
+    have : Subsingleton (f.toAddMonoidHom.ker) :=
       ⟨fun a b ↦ Subtype.ext (hinj ((show f (a : M) = 0 from a.2).trans
         (show f (b : M) = 0 from b.2).symm))⟩
     infer_instance
-  haveI : Finite (N ⧸ f.toAddMonoidHom.range) := by
-    haveI : Module.Finite ℤ (N ⧸ f.toAddMonoidHom.range) :=
+  have : Finite (N ⧸ f.toAddMonoidHom.range) := by
+    have : Module.Finite ℤ (N ⧸ f.toAddMonoidHom.range) :=
       Module.Finite.of_surjective
         ((QuotientAddGroup.mk' f.toAddMonoidHom.range).toIntLinearMap)
         (QuotientAddGroup.mk'_surjective _)
@@ -223,8 +223,8 @@ theorem herbrand_eq_of_injective_of_torsion_coker (hgen : ∀ g : G, ∃ k : ℕ
     show d • (QuotientAddGroup.mk y : N ⧸ f.toAddMonoidHom.range) = 0
     rw [← QuotientAddGroup.mk_zsmul, QuotientAddGroup.eq_zero_iff]
     exact hdmem
-  haveI := finite_tateH0_of_moduleFinite (G := G) (M := M) (σ := σ) hgen
-  haveI := finite_tateH1_of_moduleFinite (G := G) (M := M) (σ := σ) hgen
+  have := finite_tateH0_of_moduleFinite (G := G) (M := M) (σ := σ) hgen
+  have := finite_tateH1_of_moduleFinite (G := G) (M := M) (σ := σ) hgen
   exact herbrand_eq_of_finite_ker_coker f σ
 
 /-- **The Herbrand quotient is a commensurability invariant of `G`-stable lattices.**  If `M`
@@ -309,7 +309,7 @@ theorem herbrand_eq_of_span_eq_top (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = g) (
     [IsStableSubgroup G M] [IsStableSubgroup G N] [Module.Finite ℤ M] [Module.Finite ℤ N]
     (hM : Submodule.span ℚ (M : Set V) = ⊤) (hN : Submodule.span ℚ (N : Set V) = ⊤) :
     herbrand G M σ = herbrand G N σ := by
-  haveI := noZeroSMulDivisors_int_of_module_rat (V := V)
+  have := noZeroSMulDivisors_int_of_module_rat (V := V)
   exact herbrand_eq_of_commensurable hgen
     (fun x _ ↦ exists_zsmul_mem_of_span_eq_top N hN x)
     (fun x _ ↦ exists_zsmul_mem_of_span_eq_top M hM x)

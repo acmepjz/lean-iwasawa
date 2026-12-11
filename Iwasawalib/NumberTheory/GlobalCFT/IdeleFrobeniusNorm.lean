@@ -88,7 +88,7 @@ theorem card_dvd_sum_of_mul_mem (φ : G → ℤ)
     (hφ : ∀ (g h : G), h ∈ H → φ (g * h) = φ g) :
     (Nat.card H : ℤ) ∣ ∑ g : G, φ g := by
   classical
-  haveI : Fintype (G ⧸ H) := Fintype.ofFinite _
+  have : Fintype (G ⧸ H) := Fintype.ofFinite _
   rw [← Finset.sum_fiberwise_of_maps_to (t := (Finset.univ : Finset (G ⧸ H)))
     (g := fun g : G ↦ (g : G ⧸ H)) (fun g _ ↦ Finset.mem_univ _) φ]
   refine Finset.dvd_sum fun q _ ↦ ?_
@@ -124,7 +124,7 @@ arithmetic Frobenius at a prime stabilises that prime
 theorem frobAt_mem_stabilizer (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L))
     (hw : w.asIdeal.under (𝓞 K) = v.asIdeal) :
     frobAt (F := K) (K := L) v ∈ stabilizer (L ≃ₐ[K] L) w := by
-  haveI : w.asIdeal.IsPrime := w.isPrime
+  have : w.asIdeal.IsPrime := w.isPrime
   have hmem := (isArithFrobAt_globalFrobAt K L v w hw).mem_stabilizer
   rw [MulAction.mem_stabilizer_iff] at hmem ⊢
   rw [frobAt_eq_globalFrobAt]

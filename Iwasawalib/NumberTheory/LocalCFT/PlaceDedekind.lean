@@ -182,7 +182,7 @@ omit [NumberField K] [NumberField L] in
 `AbsoluteValue.ramificationIdx` is the order of its inertia subgroup. -/
 theorem ramificationIdx_eq_card_inertiaSubgroup [IsGalois K L] (u : AbsoluteValue L ℝ) :
     u.ramificationIdx K = Nat.card (u.inertiaSubgroup K) := by
-  haveI : u.LiesOver u := ⟨by ext x; rfl⟩
+  have : u.LiesOver u := ⟨by ext x; rfl⟩
   rw [AbsoluteValue.ramificationIdx_spec K u u, AbsoluteValue.ramificationIdxOfIsScalarTower,
     Subgroup.eq_bot_of_subsingleton (u.inertiaSubgroup L), Subgroup.map_bot,
     Subgroup.relIndex_bot_left]
@@ -195,8 +195,8 @@ theorem adicAbv_ramificationIdx_eq [IsGalois K L]
     (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) [w.asIdeal.LiesOver v.asIdeal] :
     (NumberField.HeightOneSpectrum.adicAbv L w).ramificationIdx K
       = v.asIdeal.ramificationIdx' w.asIdeal := by
-  haveI : v.asIdeal.IsMaximal := v.isMaximal
-  haveI : w.asIdeal.IsMaximal := w.isMaximal
+  have : v.asIdeal.IsMaximal := v.isMaximal
+  have : w.asIdeal.IsMaximal := w.isMaximal
   rw [ramificationIdx_eq_card_inertiaSubgroup, inertiaSubgroup_eq_inertia,
     Ideal.card_inertia_eq_ramificationIdxIn v.asIdeal w.asIdeal,
     Ideal.ramificationIdxIn_eq_ramificationIdx v.asIdeal w.asIdeal (L ≃ₐ[K] L),

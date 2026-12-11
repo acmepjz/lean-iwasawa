@@ -70,7 +70,7 @@ variable (K L) in
 /-- Every prime of `𝓞 K` lies under a prime of `𝓞 L`, in the `HeightOneSpectrum` formalism. -/
 theorem exists_heightOneSpectrum_under_eq (p : HeightOneSpectrum (𝓞 K)) :
     ∃ P : HeightOneSpectrum (𝓞 L), P.asIdeal.under (𝓞 K) = p.asIdeal := by
-  haveI : p.asIdeal.IsPrime := p.isPrime
+  have : p.asIdeal.IsPrime := p.isPrime
   obtain ⟨⟨Q, hQ1, hQ2⟩⟩ := p.asIdeal.nonempty_primesOver (S := 𝓞 L)
   exact ⟨⟨Q, hQ1, Ideal.ne_bot_of_liesOver_of_ne_bot p.ne_bot Q⟩, (Ideal.over_def Q p.asIdeal).symm⟩
 

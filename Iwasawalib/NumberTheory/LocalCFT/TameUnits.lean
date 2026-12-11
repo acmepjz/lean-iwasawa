@@ -450,15 +450,15 @@ theorem tate_units_tame
     Finite (CyclicTate.TateH0 G (Additive (integers (F := F))ˣ) σ)
       ∧ Finite (CyclicTate.TateH1 G (Additive (integers (F := F))ˣ) σ)
       ∧ CyclicTate.herbrand G (Additive (integers (F := F))ˣ) σ = 1 := by
-  haveI := subsingleton_tateH0_unitFiltration_one (G := G) hgen hp hab
-  haveI := subsingleton_tateH1_unitFiltration_one (G := G) hgen hp hab
-  haveI : Finite (CyclicTate.TateH0 G (Additive (unitFiltration (F := F) 1)) σ) :=
+  have := subsingleton_tateH0_unitFiltration_one (G := G) hgen hp hab
+  have := subsingleton_tateH1_unitFiltration_one (G := G) hgen hp hab
+  have : Finite (CyclicTate.TateH0 G (Additive (unitFiltration (F := F) 1)) σ) :=
     Finite.of_subsingleton
-  haveI : Finite (CyclicTate.TateH1 G (Additive (unitFiltration (F := F) 1)) σ) :=
+  have : Finite (CyclicTate.TateH1 G (Additive (unitFiltration (F := F) 1)) σ) :=
     Finite.of_subsingleton
   set f := unitFiltrationOneIncl (G := G) (F := F) with hf
-  haveI : Finite (f.toAddMonoidHom.ker) := by
-    haveI : Subsingleton (f.toAddMonoidHom.ker) := by
+  have : Finite (f.toAddMonoidHom.ker) := by
+    have : Subsingleton (f.toAddMonoidHom.ker) := by
       refine ⟨fun x y ↦ Subtype.ext (Additive.toMul.injective (Subtype.ext ?_))⟩
       have hx' : (((x : Additive (unitFiltration (F := F) 1)).toMul)
           : (integers (F := F))ˣ) = 1 :=
@@ -468,7 +468,7 @@ theorem tate_units_tame
         Additive.ofMul.injective (y.2 : f (y : Additive (unitFiltration (F := F) 1)) = 0)
       exact hx'.trans hy'.symm
     exact Finite.of_subsingleton
-  haveI : Finite (Additive (integers (F := F))ˣ ⧸ f.toAddMonoidHom.range) := by
+  have : Finite (Additive (integers (F := F))ˣ ⧸ f.toAddMonoidHom.range) := by
     refine Finite.of_surjective
       (fun q : (integers (F := F))ˣ ⧸ unitFiltration (F := F) 1 ↦
         Quotient.liftOn' q
@@ -484,11 +484,11 @@ theorem tate_units_tame
       exact ⟨QuotientGroup.mk (A.toMul), rfl⟩
   have h₁ := CyclicTate.isShortExact_ker_range f
   have h₂ := CyclicTate.isShortExact_stableQuotient G f.toAddMonoidHom.range
-  haveI : Finite (CyclicTate.TateH0 G f.toAddMonoidHom.range σ) := h₁.finite_tateH0_right σ
-  haveI : Finite (CyclicTate.TateH1 G f.toAddMonoidHom.range σ) := h₁.finite_tateH1_right σ
-  haveI : Finite (CyclicTate.TateH0 G (Additive (integers (F := F))ˣ) σ) :=
+  have : Finite (CyclicTate.TateH0 G f.toAddMonoidHom.range σ) := h₁.finite_tateH0_right σ
+  have : Finite (CyclicTate.TateH1 G f.toAddMonoidHom.range σ) := h₁.finite_tateH1_right σ
+  have : Finite (CyclicTate.TateH0 G (Additive (integers (F := F))ˣ) σ) :=
     h₂.finite_tateH0_mid σ
-  haveI : Finite (CyclicTate.TateH1 G (Additive (integers (F := F))ˣ) σ) :=
+  have : Finite (CyclicTate.TateH1 G (Additive (integers (F := F))ˣ) σ) :=
     h₂.finite_tateH1_mid σ
   refine ⟨inferInstance, inferInstance, ?_⟩
   rw [← CyclicTate.herbrand_eq_of_finite_ker_coker f σ]

@@ -31,12 +31,12 @@ theorem isProP_galoisGroup (p : ℕ) [Fact p.Prime] (F L : Type*) [Field F] [Fie
     [Algebra F L] [IsGalois F L] [IsSExtension F L {p}] : IsProP p Gal(L/F) := by
   intro s hs
   obtain ⟨E, hfin, hnorm, hE⟩ := (krullTopology_mem_nhds_one_iff_of_normal F L s).1 hs
-  haveI : FiniteDimensional F E := hfin
-  haveI : Normal F E := hnorm
-  haveI : Algebra.IsSeparable F E :=
+  have : FiniteDimensional F E := hfin
+  have : Normal F E := hnorm
+  have : Algebra.IsSeparable F E :=
     Algebra.isSeparable_tower_bot_of_isSeparable F E L
-  haveI : IsGalois F E := ⟨⟩
-  haveI : IsSExtension F E {p} :=
+  have : IsGalois F E := ⟨⟩
+  have : IsSExtension F E {p} :=
     (isSExtension_iff_of_finiteDimensional F E {p}).2
       (IsSExtension.primeFactors_subset_of_intermediateField {p} E)
   obtain ⟨k, hk⟩ := (isSExtension_singleton_iff_of_finiteDimensional F E p).1 inferInstance

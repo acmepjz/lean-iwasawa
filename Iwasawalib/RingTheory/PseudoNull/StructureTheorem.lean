@@ -998,14 +998,14 @@ theorem Module.IsTorsion.isPseudoIsomorphic_pi
         ((i : ι) → LocalizedModule (q.1).1.primeCompl (A ⧸ (q.1).1 ^ e i))) :=
     fun q ↦ local_structure hMT q.1 (hsmem q.1 q.2).2
   choose ιq ftq eqq epos equivq using hL
-  haveI : ∀ q : {q : PrimeSpectrum A // q ∈ s}, Fintype (ιq q) := ftq
+  have : ∀ q : {q : PrimeSpectrum A // q ∈ s}, Fintype (ιq q) := ftq
   refine ⟨(q : {q : PrimeSpectrum A // q ∈ s}) × ιq q, inferInstance, fun j ↦ (j.1).1,
     fun j ↦ (hsmem (j.1).1 (j.1).2).2, fun j ↦ eqq j.1 j.2, fun j ↦ epos j.1 j.2, ?_⟩
   -- notation
   set ι := (q : {q : PrimeSpectrum A // q ∈ s}) × ιq q with hι
   set X : ι → Type u := fun j ↦ A ⧸ ((j.1).1).1 ^ (eqq j.1 j.2) with hX
   -- N is finite
-  haveI : Module.Finite A ((j : ι) → X j) := Module.Finite.pi
+  have : Module.Finite A ((j : ι) → X j) := Module.Finite.pi
   -- N is torsion
   obtain ⟨d, hd, hdM⟩ := exists_nzd_smul_eq_zero hMT
   have hdmem : ∀ j : ι, d ∈ ((j.1).1).1 := by
@@ -1044,9 +1044,9 @@ theorem Module.IsTorsion.isPseudoIsomorphic_pi
     rcases eq_or_lt_of_le hle with h | h
     · exact hne (PrimeSpectrum.ext h)
     · exact absurd (Ideal.height_strict_mono_of_isPrime_of_isPrime h) (by rw [h1, hp]; simp)
-  haveI : ∀ j : ι, IsLocalizedModule p.1.primeCompl
+  have : ∀ j : ι, IsLocalizedModule p.1.primeCompl
       (LocalizedModule.mkLinearMap p.1.primeCompl (X j)) := fun j ↦ inferInstance
-  haveI := isLocalizedModule_pi (A := A) p.1.primeCompl
+  have := isLocalizedModule_pi (A := A) p.1.primeCompl
     (fun j : ι ↦ LocalizedModule.mkLinearMap p.1.primeCompl (X j))
   have e1A : LocalizedModule p.1.primeCompl ((j : ι) → X j) ≃ₗ[A]
       ((j : ι) → LocalizedModule p.1.primeCompl (X j)) :=
@@ -1068,7 +1068,7 @@ theorem Module.IsTorsion.isPseudoIsomorphic_pi
         ((i : ιq q₀) → LocalizedModule p.1.primeCompl (A ⧸ ((q₀.1).1) ^ (eqq q₀ i))) := by
       refine dropPiEquiv _ q₀ (fun q hq ↦ ?_)
       have hne : q.1 ≠ p := fun h ↦ hq (Subtype.ext h)
-      haveI := fun i ↦ hfactor q i hne
+      have := fun i ↦ hfactor q i hne
       infer_instance
     exact ⟨(equivq q₀).some ≪≫ₗ e3.symm ≪≫ₗ e2.symm ≪≫ₗ e1.symm⟩
   · have hpM : p ∉ Module.support A M := fun h ↦ hps (by simp [hsdef, h, hp])
@@ -1078,7 +1078,7 @@ theorem Module.IsTorsion.isPseudoIsomorphic_pi
         intro j
         exact hfactor j.1 j.2 (fun h ↦ hps (h ▸ (j.1).2))
       infer_instance
-    haveI : Subsingleton (LocalizedModule p.1.primeCompl ((j : ι) → X j)) :=
+    have : Subsingleton (LocalizedModule p.1.primeCompl ((j : ι) → X j)) :=
       e1.toEquiv.subsingleton
     exact ⟨linearEquivOfSubsingleton⟩
 
@@ -1218,8 +1218,8 @@ private theorem exists_retraction {A : Type*} [CommRing A] [IsNoetherianRing A]
   set T := Submodule.torsion A M with hT
   set S := q.1.primeCompl with hS
   obtain ⟨hdom, hpid⟩ := heightOne_localization_isPID q hq
-  haveI := isTorsionFree_loc (M := M) q d hd hdq
-  haveI : Module.Free (Localization S) (LocalizedModule S (M ⧸ T)) :=
+  have := isTorsionFree_loc (M := M) q d hd hdq
+  have : Module.Free (Localization S) (LocalizedModule S (M ⧸ T)) :=
     Module.free_of_finite_type_torsion_free'
   set iq := LocalizedModule.map S T.subtype with hiq
   set πq := LocalizedModule.map S T.mkQ with hπq
@@ -1434,7 +1434,7 @@ theorem Module.isPseudoIsomorphic_torsion_prod_quotient
   rw [LinearMap.isPseudoIsomorphism_iff_height_le_one_imp_bijective]
   intro p hp
   set S := p.1.primeCompl with hS
-  haveI := isLocalizedModule_prodMap S (LocalizedModule.mkLinearMap S T)
+  have := isLocalizedModule_prodMap S (LocalizedModule.mkLinearMap S T)
     (LocalizedModule.mkLinearMap S (M ⧸ T))
   set e := IsLocalizedModule.linearEquiv S (LocalizedModule.mkLinearMap S (T × M ⧸ T))
     ((LocalizedModule.mkLinearMap S T).prodMap (LocalizedModule.mkLinearMap S (M ⧸ T))) with he

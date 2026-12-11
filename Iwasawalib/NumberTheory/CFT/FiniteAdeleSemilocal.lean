@@ -194,8 +194,8 @@ theorem toIndLocal_semilocalFiniteEquiv_baseChange {v : HeightOneSpectrum (𝓞 
     (toIndLocal hw₀ (semilocalFiniteEquiv K L (finiteAdeleBaseChange K L x) v) :
         (L ≃ₐ[K] L) → w₀.adicCompletion L) g =
       adicCompletionComap K L (w₀.under (𝓞 K)) w₀ (x (w₀.under (𝓞 K))) := by
-  haveI : (g • w₀).asIdeal.LiesOver v.asIdeal := ⟨(smul_mem_placesOver hw₀ g).symm⟩
-  haveI : w₀.asIdeal.LiesOver v.asIdeal := ⟨hw₀.symm⟩
+  have : (g • w₀).asIdeal.LiesOver v.asIdeal := ⟨(smul_mem_placesOver hw₀ g).symm⟩
+  have : w₀.asIdeal.LiesOver v.asIdeal := ⟨hw₀.symm⟩
   rw [toIndLocal_coe, toIndLocalFun_apply, semilocalFiniteEquiv_baseChange,
     adicCompletionComap_index_congr K L (HeightOneSpectrum.ext hw₀ : w₀.under (𝓞 K) = v) w₀
       (fun t ↦ x t)]

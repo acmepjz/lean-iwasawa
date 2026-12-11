@@ -363,19 +363,19 @@ theorem herbrand_intLattice_eq (hgen : ∀ g : G, ∃ m : ℕ, σ ^ m = g)
     [IsStableSubgroup G (intLattice (v₂ : n → V))] :
     herbrand G (intLattice (v₁ : n → V)) σ = herbrand G (intLattice (v₂ : n → V)) σ := by
   classical
-  haveI : NoZeroSMulDivisors ℤ V := noZeroSMulDivisors_int K
+  have : NoZeroSMulDivisors ℤ V := noZeroSMulDivisors_int K
   obtain ⟨ψ, N, hequiv, hN, h1, h2⟩ := exists_equivariant_equiv v₁ v₂ A B hA hB
   set f : V →+ V := ψ.toLinearMap.toAddMonoidHom with hf
   have hfapp : ∀ x, f x = ψ x := fun _ ↦ rfl
   have hfinj : Function.Injective f := ψ.injective
   set L₂' : AddSubgroup V := (intLattice (v₂ : n → V)).map f with hL₂'
-  haveI hstab : IsStableSubgroup G L₂' := by
+  have hstab : IsStableSubgroup G L₂' := by
     refine ⟨fun g {x} hx ↦ ?_⟩
     obtain ⟨y, hy, rfl⟩ := hx
     exact ⟨g • y, smul_mem_of_isStableSubgroup g hy, by rw [hfapp, hfapp, hequiv]⟩
   set e : intLattice (v₂ : n → V) ≃+ L₂' :=
     AddSubgroup.equivMapOfInjective _ f hfinj with he
-  haveI : Module.Finite ℤ L₂' := Module.Finite.equiv e.toIntLinearEquiv
+  have : Module.Finite ℤ L₂' := Module.Finite.equiv e.toIntLinearEquiv
   have hherb₂ : herbrand G (intLattice (v₂ : n → V)) σ = herbrand G L₂' σ := by
     refine herbrand_eq_of_addEquiv e (fun g a ↦ ?_) σ
     refine Subtype.ext ?_

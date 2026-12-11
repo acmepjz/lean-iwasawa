@@ -131,7 +131,7 @@ theorem topologicalClosure_commutator_sup_iSup_subgroupOf_eq
     (a : s → X) (ha : ∀ j, (a j : G) = σ j * (σ j₀)⁻¹) :
     (_root_.commutator G ⊔ ⨆ j, I j).topologicalClosure.subgroupOf X =
       (Subgroup.closure ((Subgroup.gammaSubOne X hX γ : Set X) ∪ Set.range a)).topologicalClosure := by
-  haveI : CompactSpace X := Subgroup.compactSpace_of_isClosed X hXc
+  have : CompactSpace X := Subgroup.compactSpace_of_isClosed X hXc
   set Y : Subgroup X :=
     (Subgroup.closure ((Subgroup.gammaSubOne X hX γ : Set X) ∪ Set.range a)).topologicalClosure
     with hY
@@ -151,7 +151,7 @@ theorem topologicalClosure_commutator_sup_iSup_subgroupOf_eq
     exact le_trans (fun x hx ↦ Subgroup.subset_closure (Or.inl hx))
       (Subgroup.le_topologicalClosure _)
   have hcommY : _root_.commutator G ≤ Y.map X.subtype := hcomm.le.trans hTY
-  haveI hYGn : (Y.map X.subtype).Normal := Subgroup.normal_of_commutator_le hcommY
+  have hYGn : (Y.map X.subtype).Normal := Subgroup.normal_of_commutator_le hcommY
   have haY : ∀ j, (a j : G) ∈ Y.map X.subtype := fun j ↦
     ⟨a j, Subgroup.le_topologicalClosure _ (Subgroup.subset_closure (Or.inr ⟨j, rfl⟩)), rfl⟩
   -- (iii) every `I j` is contained in the closed subgroup `I j₀ ⊔ YG`
@@ -302,7 +302,7 @@ theorem coe_omega_smul_top_Xinf (γ : H.GG ⧸ H.Xinf) (n : ℕ) :
         Set (Additive ↥H.Xinf)) =
       ((Subgroup.toAddSubgroup (Subgroup.gammaSubOne H.Xinf H.mul_comm_Xinf' (γ ^ p ^ n)) :
           AddSubgroup (Additive ↥H.Xinf)) : Set (Additive ↥H.Xinf)) := by
-  letI := H.XinfLambdaModule γ
+  let := H.XinfLambdaModule γ
   have key : ∀ x : ↥H.Xinf,
       (((Polynomial.oneAddXPowSubOne ℤ_[p] (p ^ n) : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧)) •
         Additive.ofMul x =
@@ -366,10 +366,10 @@ theorem hgen_of_closure (γ : H.GG ⧸ H.Xinf) (e : ℕ) (a : Finset (Additive �
               ℤ_[p]⟦X⟧)} •
           (⊤ : Submodule ℤ_[p]⟦X⟧ (Additive ↥H.Xinf))).restrictScalars ℤ_[p]) := by
   classical
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
-  haveI := H.continuousSMul_XinfZpModule
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
+  have := H.continuousSMul_XinfZpModule
   have hb : ((a.image fun z ↦
       ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • z :
         Finset (Additive ↥H.Xinf)) : Set (Additive ↥H.Xinf))

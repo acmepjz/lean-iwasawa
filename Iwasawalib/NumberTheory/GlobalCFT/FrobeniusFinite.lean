@@ -51,7 +51,7 @@ omit [NumberField F] [NumberField L] in
 `NumberField.exists_heightOneSpectrum_under_eq`). -/
 theorem exists_heightOneSpectrum_under_eq' (p : HeightOneSpectrum (𝓞 F)) :
     ∃ P : HeightOneSpectrum (𝓞 L), P.asIdeal.under (𝓞 F) = p.asIdeal := by
-  haveI : p.asIdeal.IsPrime := p.isPrime
+  have : p.asIdeal.IsPrime := p.isPrime
   obtain ⟨⟨Q, hQ1, hQ2⟩⟩ := p.asIdeal.nonempty_primesOver (S := 𝓞 L)
   exact ⟨⟨Q, hQ1, Ideal.ne_bot_of_liesOver_of_ne_bot p.ne_bot Q⟩, (Ideal.over_def Q p.asIdeal).symm⟩
 
@@ -89,8 +89,8 @@ variable [IsUnramifiedEverywhere F L]
 /-- At an unramified prime the inertia subgroup is trivial. -/
 theorem inertia_eq_bot_of_isUnramifiedEverywhere (P : HeightOneSpectrum (𝓞 L)) :
     P.asIdeal.inertia Gal(L/F) = ⊥ := by
-  haveI : P.asIdeal.IsPrime := P.isPrime
-  haveI : (under (𝓞 F) P).asIdeal.IsPrime := (under (𝓞 F) P).isPrime
+  have : P.asIdeal.IsPrime := P.isPrime
+  have : (under (𝓞 F) P).asIdeal.IsPrime := (under (𝓞 F) P).isPrime
   rw [← Subgroup.card_eq_one]
   rw [Ideal.card_inertia_eq_ramificationIdxIn (under (𝓞 F) P).asIdeal P.asIdeal,
     Ideal.ramificationIdxIn_eq_ramificationIdx (under (𝓞 F) P).asIdeal P.asIdeal Gal(L/F),

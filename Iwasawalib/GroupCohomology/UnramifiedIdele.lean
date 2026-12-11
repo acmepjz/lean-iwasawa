@@ -207,7 +207,7 @@ theorem exists_integral_trivialisation (v : HeightOneSpectrum (𝓞 K))
   have huval : ∀ w : placesOver K L v,
       (Valued.v ((u : LocalProduct K L v) w) : ℤᵐ⁰) = exp (-c) := by
     intro w
-    haveI : (w : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal :=
+    have : (w : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal :=
       ⟨(mem_placesOver.1 w.2).symm⟩
     rw [hucoe, valued_diagLocalProduct,
       ← valuation_liesOver L v (w : HeightOneSpectrum (𝓞 L)) (x : K),
@@ -239,11 +239,11 @@ theorem eventually_ramificationIdx_eq_one :
   rintro v hv
   simp only [Set.mem_ofPred_eq, not_forall] at hv
   obtain ⟨w, hwv, hne⟩ := hv
-  haveI : w.asIdeal.LiesOver v.asIdeal := ⟨(mem_placesOver.1 hwv).symm⟩
+  have : w.asIdeal.LiesOver v.asIdeal := ⟨(mem_placesOver.1 hwv).symm⟩
   refine ⟨w, ?_, HeightOneSpectrum.ext (mem_placesOver.1 hwv)⟩
   by_contra hdvd
-  haveI := w.isPrime
-  haveI : Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal := not_dvd_differentIdeal_iff.mp hdvd
+  have := w.isPrime
+  have : Algebra.IsUnramifiedAt (𝓞 K) w.asIdeal := not_dvd_differentIdeal_iff.mp hdvd
   exact hne (by rw [Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal w.asIdeal v.ne_bot,
     Ideal.ramificationIdx_eq_one_of_isUnramifiedAt])
 

@@ -57,16 +57,16 @@ theorem AbsoluteValue.isUnramified_iSup {F K : Type*} [Field F] [Field K] [Algeb
         _ = Es := hEs
     rw [← h1]
     refine iSup_le fun i z hz ↦ ?_
-    letI : Algebra (E i) (AlgebraicClosure Es) :=
+    let : Algebra (E i) (AlgebraicClosure Es) :=
       ((algebraMap Es (AlgebraicClosure Es)).comp
         (IntermediateField.inclusion (hle i) : E i →+* Es)).toAlgebra
     have halg : ∀ t : E i, algebraMap (E i) (AlgebraicClosure Es) t =
         algebraMap Es (AlgebraicClosure Es) (IntermediateField.inclusion (hle i) t) := fun t ↦ rfl
-    haveI : IsScalarTower F (E i) (AlgebraicClosure Es) := IsScalarTower.of_algebraMap_eq fun r ↦ by
+    have : IsScalarTower F (E i) (AlgebraicClosure Es) := IsScalarTower.of_algebraMap_eq fun r ↦ by
       rw [halg]
       rw [IsScalarTower.algebraMap_apply F Es (AlgebraicClosure Es)]
       congr 1
-    haveI : w.LiesOver (u.comp (f := (IntermediateField.inclusion (hle i) : E i →+* Es))
+    have : w.LiesOver (u.comp (f := (IntermediateField.inclusion (hle i) : E i →+* Es))
         (IntermediateField.inclusion_injective (hle i))) := by
       rw [AbsoluteValue.liesOver_iff]
       ext t
@@ -261,11 +261,11 @@ instance isUnramifiedOutside_maximalExtensionUnramifiedOutside (L : Type*) [Fiel
     (sSup_eq_iSup' 𝒮).symm
   have hle : ∀ i : 𝒮, (i : IntermediateField F K) ≤ maximalExtensionUnramifiedOutside F K L S :=
     fun i ↦ le_sSup i.2
-  haveI : ∀ i : 𝒮, Algebra.IsAlgebraic F (i : IntermediateField F K) := fun i ↦ i.2.choose
+  have : ∀ i : 𝒮, Algebra.IsAlgebraic F (i : IntermediateField F K) := fun i ↦ i.2.choose
   refine AbsoluteValue.isUnramified_iSup (fun i : 𝒮 ↦ (i : IntermediateField F K)) _ hle hEs u
     fun i ↦ ?_
-  haveI : IsUnramifiedOutside F (i : IntermediateField F K) F T := i.2.choose_spec
-  haveI : (u.comp (f := (IntermediateField.inclusion (hle i) : (i : IntermediateField F K) →+* _))
+  have : IsUnramifiedOutside F (i : IntermediateField F K) F T := i.2.choose_spec
+  have : (u.comp (f := (IntermediateField.inclusion (hle i) : (i : IntermediateField F K) →+* _))
       (IntermediateField.inclusion_injective (hle i))).LiesOver v := by
     rw [AbsoluteValue.liesOver_iff]
     ext t
@@ -380,8 +380,8 @@ theorem isGalois_maximalExtensionUnramifiedOutside_of_isGalois
       ext x
       simp [AbsoluteValue.comp_apply, hfL x]
     rw [this]
-  haveI : Algebra.IsAlgebraic K σH := Algebra.IsAlgebraic.tower_bot K σH M
-  haveI : IsUnramifiedOutside K σH K
+  have : Algebra.IsAlgebraic K σH := Algebra.IsAlgebraic.tower_bot K σH M
+  have : IsUnramifiedOutside K σH K
       ((AbsoluteValue.comp · (algebraMap L K).injective) ⁻¹' S) :=
     IsUnramifiedOutside.of_ringEquiv K _ hT hcomp
   exact le_maximalExtensionUnramifiedOutside K M L S σH
@@ -497,9 +497,9 @@ theorem isGalois_maximalAbelianExtensionUnramifiedOutside_of_isGalois
     (L : Type*) [Field L] [Algebra L F] [Algebra L K] [IsScalarTower L F K]
     (S : Set (AbsoluteValue L ℝ)) :
     IsGalois F (maximalAbelianExtensionUnramifiedOutside K M L S) := by
-  haveI : IsGalois F (maximalExtensionUnramifiedOutside K M L S) :=
+  have : IsGalois F (maximalExtensionUnramifiedOutside K M L S) :=
     isGalois_maximalExtensionUnramifiedOutside_of_isGalois F K M L S
-  haveI := IntermediateField.isGalois_maximalAbelianExtension_of_isGalois F K
+  have := IntermediateField.isGalois_maximalAbelianExtension_of_isGalois F K
     (maximalExtensionUnramifiedOutside K M L S)
   exact IsGalois.of_algEquiv ((IntermediateField.liftAlgEquiv _).restrictScalars F)
 

@@ -224,7 +224,7 @@ theorem exists_latticeMap :
         f (fun x ↦ F (g⁻¹ * x)) = g • f F) ∧ Function.Injective f ∧
           Finite (LocalCFT.integers (F := w.adicCompletion L) ⧸ f.range) := by
   classical
-  haveI : Finite (IsLocalRing.ResidueField
+  have : Finite (IsLocalRing.ResidueField
       (LocalCFT.integers (F := w.adicCompletion L))) :=
     HeightOneSpectrum.finite_residueField (F := L) w
   obtain ⟨b, hbmul, hbint⟩ := exists_integral_normalBasis v w

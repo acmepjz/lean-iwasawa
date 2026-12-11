@@ -207,10 +207,10 @@ theorem finite_tateH1_of_subsingleton_group {σ : G} : Finite (TateH1 G M σ) :=
 
 /-- **The Herbrand quotient of the trivial group is `1`.** -/
 theorem herbrand_eq_one_of_subsingleton_group {σ : G} : herbrand G M σ = 1 := by
-  haveI : Subsingleton (TateH0 G M σ) := subsingleton_tateH0_of_subsingleton_group
-  haveI : Subsingleton (TateH1 G M σ) := subsingleton_tateH1_of_subsingleton_group
-  haveI : Finite (TateH0 G M σ) := Finite.of_subsingleton
-  haveI : Finite (TateH1 G M σ) := Finite.of_subsingleton
+  have : Subsingleton (TateH0 G M σ) := subsingleton_tateH0_of_subsingleton_group
+  have : Subsingleton (TateH1 G M σ) := subsingleton_tateH1_of_subsingleton_group
+  have : Finite (TateH0 G M σ) := Finite.of_subsingleton
+  have : Finite (TateH1 G M σ) := Finite.of_subsingleton
   exact herbrand_eq_one_of_subsingleton σ
 
 end TrivialGroup

@@ -100,7 +100,7 @@ theorem X_smul_mem_of_gammaSubOne_le {S : Subgroup ↥H.Xinf}
     (x : Additive ↥H.Xinf) (hx : x ∈ Subgroup.toAddSubgroup S) :
     letI := H.XinfLambdaModule γ
     (X : ℤ_[p]⟦X⟧) • x ∈ Subgroup.toAddSubgroup S := by
-  letI := H.XinfLambdaModule γ
+  let := H.XinfLambdaModule γ
   obtain ⟨y, rfl⟩ : ∃ y : ↥H.Xinf, Additive.ofMul y = x := ⟨Additive.toMul x, rfl⟩
   rw [H.XinfLambdaModule_X_smul γ y, Subgroup.ofMul_mem_toAddSubgroup]
   have hmem : (H.XinfConjQuotient γ y : ↥H.Xinf) / y ∈
@@ -144,8 +144,8 @@ theorem card_quotient_xinfSubmoduleOfSubgroup (S : Subgroup ↥H.Xinf)
     letI := H.XinfLambdaModule γ
     Nat.card ((Additive ↥H.Xinf) ⧸ H.xinfSubmoduleOfSubgroup γ S hS hTS)
       = Nat.card (↥H.Xinf ⧸ S) := by
-  letI := H.XinfLambdaModule γ
-  haveI := H.continuousSMul_XinfLambdaModule γ
+  let := H.XinfLambdaModule γ
+  have := H.continuousSMul_XinfLambdaModule γ
   refine Eq.trans ?_ (Subgroup.card_additiveQuotient S)
   exact IwasawaAlgebra.card_quotient_submoduleOfAddSubgroup _ _ _
 
@@ -212,8 +212,8 @@ theorem card_quotient_YnSubmodule (n : ℕ)
     letI := H.XinfLambdaModule γ
     Nat.card ((Additive ↥H.Xinf) ⧸ H.YnSubmodule γ n hTY)
       = Nat.card Gal(↥(H.Ln' n)/Kinf) := by
-  letI := H.XinfLambdaModule γ
-  letI : (H.YnIn n).Normal := Subgroup.normal_comap _
+  let := H.XinfLambdaModule γ
+  let : (H.YnIn n).Normal := Subgroup.normal_comap _
   refine Eq.trans (H.card_quotient_xinfSubmoduleOfSubgroup γ (H.YnIn n) (H.isClosed_YnIn n) hTY) ?_
   exact Nat.card_congr (H.xinfInQuotientYnMulEquiv n).toEquiv
 

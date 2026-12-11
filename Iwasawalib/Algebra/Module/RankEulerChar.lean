@@ -72,7 +72,7 @@ theorem Finite.quotSMulTop (M : Type*) [AddCommGroup M] [Module A M] [Module R M
 theorem Finite.of_isTorsionBy (M : Type*) [AddCommGroup M] [Module A M] [Module R M]
     [IsScalarTower A R M] [Module.Finite R M] (hM : ∀ x : M, g • x = 0) :
     Module.Finite A M := by
-  haveI := Finite.quotSMulTop A R g M
+  have := Finite.quotSMulTop A R g M
   have hbot : (g • (⊤ : Submodule R M)) = ⊥ := by
     rw [eq_bot_iff]
     intro x hx
@@ -296,11 +296,11 @@ variable {M N : Type*} [AddCommGroup M] [Module A M] [Module R M] [IsScalarTower
 
 theorem rho_range_eq (φ : M →ₗ[R] N) [Module.Finite R N] [Finite (N ⧸ LinearMap.range φ)] :
     rho A g (LinearMap.range φ) = rho A g N := by
-  haveI := Finite.torsionBy A R g N
-  haveI := Finite.quotSMulTop A R g N
-  haveI := Finite.torsionBy A R g (N ⧸ LinearMap.range φ)
-  haveI := Finite.quotSMulTop A R g (N ⧸ LinearMap.range φ)
-  haveI := Finite.quotSMulTop A R g (LinearMap.range φ)
+  have := Finite.torsionBy A R g N
+  have := Finite.quotSMulTop A R g N
+  have := Finite.torsionBy A R g (N ⧸ LinearMap.range φ)
+  have := Finite.quotSMulTop A R g (N ⧸ LinearMap.range φ)
+  have := Finite.quotSMulTop A R g (LinearMap.range φ)
   have h := rho_eq_add_of_exact (A := A) (g := g) (LinearMap.range φ).subtype
     (LinearMap.range φ).mkQ (LinearMap.exact_subtype_mkQ _) (Submodule.subtype_injective _)
     (Submodule.mkQ_surjective _)
@@ -312,12 +312,12 @@ kernel and finite cokernel preserves the rank-Euler characteristic. -/
 theorem rho_eq_of_finite_ker_of_finite_coker (φ : M →ₗ[R] N) [Module.Finite R M]
     [Module.Finite R N] [Finite (LinearMap.ker φ)] [Finite (N ⧸ LinearMap.range φ)] :
     rho A g M = rho A g N := by
-  haveI := Finite.torsionBy A R g M
-  haveI := Finite.quotSMulTop A R g M
-  haveI := Finite.torsionBy A R g (LinearMap.range φ)
-  haveI := Finite.quotSMulTop A R g (LinearMap.range φ)
-  haveI := Finite.torsionBy A R g (LinearMap.ker φ)
-  haveI := Finite.quotSMulTop A R g (LinearMap.ker φ)
+  have := Finite.torsionBy A R g M
+  have := Finite.quotSMulTop A R g M
+  have := Finite.torsionBy A R g (LinearMap.range φ)
+  have := Finite.quotSMulTop A R g (LinearMap.range φ)
+  have := Finite.torsionBy A R g (LinearMap.ker φ)
+  have := Finite.quotSMulTop A R g (LinearMap.ker φ)
   have h := rho_eq_add_of_exact (A := A) (g := g) (LinearMap.ker φ).subtype φ.rangeRestrict
     (exact_subtype_rangeRestrict φ) (Submodule.subtype_injective _) φ.surjective_rangeRestrict
   rw [rho_eq_zero_of_finite (A := A) (g := g) (M := LinearMap.ker φ), zero_add,
@@ -330,16 +330,16 @@ theorem finrank_torsionBy_eq_of_finite_ker_of_finite_coker (φ : M →ₗ[R] N) 
     [Module.Finite R N] [Finite (LinearMap.ker φ)] [Finite (N ⧸ LinearMap.range φ)] :
     Module.finrank A (Submodule.torsionBy R M g) =
       Module.finrank A (Submodule.torsionBy R N g) := by
-  haveI := Finite.torsionBy A R g M
-  haveI := Finite.quotSMulTop A R g M
-  haveI := Finite.torsionBy A R g N
-  haveI := Finite.quotSMulTop A R g N
-  haveI := Finite.torsionBy A R g (LinearMap.range φ)
-  haveI := Finite.quotSMulTop A R g (LinearMap.range φ)
-  haveI := Finite.torsionBy A R g (LinearMap.ker φ)
-  haveI := Finite.quotSMulTop A R g (LinearMap.ker φ)
-  haveI := Finite.torsionBy A R g (N ⧸ LinearMap.range φ)
-  haveI := Finite.quotSMulTop A R g (N ⧸ LinearMap.range φ)
+  have := Finite.torsionBy A R g M
+  have := Finite.quotSMulTop A R g M
+  have := Finite.torsionBy A R g N
+  have := Finite.quotSMulTop A R g N
+  have := Finite.torsionBy A R g (LinearMap.range φ)
+  have := Finite.quotSMulTop A R g (LinearMap.range φ)
+  have := Finite.torsionBy A R g (LinearMap.ker φ)
+  have := Finite.quotSMulTop A R g (LinearMap.ker φ)
+  have := Finite.torsionBy A R g (N ⧸ LinearMap.range φ)
+  have := Finite.quotSMulTop A R g (N ⧸ LinearMap.range φ)
   rw [finrank_torsionBy_eq_of_finite_left (A := A) (g := g) (LinearMap.ker φ).subtype
       φ.rangeRestrict (exact_subtype_rangeRestrict φ) (Submodule.subtype_injective _)
       φ.surjective_rangeRestrict,
@@ -352,16 +352,16 @@ theorem finrank_torsionBy_eq_of_finite_ker_of_finite_coker (φ : M →ₗ[R] N) 
 theorem finrank_quotSMulTop_eq_of_finite_ker_of_finite_coker (φ : M →ₗ[R] N) [Module.Finite R M]
     [Module.Finite R N] [Finite (LinearMap.ker φ)] [Finite (N ⧸ LinearMap.range φ)] :
     Module.finrank A (QuotSMulTop g M) = Module.finrank A (QuotSMulTop g N) := by
-  haveI := Finite.torsionBy A R g M
-  haveI := Finite.quotSMulTop A R g M
-  haveI := Finite.torsionBy A R g N
-  haveI := Finite.quotSMulTop A R g N
-  haveI := Finite.torsionBy A R g (LinearMap.range φ)
-  haveI := Finite.quotSMulTop A R g (LinearMap.range φ)
-  haveI := Finite.torsionBy A R g (LinearMap.ker φ)
-  haveI := Finite.quotSMulTop A R g (LinearMap.ker φ)
-  haveI := Finite.torsionBy A R g (N ⧸ LinearMap.range φ)
-  haveI := Finite.quotSMulTop A R g (N ⧸ LinearMap.range φ)
+  have := Finite.torsionBy A R g M
+  have := Finite.quotSMulTop A R g M
+  have := Finite.torsionBy A R g N
+  have := Finite.quotSMulTop A R g N
+  have := Finite.torsionBy A R g (LinearMap.range φ)
+  have := Finite.quotSMulTop A R g (LinearMap.range φ)
+  have := Finite.torsionBy A R g (LinearMap.ker φ)
+  have := Finite.quotSMulTop A R g (LinearMap.ker φ)
+  have := Finite.torsionBy A R g (N ⧸ LinearMap.range φ)
+  have := Finite.quotSMulTop A R g (N ⧸ LinearMap.range φ)
   rw [finrank_quotSMulTop_eq_of_finite_left (A := A) (g := g) (LinearMap.ker φ).subtype
       φ.rangeRestrict (exact_subtype_rangeRestrict φ) (Submodule.subtype_injective _)
       φ.surjective_rangeRestrict,
@@ -435,10 +435,10 @@ theorem exists_free_submodule_isTorsion_quotient (A X : Type*) [CommRing A] [IsD
   have hrankX : Module.rank A X = (Module.finrank A X : Cardinal) :=
     (Module.finrank_eq_rank A X).symm
   have hsfin : Cardinal.mk s = (Module.finrank A X : Cardinal) := by rw [hcard, hrankX]
-  haveI : Fintype s := by
+  have : Fintype s := by
     have : Cardinal.mk s < Cardinal.aleph0 := by rw [hsfin]; exact Cardinal.natCast_lt_aleph0
     exact (Cardinal.lt_aleph0_iff_fintype.1 this).some
-  haveI : Module.Finite A (Submodule.span A s) := Module.Finite.of_basis hb
+  have : Module.Finite A (Submodule.span A s) := Module.Finite.of_basis hb
   refine ⟨Submodule.span A s, Module.Free.of_basis hb, inferInstance, ?_, ?_⟩
   · have h := hb.mk_eq_rank''
     rw [hsfin] at h

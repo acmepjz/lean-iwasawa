@@ -403,7 +403,7 @@ theorem coe_sLogEquivariant (x : Additive (SUnitGroup K L S)) :
 omit [NumberField K] in
 theorem finite_ker_sLogEquivariant [Fintype (L ≃ₐ[K] L)] :
     Finite (sLogEquivariant L S).toAddMonoidHom.ker := by
-  haveI := finite_ker_sLogHyp L (placesOverSet K L S)
+  have := finite_ker_sLogHyp L (placesOverSet K L S)
   refine Finite.of_injective
     (fun x : (sLogEquivariant L S).toAddMonoidHom.ker ↦
       (⟨(x : Additive (SUnitGroup K L S)), ?_⟩ :
@@ -434,16 +434,16 @@ theorem herbrand_sUnitGroup_eq_lattice [Fintype (L ≃ₐ[K] L)] {σ : L ≃ₐ[
     CyclicTate.herbrand (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ
       = CyclicTate.herbrand (L ≃ₐ[K] L)
         (NoetherDeuring.intLattice ⇑(sUnitBasis L (placesOverSet K L S))) σ := by
-  haveI := finite_ker_sLogEquivariant L S
-  haveI : Finite ((NoetherDeuring.intLattice ⇑(sUnitBasis L (placesOverSet K L S)))
+  have := finite_ker_sLogEquivariant L S
+  have : Finite ((NoetherDeuring.intLattice ⇑(sUnitBasis L (placesOverSet K L S)))
       ⧸ (sLogEquivariant L S).toAddMonoidHom.range) := by
     rw [range_sLogEquivariant]
-    haveI := QuotientAddGroup.subsingleton_quotient_top
+    have := QuotientAddGroup.subsingleton_quotient_top
       (G := NoetherDeuring.intLattice ⇑(sUnitBasis L (placesOverSet K L S)))
     exact Finite.of_subsingleton
-  haveI : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
+  have : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
     CyclicTate.finite_tateH0_of_moduleFinite hgen
-  haveI : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
+  have : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
     CyclicTate.finite_tateH1_of_moduleFinite hgen
   exact CyclicTate.herbrand_eq_of_finite_ker_coker (sLogEquivariant L S) σ
 

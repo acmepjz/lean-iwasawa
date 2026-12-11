@@ -104,9 +104,9 @@ theorem reindex_eventual_Yn_generators
                   ℤ_[p]⟦X⟧)} •
               (⊤ : Submodule ℤ_[p]⟦X⟧ (Additive ↑H.Xinf))).restrictScalars ℤ_[p]) := by
   classical
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
   refine ⟨a.image fun x ↦
     ((Polynomial.nu ℤ_[p] p e' e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • x, fun n hn ↦ ?_⟩
   rw [Finset.coe_image, Set.image_smul, smul_smul, ← Polynomial.coe_mul, nu_mul_nu hee' hn]
@@ -151,9 +151,9 @@ theorem exists_eventual_Yn_lambda_data_of_generators
           (((((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • Y).restrictScalars
               ℤ_[p])) =
             H.xinfZpSubmoduleOfSubgroup (H.YnIn n) (H.isClosed_YnIn n) := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
   refine ⟨H.YnStableSubmodule γ e, H.YnStableSubmodule_restrictScalars γ e, fun n hn ↦ ?_⟩
   rw [← IwasawaAlgebra.map_lsmulZp_restrictScalars_smul, H.YnStableSubmodule_restrictScalars γ e]
   exact H.hstep2_of_generators γ e a hgen n hn

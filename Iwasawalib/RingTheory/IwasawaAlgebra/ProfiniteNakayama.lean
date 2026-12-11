@@ -71,7 +71,7 @@ omit [IsLocalRing R] [TopologicalSpace R] [CompactSpace R] [T2Space Z]
 /-- If `V` is an open `R`-submodule then `Z ⧸ V` is finite. -/
 theorem finite_quotient_of_isOpen (V : Submodule R Z) (hV : IsOpen (V : Set Z)) :
     Finite (Z ⧸ V) := by
-  haveI : Finite (Z ⧸ V.toAddSubgroup) :=
+  have : Finite (Z ⧸ V.toAddSubgroup) :=
     AddSubgroup.quotient_finite_of_isOpen V.toAddSubgroup hV
   refine Finite.of_surjective
     (QuotientAddGroup.lift V.toAddSubgroup (V.mkQ.toAddMonoidHom) fun x hx ↦ ?_) ?_
@@ -96,7 +96,7 @@ theorem eq_top_of_isClosed_of_sup_smul_top_le {t : R} (ht : t ∈ IsLocalRing.ma
     have hWopen : IsOpen (W : Set Z) :=
       AddSubgroup.isOpen_mono (H₁ := V.toAddSubgroup) (H₂ := W.toAddSubgroup)
         (fun x hx ↦ (le_sup_right : V ≤ W) hx) hV
-    haveI : Finite (Z ⧸ W) := finite_quotient_of_isOpen W hWopen
+    have : Finite (Z ⧸ W) := finite_quotient_of_isOpen W hWopen
     have htop : (⊤ : Submodule R (Z ⧸ W)) ≤ (Ideal.span {t}) • (⊤ : Submodule R (Z ⧸ W)) := by
       intro z _
       obtain ⟨y, rfl⟩ := W.mkQ_surjective z

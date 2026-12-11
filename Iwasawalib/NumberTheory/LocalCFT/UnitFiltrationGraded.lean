@@ -269,7 +269,7 @@ is finite. -/
 theorem finite_quotient_unitFiltration (hπ : (Valued.v π : ℤᵐ⁰) = exp (-1 : ℤ))
     [Finite (ResidueField (integers (F := F)))] (k : ℕ) :
     Finite ((integers (F := F))ˣ ⧸ unitFiltration (F := F) k) := by
-  haveI := finite_quotient_unitFiltration_one (F := F)
+  have := finite_quotient_unitFiltration_one (F := F)
   have h1 : (unitFiltration (F := F) 1).index ≠ 0 := by
     rw [Subgroup.index_eq_card]
     exact Nat.card_pos.ne'

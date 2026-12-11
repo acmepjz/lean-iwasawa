@@ -131,9 +131,9 @@ theorem tateH0Hom_surjective (i : ℕ) [NeZero i] (hi : Even i) :
   have hπ : Function.Surjective (groupCohomologyπEven (rep G M) σ hσ i hi) := by
     rw [← ModuleCat.epi_iff_surjective]
     unfold groupCohomologyπEven
-    haveI : IsIso ((normHomCompSub (rep G M) σ).moduleCatCyclesIso.inv) :=
+    have : IsIso ((normHomCompSub (rep G M) σ).moduleCatCyclesIso.inv) :=
       Iso.isIso_inv _
-    haveI : IsIso ((groupCohomologyIsoEven (rep G M) σ hσ i hi).inv) :=
+    have : IsIso ((groupCohomologyIsoEven (rep G M) σ hσ i hi).inv) :=
       Iso.isIso_inv _
     apply epi_comp
   intro y
@@ -148,9 +148,9 @@ theorem tateH1Hom_surjective (i : ℕ) (hi : Odd i) :
   have hπ : Function.Surjective (groupCohomologyπOdd (rep G M) σ hσ i hi) := by
     rw [← ModuleCat.epi_iff_surjective]
     unfold groupCohomologyπOdd
-    haveI : IsIso ((subCompNormHom (rep G M) σ).moduleCatCyclesIso.inv) :=
+    have : IsIso ((subCompNormHom (rep G M) σ).moduleCatCyclesIso.inv) :=
       Iso.isIso_inv _
-    haveI : IsIso ((groupCohomologyIsoOdd (rep G M) σ hσ i hi).inv) :=
+    have : IsIso ((groupCohomologyIsoOdd (rep G M) σ hσ i hi).inv) :=
       Iso.isIso_inv _
     apply epi_comp
   intro y

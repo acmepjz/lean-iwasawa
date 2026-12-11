@@ -69,8 +69,8 @@ theorem coe_span_X_smul_top_Xinf :
         Submodule ℤ_[p]⟦X⟧ (Additive ↥H.Xinf)) : Set (Additive ↥H.Xinf))
       = ((Subgroup.toAddSubgroup (Subgroup.gammaSubOne H.Xinf H.mul_comm_Xinf' γ) :
           AddSubgroup (Additive ↥H.Xinf)) : Set (Additive ↥H.Xinf)) := by
-  letI := H.XinfUniformSpace
-  haveI : IsUniformGroup ↥H.Xinf := isUniformGroup_of_commGroup
+  let := H.XinfUniformSpace
+  have : IsUniformGroup ↥H.Xinf := isUniformGroup_of_commGroup
   refine Eq.trans (ProP.coe_span_X_smul_top_additive H.isProP_Xinf' H.XinfConjQuotient
     H.continuous_XinfConjQuotient γ (H.tendsto_pow_gammaQuotient γ)) ?_
   ext w
@@ -99,9 +99,9 @@ theorem padicSMul_mem_toAddSubgroup_of_isClosed (S : Subgroup ↥H.Xinf)
     (hx : x ∈ Subgroup.toAddSubgroup S) :
     letI := H.XinfZpModule
     a • x ∈ Subgroup.toAddSubgroup S := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule (1 : H.GG ⧸ H.Xinf)
-  haveI := H.continuousSMul_XinfLambdaModule (1 : H.GG ⧸ H.Xinf)
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule (1 : H.GG ⧸ H.Xinf)
+  have := H.continuousSMul_XinfLambdaModule (1 : H.GG ⧸ H.Xinf)
   have h := IwasawaAlgebra.C_smul_mem_of_isClosed (M := Additive ↥H.Xinf)
     (S := Subgroup.toAddSubgroup S) (Subgroup.isClosed_toAddSubgroup hS) hx a
   rwa [H.XinfLambdaModule_C_smul (1 : H.GG ⧸ H.Xinf) a x] at h
@@ -138,9 +138,9 @@ theorem finite_quotient_xinfZpSubmoduleOfSubgroup (S : Subgroup ↥H.Xinf)
     (hS : IsClosed (S : Set ↥H.Xinf)) (hfin : Finite (↥H.Xinf ⧸ S)) :
     letI := H.XinfZpModule
     Finite ((Additive ↥H.Xinf) ⧸ H.xinfZpSubmoduleOfSubgroup S hS) := by
-  letI := H.XinfZpModule
-  haveI := hfin
-  haveI : Finite (Additive ↥H.Xinf ⧸ Subgroup.toAddSubgroup S) :=
+  let := H.XinfZpModule
+  have := hfin
+  have : Finite (Additive ↥H.Xinf ⧸ Subgroup.toAddSubgroup S) :=
     Finite.of_equiv _ (Subgroup.additiveQuotientEquiv S).symm
   exact Finite.of_equiv _ (IwasawaAlgebra.quotientEquivQuotientAddSubgroupOfCoe
     (H.xinfZpSubmoduleOfSubgroup S hS) (Subgroup.toAddSubgroup S)
@@ -156,10 +156,10 @@ theorem finite_quotient_xinfSubmoduleOfSubgroup (S : Subgroup ↥H.Xinf)
     (hfin : Finite (↥H.Xinf ⧸ S)) :
     letI := H.XinfLambdaModule γ
     Finite ((Additive ↥H.Xinf) ⧸ H.xinfSubmoduleOfSubgroup γ S hS hTS) := by
-  letI := H.XinfLambdaModule γ
-  haveI := H.continuousSMul_XinfLambdaModule γ
-  haveI := hfin
-  haveI : Finite (Additive ↥H.Xinf ⧸ Subgroup.toAddSubgroup S) :=
+  let := H.XinfLambdaModule γ
+  have := H.continuousSMul_XinfLambdaModule γ
+  have := hfin
+  have : Finite (Additive ↥H.Xinf ⧸ Subgroup.toAddSubgroup S) :=
     Finite.of_equiv _ (Subgroup.additiveQuotientEquiv S).symm
   exact Finite.of_equiv _
     (IwasawaAlgebra.quotientEquivQuotientAddSubgroup (Subgroup.toAddSubgroup S)
@@ -194,12 +194,12 @@ theorem xinfZpSubmoduleOfSubgroup_le_span_sup_of_le_topologicalClosure (S : Subg
         ((Ideal.span {((Polynomial.oneAddXPowSubOne ℤ_[p] (p ^ e) : Polynomial ℤ_[p]) :
             ℤ_[p]⟦X⟧)} •
           (⊤ : Submodule ℤ_[p]⟦X⟧ (Additive ↥H.Xinf))).restrictScalars ℤ_[p]) := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
-  haveI := H.continuousSMul_XinfZpModule
-  haveI := H.continuousSMul_XinfLambdaModule γ
-  haveI := H.t2Space_additive_Xinf
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
+  have := H.continuousSMul_XinfZpModule
+  have := H.continuousSMul_XinfLambdaModule γ
+  have := H.t2Space_additive_Xinf
   exact IwasawaAlgebra.le_span_sup_of_le_topologicalClosure _ a _ h
 
 /-! ### Step 3 on `X∞` -/
@@ -239,11 +239,11 @@ theorem moduleFinite_and_isTorsion_Xinf (e : ℕ)
     letI := H.XinfLambdaModule γ
     Module.Finite ℤ_[p]⟦X⟧ (Additive ↥H.Xinf) ∧
       Module.IsTorsion ℤ_[p]⟦X⟧ (Additive ↥H.Xinf) := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
-  haveI := H.continuousSMul_XinfLambdaModule γ
-  haveI := H.t2Space_additive_Xinf
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
+  have := H.continuousSMul_XinfLambdaModule γ
+  have := H.t2Space_additive_Xinf
   exact IwasawaAlgebra.moduleFinite_and_isTorsion_of_le_span
     (H.xinfZpSubmoduleOfSubgroup Y hYcl) a e
     (H.finite_quotient_xinfZpSubmoduleOfSubgroup Y hYcl hMY) hY hfin

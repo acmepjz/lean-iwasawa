@@ -75,8 +75,8 @@ theorem coe_globalFrobAt_inclusion (p : HeightOneSpectrum (𝓞 F))
     (h : E ≤ E') (x : E) :
     ((globalFrobAt F E' p (IntermediateField.inclusion h x) : E') : K)
       = ((globalFrobAt F E p x : E) : K) := by
-  letI : Algebra E E' := (IntermediateField.inclusion h).toRingHom.toAlgebra
-  haveI : IsScalarTower F E E' := IsScalarTower.of_algebraMap_eq fun a => by
+  let : Algebra E E' := (IntermediateField.inclusion h).toRingHom.toAlgebra
+  have : IsScalarTower F E E' := IsScalarTower.of_algebraMap_eq fun a => by
     apply Subtype.ext; rfl
   have key := restrictNormalHom_globalFrobAt F E E' p
   have hx : ((AlgEquiv.restrictNormalHom E (globalFrobAt F E' p) x : E) : K)

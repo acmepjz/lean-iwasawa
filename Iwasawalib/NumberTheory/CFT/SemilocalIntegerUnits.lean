@@ -252,23 +252,23 @@ theorem subsingleton_tateH0_localProductIntegerUnits
     (hτ : ∀ d : decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)),
       d ∈ Subgroup.zpowers τ) :
     Subsingleton (TateH0 (L ≃ₐ[K] L) (Additive (localProductIntegerUnits K L v)) σ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
-  haveI : (w₀ : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal := ⟨w₀.2.symm⟩
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  have : (w₀ : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal := ⟨w₀.2.symm⟩
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m
   set e := MulEquiv.subgroupCongr (stabilizer_placesOver_eq w₀).symm with he_def
-  haveI hloc : Subsingleton (TateH0 (decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)))
+  have hloc : Subsingleton (TateH0 (decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)))
       (Additive ((w₀ : HeightOneSpectrum (𝓞 L)).adicCompletionIntegers L)ˣ) τ) :=
     subsingleton_tateH0_units v (w₀ : HeightOneSpectrum (𝓞 L)) hram hτ
-  haveI hstab : Subsingleton (TateH0 (stabilizer (L ≃ₐ[K] L) w₀)
+  have hstab : Subsingleton (TateH0 (stabilizer (L ≃ₐ[K] L) w₀)
       (Additive ((w₀ : HeightOneSpectrum (𝓞 L)).adicCompletionIntegers L)ˣ) (e τ)) :=
     subsingleton_tateH0_of_groupEquiv e (fun _ _ ↦ rfl)
   have hτ' : ∀ d : stabilizer (L ≃ₐ[K] L) w₀, d ∈ Subgroup.zpowers (e τ) := fun d ↦ by
     obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.1 (hτ (e.symm d))
     refine Subgroup.mem_zpowers_iff.2 ⟨m, ?_⟩
     rw [← map_zpow e τ m, hm, e.apply_symm_apply]
-  haveI := (localIntegerFamily K L v).subsingleton_tateH0_piUnits
+  have := (localIntegerFamily K L v).subsingleton_tateH0_piUnits
     (localIntegerFamily_isStabilizerAction w₀) (localIntegerFamily_isPiAction v) hσ hτ'
   exact subsingleton_tateH0_of_moduleEquiv (localProductIntegerUnitsEquivPiUnits K L v).symm
     (fun g a ↦ (localProductIntegerUnitsEquivPiUnits K L v).injective (by
@@ -283,23 +283,23 @@ theorem subsingleton_tateH1_localProductIntegerUnits
     (hτ : ∀ d : decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)),
       d ∈ Subgroup.zpowers τ) :
     Subsingleton (TateH1 (L ≃ₐ[K] L) (Additive (localProductIntegerUnits K L v)) σ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
-  haveI : (w₀ : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal := ⟨w₀.2.symm⟩
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  have : (w₀ : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal := ⟨w₀.2.symm⟩
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m
   set e := MulEquiv.subgroupCongr (stabilizer_placesOver_eq w₀).symm with he_def
-  haveI hloc : Subsingleton (TateH1 (decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)))
+  have hloc : Subsingleton (TateH1 (decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)))
       (Additive ((w₀ : HeightOneSpectrum (𝓞 L)).adicCompletionIntegers L)ˣ) τ) :=
     subsingleton_tateH1_units v (w₀ : HeightOneSpectrum (𝓞 L)) hram hτ
-  haveI hstab : Subsingleton (TateH1 (stabilizer (L ≃ₐ[K] L) w₀)
+  have hstab : Subsingleton (TateH1 (stabilizer (L ≃ₐ[K] L) w₀)
       (Additive ((w₀ : HeightOneSpectrum (𝓞 L)).adicCompletionIntegers L)ˣ) (e τ)) :=
     subsingleton_tateH1_of_groupEquiv e (fun _ _ ↦ rfl)
   have hτ' : ∀ d : stabilizer (L ≃ₐ[K] L) w₀, d ∈ Subgroup.zpowers (e τ) := fun d ↦ by
     obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.1 (hτ (e.symm d))
     refine Subgroup.mem_zpowers_iff.2 ⟨m, ?_⟩
     rw [← map_zpow e τ m, hm, e.apply_symm_apply]
-  haveI := (localIntegerFamily K L v).subsingleton_tateH1_piUnits
+  have := (localIntegerFamily K L v).subsingleton_tateH1_piUnits
     (localIntegerFamily_isStabilizerAction w₀) (localIntegerFamily_isPiAction v) hσ hτ'
   exact subsingleton_tateH1_of_moduleEquiv (localProductIntegerUnitsEquivPiUnits K L v).symm
     (fun g a ↦ (localProductIntegerUnitsEquivPiUnits K L v).injective (by

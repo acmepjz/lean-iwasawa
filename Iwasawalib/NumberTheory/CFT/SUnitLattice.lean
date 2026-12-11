@@ -296,7 +296,7 @@ instance finite_ker_sLogHyp :
   have hinj : Function.Injective ι := by
     intro x y hxy
     exact Subtype.ext (Additive.toMul.injective (Subtype.ext hxy))
-  haveI : Finite ((NumberField.Units.torsion L : Set (𝓞 L)ˣ)) :=
+  have : Finite ((NumberField.Units.torsion L : Set (𝓞 L)ˣ)) :=
     inferInstanceAs (Finite (NumberField.Units.torsion L))
   have hfin : (Set.range ι).Finite := by
     refine Set.Finite.subset
@@ -307,7 +307,7 @@ instance finite_ker_sLogHyp :
       (Additive.toMul (x : Additive (T.unit L)) : T.unit L).2
       ((mem_ker_sLogHyp_iff L T).1 x.2)
     exact ⟨u, hu, hux⟩
-  haveI := hfin.to_subtype
+  have := hfin.to_subtype
   refine Finite.of_injective (fun x ↦ (⟨ι x, Set.mem_range_self x⟩ : Set.range ι)) ?_
   intro x y h
   have h' : ι x = ι y := congrArg (fun z : Set.range ι ↦ (z : Lˣ)) h

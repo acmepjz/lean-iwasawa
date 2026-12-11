@@ -115,12 +115,12 @@ theorem moduleFinite_quotient_X_smul_of_le_span (Y : Submodule ℤ_[p] M) (a : F
       (M ⧸ ((Ideal.span {(X : ℤ_[p]⟦X⟧)} • (⊤ : Submodule ℤ_[p]⟦X⟧ M)).restrictScalars
         ℤ_[p])) := by
   classical
-  haveI := hMY
+  have := hMY
   set N : Submodule ℤ_[p] M :=
     (Ideal.span {(X : ℤ_[p]⟦X⟧)} • (⊤ : Submodule ℤ_[p]⟦X⟧ M)).restrictScalars ℤ_[p] with hN
   set s : Finset (M ⧸ N) := a.image N.mkQ with hs
   set S : Submodule ℤ_[p] (M ⧸ N) := Submodule.span ℤ_[p] (s : Set (M ⧸ N)) with hS
-  haveI : Module.Finite ℤ_[p] ↥S := Module.Finite.iff_fg.2 ⟨s, rfl⟩
+  have : Module.Finite ℤ_[p] ↥S := Module.Finite.iff_fg.2 ⟨s, rfl⟩
   have hker : Y ≤ LinearMap.ker (S.mkQ.comp N.mkQ) := by
     intro y hy
     obtain ⟨v, hv, w, hw, rfl⟩ := Submodule.mem_sup.1 (hY hy)
@@ -132,13 +132,13 @@ theorem moduleFinite_quotient_X_smul_of_le_span (Y : Submodule ℤ_[p] M) (a : F
     simp only [LinearMap.mem_ker, LinearMap.coe_comp, Function.comp_apply, hvw,
       Submodule.mkQ_apply]
     exact (Submodule.Quotient.mk_eq_zero S).2 hvS
-  haveI : Finite ((M ⧸ N) ⧸ S) := by
+  have : Finite ((M ⧸ N) ⧸ S) := by
     refine Finite.of_surjective (Submodule.liftQ Y _ hker) ?_
     refine Function.Surjective.of_comp (g := Y.mkQ) ?_
     have h : (Submodule.liftQ Y (S.mkQ.comp N.mkQ) hker) ∘ Y.mkQ = S.mkQ ∘ N.mkQ := rfl
     rw [h]
     exact (Submodule.mkQ_surjective S).comp (Submodule.mkQ_surjective N)
-  haveI : Module.Finite ℤ_[p] ((M ⧸ N) ⧸ S) := Module.Finite.of_finite
+  have : Module.Finite ℤ_[p] ((M ⧸ N) ⧸ S) := Module.Finite.of_finite
   exact Module.Finite.of_submodule_quotient S
 
 end Coinvariants
@@ -348,19 +348,19 @@ theorem moduleFinite_and_isTorsion_of_le_span (Y : Submodule ℤ_[p] M) (a : Fin
       (lsmulZp M ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧)) Y)) :
     Module.Finite ℤ_[p]⟦X⟧ M ∧ Module.IsTorsion ℤ_[p]⟦X⟧ M := by
   classical
-  haveI := hMY
+  have := hMY
   have hYX : Y ≤ Submodule.span ℤ_[p] (a : Set M) ⊔
       ((Ideal.span {(X : ℤ_[p]⟦X⟧)} • (⊤ : Submodule ℤ_[p]⟦X⟧ M)).restrictScalars ℤ_[p]) :=
     hY.trans (sup_le_sup_left
       (fun x hx ↦ omega_smul_top_le_X_smul_top (M := M) e hx) _)
-  haveI : Module.Finite ℤ_[p]
+  have : Module.Finite ℤ_[p]
       (M ⧸ ((Ideal.span {(X : ℤ_[p]⟦X⟧)} • (⊤ : Submodule ℤ_[p]⟦X⟧ M)).restrictScalars ℤ_[p])) :=
     moduleFinite_quotient_X_smul_of_le_span Y a hMY hYX
-  haveI hfgL : Module.Finite ℤ_[p]⟦X⟧ M :=
+  have hfgL : Module.Finite ℤ_[p]⟦X⟧ M :=
     lambdaModuleFinite_of_moduleFinite_quotient_X_smul this
   refine ⟨hfgL, ?_⟩
   refine isTorsion_of_forall_ge_finrank_quotSMulTop_omega_le e a.card fun n hn ↦ ?_
-  haveI := hfin n hn
+  have := hfin n hn
   refine le_trans (finrank_quotSMulTop_le_card _
     (Submodule.map (lsmulZp M ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧)) Y)
     inferInstance
@@ -375,7 +375,7 @@ generated and torsion — true, and here obtained by actually running Nakayama
 bound (`IwasawaAlgebra.exists_bound_finrank_quotSMulTop_omega`). -/
 theorem moduleFinite_and_isTorsion_of_finite (h : Finite M) :
     Module.Finite ℤ_[p]⟦X⟧ M ∧ Module.IsTorsion ℤ_[p]⟦X⟧ M := by
-  haveI := h
+  have := h
   refine moduleFinite_and_isTorsion_of_le_span (⊥ : Submodule ℤ_[p] M) ∅ 0
     (Finite.of_surjective _ (Submodule.mkQ_surjective (⊥ : Submodule ℤ_[p] M))) bot_le
     fun n _ ↦ Finite.of_surjective _ (Submodule.mkQ_surjective _)

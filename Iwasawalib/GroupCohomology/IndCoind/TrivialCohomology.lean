@@ -134,9 +134,9 @@ instance trivialTateCohomology_coind₁AsPi : TrivialTateCohomology (Rep.coind�
   classical
   refine .of_cases fun H ↦ ?_
   -- Let's collect some trivialities.
-  letI : Fintype G := .ofFinite _
-  letI : Fintype H := .ofFinite _
-  letI : Fintype (G ⧸ H) := @Fintype.ofFinite _ Subgroup.finite_quotient_of_finiteIndex
+  let : Fintype G := .ofFinite _
+  let : Fintype H := .ofFinite _
+  let : Fintype (G ⧸ H) := @Fintype.ofFinite _ Subgroup.finite_quotient_of_finiteIndex
   have aux (f : G → A) (x : G) :
       ∑ y : G ⧸ H, ∑ h : H, (if x * h = y.out then f (y.out * (↑h)⁻¹) else 0) = f x := by
     rw [Finset.sum_comm, ← Fintype.sum_prod_type', ← Fintype.sum_ite_eq x f]

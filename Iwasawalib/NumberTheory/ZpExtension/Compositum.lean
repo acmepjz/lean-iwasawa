@@ -206,8 +206,8 @@ theorem finiteDimensional_adjoin_of_isGalois [IsGalois F A] [FiniteDimensional F
 
 theorem finrank_adjoin_dvd [IsGalois F A] [FiniteDimensional F A] :
     Module.finrank F' ↥(adjoin F' (A : Set Ω)) ∣ Module.finrank F A := by
-  haveI := isGalois_adjoin (F' := F') A
-  haveI := finiteDimensional_adjoin_of_isGalois (F' := F') A
+  have := isGalois_adjoin (F' := F') A
+  have := finiteDimensional_adjoin_of_isGalois (F' := F') A
   rw [← IsGalois.card_aut_eq_finrank F' ↥(adjoin F' (A : Set Ω)),
     ← IsGalois.card_aut_eq_finrank F A]
   exact card_gal_adjoin_dvd A
@@ -225,9 +225,9 @@ variable {F F' Ω : Type*} [Field F] [Field F'] [Field Ω]
 theorem _root_.NumberField.isUnramifiedEverywhere_adjoin [Normal F A]
     [NumberField.IsUnramifiedEverywhere F ↥A] :
     NumberField.IsUnramifiedEverywhere F' ↥(adjoin F' (A : Set Ω)) := by
-  haveI : Algebra.IsAlgebraic F' Ω := Algebra.IsAlgebraic.tower_top (K := F) (L := F') (A := Ω)
-  haveI : Algebra.IsAlgebraic (↥A) Ω := Algebra.IsAlgebraic.tower_top (K := F) (A := Ω) (L := ↥A)
-  haveI : Algebra.IsAlgebraic ↥(adjoin F' (A : Set Ω)) Ω :=
+  have : Algebra.IsAlgebraic F' Ω := Algebra.IsAlgebraic.tower_top (K := F) (L := F') (A := Ω)
+  have : Algebra.IsAlgebraic (↥A) Ω := Algebra.IsAlgebraic.tower_top (K := F) (A := Ω) (L := ↥A)
+  have : Algebra.IsAlgebraic ↥(adjoin F' (A : Set Ω)) Ω :=
     Algebra.IsAlgebraic.tower_top (K := F') (A := Ω) (L := ↥(adjoin F' (A : Set Ω)))
   rw [NumberField.isUnramifiedEverywhere_iff]
   intro v hv
@@ -297,9 +297,9 @@ theorem adjoin_le_lift_maximalGaloisSExtension
     adjoin F' (A : Set Ω) ≤
       lift (maximalGaloisSExtension F'
         (NumberField.maximalUnramifiedAbelianExtension F' Ω) {p}) := by
-  haveI := isAbelianGalois_adjoin (F' := F') A
-  haveI := isSExtension_singleton_adjoin (F' := F') (p := p) A
-  haveI := NumberField.isUnramifiedEverywhere_adjoin (F' := F') A
+  have := isAbelianGalois_adjoin (F' := F') A
+  have := isSExtension_singleton_adjoin (F' := F') (p := p) A
+  have := NumberField.isUnramifiedEverywhere_adjoin (F' := F') A
   exact le_lift_maximalGaloisSExtension {p}
     (NumberField.le_maximalUnramifiedAbelianExtension F' Ω _)
 
@@ -331,8 +331,8 @@ theorem adjoin_le_lift_maximalGaloisSExtension_of_ringHom {F F' Ω : Type*}
     adjoin F' (A : Set Ω) ≤
       lift (maximalGaloisSExtension F'
         (NumberField.maximalUnramifiedAbelianExtension F' Ω) {p}) := by
-  letI : Algebra F F' := f.toAlgebra
-  haveI : IsScalarTower F F' Ω := IsScalarTower.of_algebraMap_eq hf
+  let : Algebra F F' := f.toAlgebra
+  have : IsScalarTower F F' Ω := IsScalarTower.of_algebraMap_eq hf
   exact adjoin_le_lift_maximalGaloisSExtension A
 
 end Pack

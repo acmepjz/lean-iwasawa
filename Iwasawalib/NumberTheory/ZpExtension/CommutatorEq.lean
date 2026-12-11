@@ -178,7 +178,7 @@ include hXc hγ
 omit hX in
 /-- `Γ = G ⧸ X` is commutative, being topologically cyclic. -/
 theorem mul_comm_quotient (σ τ : G ⧸ X) : σ * τ = τ * σ := by
-  haveI : IsClosed (X : Set G) := hXc
+  have : IsClosed (X : Set G) := hXc
   refine mul_comm_of_dense hγ ?_ σ τ
   rintro _ ⟨m, rfl⟩ _ ⟨n, rfl⟩
   exact (Commute.refl γ).zpow_zpow m n
@@ -200,7 +200,7 @@ omit hγ in
 /-- `T X` is closed in `X`. -/
 theorem isClosed_gammaSubOne [CompactSpace G] [T2Space G] :
     IsClosed (gammaSubOne X hX γ : Set X) := by
-  haveI := compactSpace_of_isClosed X hXc
+  have := compactSpace_of_isClosed X hXc
   rw [coe_gammaSubOne]
   refine (isCompact_range ?_).isClosed
   exact (continuous_conjAct_left X hX γ).mul continuous_inv
@@ -271,7 +271,7 @@ variable [CompactSpace G] [T2Space G]
 omit hγ in
 /-- `T X`, viewed in `G`, is closed. -/
 theorem isClosed_gammaSubOneG : IsClosed (gammaSubOneG X hX γ : Set G) := by
-  haveI := compactSpace_of_isClosed X hXc
+  have := compactSpace_of_isClosed X hXc
   have hc : IsCompact (gammaSubOne X hX γ : Set X) :=
     (isClosed_gammaSubOne X hX γ hXc).isCompact
   have : (gammaSubOneG X hX γ : Set G) = Subtype.val '' (gammaSubOne X hX γ : Set X) := rfl

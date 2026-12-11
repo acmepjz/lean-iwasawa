@@ -139,7 +139,7 @@ theorem continuous_fixingSubgroupEquiv :
   rw [map_one, krullTopology_mem_nhds_one_iff] at hN
   obtain ⟨F, hFfin, hFN⟩ := hN
   obtain ⟨α, hα⟩ := IntermediateField.exists_adjoin_simple_eq (↥E) L F
-  haveI : FiniteDimensional K K⟮α⟯ :=
+  have : FiniteDimensional K K⟮α⟯ :=
     IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (R := K) α)
   have hopen : IsOpen ((Subtype.val ⁻¹' (K⟮α⟯.fixingSubgroup : Set Gal(L/K))) :
       Set ↥E.fixingSubgroup) :=

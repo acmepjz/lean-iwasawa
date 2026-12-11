@@ -304,7 +304,7 @@ theorem herbrand_units_eq_two_of_ringEquiv_complex {F : Type*} [Fintype G] [Fiel
     (he : ∀ z : F, e (σ • z) = (starRingEnd ℂ) (e z)) :
     CyclicTate.herbrand G (Additive Fˣ) σ = 2 := by
   set φ := galComplexRealEquiv h1 hσ with hφ
-  letI : MulSemiringAction G ℂ := MulSemiringAction.compHom ℂ φ.toMonoidHom
+  let : MulSemiringAction G ℂ := MulSemiringAction.compHom ℂ φ.toMonoidHom
   have hact : ∀ (g : G) (z : ℂ), g • z = φ g z := fun _ _ ↦ rfl
   have hequiv : ∀ (g : G) (z : F), e (g • z) = g • e z := by
     intro g z

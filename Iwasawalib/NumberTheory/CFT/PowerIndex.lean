@@ -219,7 +219,7 @@ theorem powIndex_mul_powIndex_mul_powKer {n : ℕ} (hn : n ≠ 0) (i : A →+ B)
     (hex : ∀ b : B, p b = 0 ↔ ∃ a : A, i a = b) :
     powIndex n A * powIndex n C * powKer n B
       = powIndex n B * powKer n A * powKer n C := by
-  haveI : NeZero n := ⟨hn⟩
+  have : NeZero n := ⟨hn⟩
   have hse : CyclicTate.IsShortExact (toEquivariant n i) (toEquivariant n p) :=
     ⟨hi, hp, hex⟩
   have := hse.card_tate_alternating (σ := cycGen n)
@@ -248,7 +248,7 @@ variable (n : ℕ) (A : Type*) [AddCommGroup A] [Finite A]
 /-- **`[A : nA] = #A[n]` for a finite abelian group.**  Both counts are the order of the same
 Tate cohomology group of the trivial action. -/
 theorem powIndex_eq_powKer_of_finite (hn : n ≠ 0) : powIndex n A = powKer n A := by
-  haveI : NeZero n := ⟨hn⟩
+  have : NeZero n := ⟨hn⟩
   rw [← card_tateH0_trivialAction (A := A) (cycGen n), ← card_tateH1_trivialAction (A := A)
     (cycGen n)]
   exact card_tateH0_eq_card_tateH1 _
@@ -304,7 +304,7 @@ theorem powIndex_mul_powKer_of_injective (hn : n ≠ 0) (f : A →+ B)
 /-- A subgroup of finite index has the same `[· : n ·] / #·[n]` ratio as the whole group. -/
 theorem powIndex_mul_powKer_of_finiteIndex (hn : n ≠ 0) (N : AddSubgroup A) [Finite (A ⧸ N)] :
     powIndex n N * powKer n A = powIndex n A * powKer n N := by
-  haveI : Finite (A ⧸ N.subtype.range) := by
+  have : Finite (A ⧸ N.subtype.range) := by
     rwa [AddSubgroup.range_subtype]
   exact powIndex_mul_powKer_of_injective hn N.subtype (fun _ _ h ↦ Subtype.ext h)
 
@@ -408,9 +408,9 @@ theorem finrank_int_eq_zero_of_finite (D : Type*) [AddCommGroup D] [Finite D] :
 theorem finrank_prod_finite (F D : Type*) [AddCommGroup F] [AddCommGroup D]
     [Module.Free ℤ F] [Module.Finite ℤ F] [Finite D] :
     finrank ℤ (F × D) = finrank ℤ F := by
-  haveI : Module.Finite ℤ D := Module.Finite.of_finite
+  have : Module.Finite ℤ D := Module.Finite.of_finite
   set N : Submodule ℤ (F × D) := LinearMap.ker (LinearMap.fst ℤ F D) with hN
-  haveI : Finite N := Finite.of_injective (fun x : N ↦ ((x : F × D).2 : D)) (by
+  have : Finite N := Finite.of_injective (fun x : N ↦ ((x : F × D).2 : D)) (by
     rintro ⟨⟨a, b⟩, ha⟩ ⟨⟨a', b'⟩, ha'⟩ h
     have ha0 : a = 0 := ha
     have ha0' : a' = 0 := ha'
@@ -431,9 +431,9 @@ theorem powIndex_eq_pow_finrank_mul_powKer {n : ℕ} (hn : n ≠ 0) (A : Type*) 
     [AddGroup.FG A] : powIndex n A = n ^ finrank ℤ A * powKer n A := by
   classical
   obtain ⟨m, ι, fι, p, hp, e, ⟨φ⟩⟩ := AddCommGroup.equiv_free_prod_directSum_zmod A
-  haveI : ∀ i, NeZero (p i ^ e i) := fun i ↦ ⟨pow_ne_zero _ (hp i).pos.ne'⟩
-  haveI : ∀ i, Finite (ZMod (p i ^ e i)) := fun i ↦ inferInstance
-  haveI : Finite (DirectSum ι fun i ↦ ZMod (p i ^ e i)) :=
+  have : ∀ i, NeZero (p i ^ e i) := fun i ↦ ⟨pow_ne_zero _ (hp i).pos.ne'⟩
+  have : ∀ i, Finite (ZMod (p i ^ e i)) := fun i ↦ inferInstance
+  have : Finite (DirectSum ι fun i ↦ ZMod (p i ^ e i)) :=
     Finite.of_equiv _ (DFinsupp.equivFunOnFintype (β := fun i ↦ ZMod (p i ^ e i))).symm
   set D := DirectSum ι fun i ↦ ZMod (p i ^ e i) with hD
   set F := (Fin m →₀ ℤ) with hF
@@ -441,7 +441,7 @@ theorem powIndex_eq_pow_finrank_mul_powKer {n : ℕ} (hn : n ≠ 0) (A : Type*) 
   have hfapp : ∀ a : A, f a = (φ a).1 := fun a ↦ rfl
   have hfsurj : Function.Surjective f := fun y ↦ ⟨φ.symm (y, 0), by
     rw [hfapp, φ.apply_symm_apply]⟩
-  haveI : Finite f.ker := Finite.of_injective (fun x : f.ker ↦ ((φ (x : A)).2 : D)) (by
+  have : Finite f.ker := Finite.of_injective (fun x : f.ker ↦ ((φ (x : A)).2 : D)) (by
     rintro ⟨a, ha⟩ ⟨a', ha'⟩ h
     have h1 : (φ a).1 = 0 := ha
     have h2 : (φ a').1 = 0 := ha'

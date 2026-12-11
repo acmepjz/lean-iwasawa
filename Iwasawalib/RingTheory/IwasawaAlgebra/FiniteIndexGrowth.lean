@@ -88,10 +88,10 @@ theorem muMod_and_lambdaMod_submodule_eq {M : Type*} [AddCommGroup M] [Module �
     [Module.Finite ℤ_[p]⟦X⟧ M] (hM : Module.IsTorsion ℤ_[p]⟦X⟧ M)
     (Y : Submodule ℤ_[p]⟦X⟧ M) [Finite (M ⧸ Y)] :
     muMod p Y = muMod p M ∧ lambdaMod p Y = lambdaMod p M := by
-  haveI : Subsingleton (LinearMap.ker Y.subtype) := by
+  have : Subsingleton (LinearMap.ker Y.subtype) := by
     rw [LinearMap.ker_eq_bot.2 (Submodule.subtype_injective Y)]
     infer_instance
-  haveI : Module.IsPseudoNull ℤ_[p]⟦X⟧ (M ⧸ LinearMap.range Y.subtype) := by
+  have : Module.IsPseudoNull ℤ_[p]⟦X⟧ (M ⧸ LinearMap.range Y.subtype) := by
     rw [Submodule.range_subtype Y]
     exact (isPseudoNull_iff_finite p (M ⧸ Y)).2 inferInstance
   have hpi : (Y.subtype).IsPseudoIsomorphism := ⟨inferInstance, inferInstance⟩
@@ -124,7 +124,7 @@ theorem exists_factorization_card_quotient_smul_submodule
   have hfinY : ∀ n, n₀ ≤ n →
       Finite (QuotSMulTop ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) Y) := by
     intro n hn
-    haveI := hfin n hn
+    have := hfin n hn
     have h1 : Nat.card (M ⧸ (((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • Y))
         ≠ 0 := Nat.card_ne_zero.2 ⟨⟨0⟩, inferInstance⟩
     rw [hcard n] at h1
@@ -132,7 +132,7 @@ theorem exists_factorization_card_quotient_smul_submodule
   have hfinM : ∀ n, n₀ ≤ n →
       Finite (QuotSMulTop ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) M) := by
     intro n hn
-    haveI := hfin n hn
+    have := hfin n hn
     exact Module.finite_quotient_of_le
       (Submodule.smul_mono_right' ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧)
         (le_top : Y ≤ ⊤))
@@ -145,7 +145,7 @@ theorem exists_factorization_card_quotient_smul_submodule
   have hYne : Nat.card (M ⧸ Y) ≠ 0 := Nat.card_ne_zero.2 ⟨⟨0⟩, inferInstance⟩
   have hQne : Nat.card (QuotSMulTop
       ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) Y) ≠ 0 := by
-    haveI := hfinY n hn0
+    have := hfinY n hn0
     exact Nat.card_ne_zero.2 ⟨⟨0⟩, inferInstance⟩
   rw [hcard n, Nat.factorization_mul hYne hQne]
   simp only [Finsupp.add_apply, Nat.cast_add]
@@ -169,7 +169,7 @@ theorem exists_multiplicity_card_quotient_smul_submodule
   obtain ⟨-, -, -, -, ν, N, hN⟩ :=
     exists_factorization_card_quotient_smul_submodule Y e n₀ he hfin
   refine ⟨muMod p M, lambdaMod p M, ν, max n₀ N, fun n hn ↦ ?_⟩
-  haveI := hfin n (le_of_lt (lt_of_le_of_lt (le_max_left _ _) hn))
+  have := hfin n (le_of_lt (lt_of_le_of_lt (le_max_left _ _) hn))
   rw [Nat.multiplicity_eq_factorization hp.out]
   exact hN n (le_of_lt (lt_of_le_of_lt (le_max_right _ _) hn))
 
@@ -198,7 +198,7 @@ theorem exists_factorization_card_quotient_smul_submodule_of_isTorsion
   have hfinY : ∀ n, n₀ ≤ n →
       Finite (QuotSMulTop ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) Y) := by
     intro n hn
-    haveI := hfin n hn
+    have := hfin n hn
     have h1 : Nat.card (M ⧸ (((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • Y))
         ≠ 0 := Nat.card_ne_zero.2 ⟨⟨0⟩, inferInstance⟩
     rw [hcard n] at h1
@@ -215,7 +215,7 @@ theorem exists_factorization_card_quotient_smul_submodule_of_isTorsion
   have hYne : Nat.card (M ⧸ Y) ≠ 0 := Nat.card_ne_zero.2 ⟨⟨0⟩, inferInstance⟩
   have hQne : Nat.card (QuotSMulTop
       ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) Y) ≠ 0 := by
-    haveI := hfinY n hn0
+    have := hfinY n hn0
     exact Nat.card_ne_zero.2 ⟨⟨0⟩, inferInstance⟩
   rw [hcard n, Nat.factorization_mul hYne hQne]
   simp only [Finsupp.add_apply, Nat.cast_add]
@@ -240,7 +240,7 @@ theorem exists_multiplicity_card_quotient_smul_submodule_of_isTorsion
   obtain ⟨-, -, ν, N, hN⟩ :=
     exists_factorization_card_quotient_smul_submodule_of_isTorsion hM Y e n₀ he hfin
   refine ⟨muMod p M, lambdaMod p M, ν, max n₀ N, fun n hn ↦ ?_⟩
-  haveI := hfin n (le_of_lt (lt_of_le_of_lt (le_max_left _ _) hn))
+  have := hfin n (le_of_lt (lt_of_le_of_lt (le_max_left _ _) hn))
   rw [Nat.multiplicity_eq_factorization hp.out]
   exact hN n (le_of_lt (lt_of_le_of_lt (le_max_right _ _) hn))
 

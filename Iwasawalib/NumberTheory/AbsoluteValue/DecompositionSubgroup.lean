@@ -527,8 +527,8 @@ theorem exists_liesOver_of_isNonarchimedean
     ∃ w : AbsoluteValue K ℝ, w.LiesOver v := by
   have hnorm : ∀ x : F, ‖algebraMap F v.Completion x‖ = v x := fun x =>
     UniformSpace.Completion.norm_coe (WithAbs.toAbs v x)
-  letI : IsUltrametricDist v.Completion := isUltrametricDist_completion hna
-  letI : NontriviallyNormedField v.Completion :=
+  let : IsUltrametricDist v.Completion := isUltrametricDist_completion hna
+  let : NontriviallyNormedField v.Completion :=
     { (inferInstance : NormedField v.Completion) with
       non_trivial := by
         obtain ⟨y, hy⟩ := hnt.exists_abv_gt_one
@@ -540,7 +540,7 @@ theorem exists_liesOver_of_isNonarchimedean
     intro x
     rw [AlgHom.commutes]
     exact IsScalarTower.algebraMap_apply F v.Completion Ω x
-  letI : NormedField Ω := spectralNorm.normedField v.Completion Ω
+  let : NormedField Ω := spectralNorm.normedField v.Completion Ω
   let W : AbsoluteValue Ω ℝ := NormedField.toAbsoluteValue Ω
   refine ⟨W.comp (f := (ψ : K →+* Ω)) (ψ : K →+* Ω).injective, ?_⟩
   rw [liesOver_iff]
@@ -558,7 +558,7 @@ theorem exists_liesOver_of_not_isNonarchimedean
     (v : AbsoluteValue F ℝ) (h : ¬ IsNonarchimedean v) :
     ∃ w : AbsoluteValue K ℝ, w.LiesOver v := by
   obtain ⟨φ, hφ⟩ := v.exists_ringHom_complex_of_not_isNonarchimedean h
-  letI : Algebra F ℂ := φ.toAlgebra
+  let : Algebra F ℂ := φ.toAlgebra
   let ψ : K →ₐ[F] ℂ := IsAlgClosed.lift
   let w₀ : AbsoluteValue K ℝ := NumberField.place (ψ : K →+* ℂ)
   have hres : w₀.comp (algebraMap F K).injective ≈ v := by
@@ -865,7 +865,7 @@ theorem exists_algHom_apply_eq_of_comp_eq [Normal F K] {v w : AbsoluteValue K �
   have hcar : ϕ.carrier = ⊤ := by
     by_contra hne
     obtain ⟨α, -, hα⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.2 hne)
-    haveI hEnormal : Normal F ϕ.carrier := hϕ.1.1
+    have hEnormal : Normal F ϕ.carrier := hϕ.1.1
     set E := ϕ.carrier with hE
     -- extend the embedding to the whole of `K`
     set τ₀ : K →ₐ[F] K := ϕ.emb.liftNormal K with hτ₀
@@ -884,11 +884,11 @@ theorem exists_algHom_apply_eq_of_comp_eq [Normal F K] {v w : AbsoluteValue K �
     set N : IntermediateField E K := adjoin E (p.rootSet K) with hN
     have hsp : ((p.map (algebraMap F E)).map (algebraMap E K)).Splits := by
       rw [Polynomial.map_map, ← IsScalarTower.algebraMap_eq]; exact hsplits
-    haveI hNsf : IsSplittingField E N (p.map (algebraMap F E)) := by
+    have hNsf : IsSplittingField E N (p.map (algebraMap F E)) := by
       have h6 := adjoin_rootSet_isSplittingField (K := E) (L := K) hsp
       rwa [hrs] at h6
-    haveI hNnormal : Normal E N := Normal.of_isSplittingField (p.map (algebraMap F E))
-    haveI hNfin : FiniteDimensional E N := by
+    have hNnormal : Normal E N := Normal.of_isSplittingField (p.map (algebraMap F E))
+    have hNfin : FiniteDimensional E N := by
       refine finiteDimensional_adjoin ?_
       intro y _
       exact (Algebra.IsIntegral.isIntegral (R := F) y).tower_top
@@ -915,7 +915,7 @@ theorem exists_algHom_apply_eq_of_comp_eq [Normal F K] {v w : AbsoluteValue K �
       constructor
       · show Normal F (N.restrictScalars F)
         rw [hN, IntermediateField.restrictScalars_adjoin_eq_sup]
-        haveI : Normal F (adjoin F (p.rootSet K)) :=
+        have : Normal F (adjoin F (p.rootSet K)) :=
           Normal.of_isSplittingField (E := adjoin F (p.rootSet K)) p
             (hFEp := adjoin_rootSet_isSplittingField hsplits)
         exact IntermediateField.normal_sup F K _ _

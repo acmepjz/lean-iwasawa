@@ -123,7 +123,7 @@ theorem omega_eq_omega_mul_nu (α : PadicAlgCl p) {n e : ℕ} (h : e ≤ n) :
 
 theorem isDistinguishedAt_nu' {n e : ℕ} (h : e ≤ n) :
     (Polynomial.nu ℤ_[p] p n e).IsDistinguishedAt (IsLocalRing.maximalIdeal ℤ_[p]) := by
-  haveI : (Ideal.span {(p : ℤ_[p])}).IsPrime := by
+  have : (Ideal.span {(p : ℤ_[p])}).IsPrime := by
     rw [← PadicInt.maximalIdeal_eq_span_p]
     infer_instance
   rw [PadicInt.maximalIdeal_eq_span_p]
@@ -231,7 +231,7 @@ theorem exists_multiplicity_card_quotSMulTop_omega
         = (mu : ℤ) * (p : ℤ) ^ n + (lambda : ℤ) * n + nu := by
   obtain ⟨-, ν, N, hN⟩ := exists_factorization_card_quotSMulTop_omega n₀ hfin
   refine ⟨muMod p M, lambdaMod p M, ν, max n₀ N, fun n hn ↦ ?_⟩
-  haveI := hfin n (le_of_lt (lt_of_le_of_lt (le_max_left _ _) hn))
+  have := hfin n (le_of_lt (lt_of_le_of_lt (le_max_left _ _) hn))
   rw [Nat.multiplicity_eq_factorization hp.out]
   exact hN n (le_of_lt (lt_of_le_of_lt (le_max_right _ _) hn))
 
@@ -247,7 +247,7 @@ theorem exists_multiplicity_card_quotSMulTop_nu
         = (mu : ℤ) * (p : ℤ) ^ n + (lambda : ℤ) * n + nu := by
   obtain ⟨-, ν, N, hN⟩ := exists_factorization_card_quotSMulTop_nu e n₀ he hfin
   refine ⟨muMod p M, lambdaMod p M, ν, max n₀ N, fun n hn ↦ ?_⟩
-  haveI := hfin n (le_of_lt (lt_of_le_of_lt (le_max_left _ _) hn))
+  have := hfin n (le_of_lt (lt_of_le_of_lt (le_max_left _ _) hn))
   rw [Nat.multiplicity_eq_factorization hp.out]
   exact hN n (le_of_lt (lt_of_le_of_lt (le_max_right _ _) hn))
 

@@ -72,11 +72,11 @@ theorem coe_span_X_smul_top_additive :
     (((Ideal.span {(X : ℤ_[p]⟦X⟧)} • (⊤ : Submodule ℤ_[p]⟦X⟧ (Additive G))) :
         Submodule ℤ_[p]⟦X⟧ (Additive G)) : Set (Additive G))
       = Set.range fun g : G ↦ Additive.ofMul ((f γ g : G) / g) := by
-  letI := additivePadicModule hG
-  haveI := continuousSMul_additivePadicModule hG
-  letI := additiveMulAut f
-  haveI := continuousSMul_additiveMulAut f hf
-  haveI := smulCommClass_additiveMulAut hG f hf
+  let := additivePadicModule hG
+  have := continuousSMul_additivePadicModule hG
+  let := additiveMulAut f
+  have := continuousSMul_additiveMulAut f hf
+  have := smulCommClass_additiveMulAut hG f hf
   refine Eq.trans (IwasawaAlgebra.coe_span_X_smul_top
     (IwasawaAlgebra.isUnifTopNilpotent_gammaEnd_sub_one γ hγ)
     ((IwasawaAlgebra.continuous_gammaEnd γ).sub continuous_id)) ?_

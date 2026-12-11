@@ -143,7 +143,7 @@ theorem exists_bound_factor (g : ℤ_[p]⟦X⟧) (e : ℕ)
     · exact le_of_eq (finrank_eq_zero_of_smul_eq_zero
         (pow_ne_zero e (PadicInt.prime_p (p := p)).ne_zero)
         (smul_eq_zero_torsionBy (pow_p_smul_quotient_eq_zero e) G))
-  · haveI := finite_quotient_span_pow hF e
+  · have := finite_quotient_span_pow hF e
     refine ⟨e * F.natDegree, fun G ↦ ⟨?_, ?_⟩⟩
     · rw [← finrank_quotient_span_pow hF e]
       exact finrank_quotSMulTop_le G
@@ -163,18 +163,18 @@ theorem exists_bound_of_isTorsion (M : Type*) [AddCommGroup M] [Module ℤ_[p] M
   classical
   obtain ⟨ι, hι, g, e, -, -, hgcases, hpis⟩ := exists_isPseudoIsomorphic_pi hM
   obtain ⟨φ, hφ⟩ := hpis.exists_isPseudoIsomorphism
-  haveI := hφ.isPseudoNull_ker
-  haveI := hφ.isPseudoNull_coker
-  haveI : Finite (LinearMap.ker φ) := finite_of_isPseudoNull (p := p) (↥(LinearMap.ker φ))
-  haveI : Finite (((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {g i ^ e i}) ⧸ LinearMap.range φ) :=
+  have := hφ.isPseudoNull_ker
+  have := hφ.isPseudoNull_coker
+  have : Finite (LinearMap.ker φ) := finite_of_isPseudoNull (p := p) (↥(LinearMap.ker φ))
+  have : Finite (((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {g i ^ e i}) ⧸ LinearMap.range φ) :=
     finite_of_isPseudoNull (p := p) (((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {g i ^ e i}) ⧸ LinearMap.range φ)
   choose b hb using fun i ↦ exists_bound_factor (g i) (e i) (hgcases i)
   refine ⟨∑ i, b i, fun F hF ↦ ?_⟩
-  haveI := hF.finite_quotient_powerSeries
-  haveI : ∀ i : ι, Module.Finite ℤ_[p]
+  have := hF.finite_quotient_powerSeries
+  have : ∀ i : ι, Module.Finite ℤ_[p]
       (QuotSMulTop (F : ℤ_[p]⟦X⟧) (ℤ_[p]⟦X⟧ ⧸ Ideal.span {g i ^ e i})) := fun i ↦
     Module.Finite.quotSMulTop ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) _
-  haveI : ∀ i : ι, Module.Finite ℤ_[p]
+  have : ∀ i : ι, Module.Finite ℤ_[p]
       (Submodule.torsionBy ℤ_[p]⟦X⟧ (ℤ_[p]⟦X⟧ ⧸ Ideal.span {g i ^ e i}) (F : ℤ_[p]⟦X⟧)) :=
     fun i ↦ Module.Finite.torsionBy ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) _
   constructor
@@ -224,7 +224,7 @@ theorem finrank_quotSMulTop_of_free {F : Polynomial ℤ_[p]}
     Module.finrank ℤ_[p] (QuotSMulTop (F : ℤ_[p]⟦X⟧) L) =
       Module.finrank ℤ_[p]⟦X⟧ L * F.natDegree := by
   classical
-  haveI := hF.finite_quotient_powerSeries
+  have := hF.finite_quotient_powerSeries
   set b := Module.Free.chooseBasis ℤ_[p]⟦X⟧ L with hb
   have e : QuotSMulTop (F : ℤ_[p]⟦X⟧) L ≃ₗ[ℤ_[p]⟦X⟧]
       (Module.Free.ChooseBasisIndex ℤ_[p]⟦X⟧ L → ℤ_[p]⟦X⟧ ⧸ Ideal.span {(F : ℤ_[p]⟦X⟧)}) :=
@@ -250,18 +250,18 @@ theorem exists_bound_finrank_quotSMulTop (M : Type*) [AddCommGroup M] [Module �
   classical
   obtain ⟨L, hLfree, hLfin, hLrank, hQtor⟩ :=
     Module.exists_free_submodule_isTorsion_quotient ℤ_[p]⟦X⟧ M
-  haveI := hLfree
-  haveI := hLfin
+  have := hLfree
+  have := hLfin
   obtain ⟨c, hc⟩ := exists_bound_of_isTorsion (M ⧸ L) hQtor
   refine ⟨c, fun F hF ↦ ?_⟩
-  haveI := hF.finite_quotient_powerSeries
-  haveI : Module.Finite ℤ_[p]⟦X⟧ (M ⧸ L) := Module.Finite.quotient _ _
-  haveI := Module.Finite.torsionBy ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) M
-  haveI := Module.Finite.quotSMulTop ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) M
-  haveI := Module.Finite.torsionBy ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) ↥L
-  haveI := Module.Finite.quotSMulTop ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) ↥L
-  haveI := Module.Finite.torsionBy ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) (M ⧸ L)
-  haveI := Module.Finite.quotSMulTop ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) (M ⧸ L)
+  have := hF.finite_quotient_powerSeries
+  have : Module.Finite ℤ_[p]⟦X⟧ (M ⧸ L) := Module.Finite.quotient _ _
+  have := Module.Finite.torsionBy ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) M
+  have := Module.Finite.quotSMulTop ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) M
+  have := Module.Finite.torsionBy ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) ↥L
+  have := Module.Finite.quotSMulTop ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) ↥L
+  have := Module.Finite.torsionBy ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) (M ⧸ L)
+  have := Module.Finite.quotSMulTop ℤ_[p] ℤ_[p]⟦X⟧ (F : ℤ_[p]⟦X⟧) (M ⧸ L)
   obtain ⟨r₂, r₃, r₄, h2, h3, h4, h5⟩ := Module.finrank_snake (A := ℤ_[p])
     (g := (F : ℤ_[p]⟦X⟧)) L.subtype L.mkQ (LinearMap.exact_subtype_mkQ L)
     (Submodule.subtype_injective _) (Submodule.mkQ_surjective _)
@@ -287,7 +287,7 @@ theorem isTorsion_of_finite_quotSMulTop (M : Type*) [AddCommGroup M] [Module ℤ
   have hrank : Module.finrank ℤ_[p]⟦X⟧ M = 0 := by
     by_contra hne
     obtain ⟨i, hi⟩ := hdeg c
-    haveI := hfin i
+    have := hfin i
     have h0 : Module.finrank ℤ_[p] (QuotSMulTop ((F i : ℤ_[p]⟦X⟧)) M) = 0 :=
       Module.finrank_eq_zero_of_finite ℤ_[p] _
     have h1 := hc (F i) (hF i)
@@ -298,9 +298,9 @@ theorem isTorsion_of_finite_quotSMulTop (M : Type*) [AddCommGroup M] [Module ℤ
     omega
   obtain ⟨L, hLfree, hLfin, hLrank, hQtor⟩ :=
     Module.exists_free_submodule_isTorsion_quotient ℤ_[p]⟦X⟧ M
-  haveI := hLfree
-  haveI := hLfin
-  haveI : Subsingleton ↥L := Module.finrank_zero_iff.1 (by rw [hLrank, hrank])
+  have := hLfree
+  have := hLfin
+  have : Subsingleton ↥L := Module.finrank_zero_iff.1 (by rw [hLrank, hrank])
   have hLbot : L = ⊥ := by
     refine (Submodule.eq_bot_iff L).2 fun x hx ↦ ?_
     exact congrArg Subtype.val (Subsingleton.elim (⟨x, hx⟩ : L) 0)

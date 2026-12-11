@@ -57,7 +57,7 @@ theorem eq_top_of_isClosed_of_sup_ideal_smul_top_le {I : Ideal R}
     have hWopen : IsOpen (W : Set Z) :=
       AddSubgroup.isOpen_mono (H₁ := V.toAddSubgroup) (H₂ := W.toAddSubgroup)
         (fun x hx ↦ (le_sup_right : V ≤ W) hx) hV
-    haveI : Finite (Z ⧸ W) := finite_quotient_of_isOpen W hWopen
+    have : Finite (Z ⧸ W) := finite_quotient_of_isOpen W hWopen
     have htop : (⊤ : Submodule R (Z ⧸ W)) ≤ I • (⊤ : Submodule R (Z ⧸ W)) := by
       intro z _
       obtain ⟨y, rfl⟩ := W.mkQ_surjective z
@@ -110,8 +110,8 @@ theorem moduleFinite_of_finite_quotient_ideal_smul {I : Ideal R}
     Module.Finite R Z := by
   classical
   set N : Submodule R Z := I • (⊤ : Submodule R Z) with hN
-  haveI := hfin
-  haveI : Fintype (Z ⧸ N) := Fintype.ofFinite _
+  have := hfin
+  have : Fintype (Z ⧸ N) := Fintype.ofFinite _
   -- pick a set-theoretic section of `Z → Z ⧸ N`
   choose sec hsec using N.mkQ_surjective
   set s : Finset Z := Finset.image sec (Finset.univ : Finset (Z ⧸ N)) with hs

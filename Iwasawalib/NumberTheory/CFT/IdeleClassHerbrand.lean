@@ -209,13 +209,13 @@ theorem herbrand_sIdele_eq_mul
         (Additive (IdeleGroup.sIdeleSubgroup L (placesOverSet K L S))) σ
       = CyclicTate.herbrand (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ
         * CyclicTate.herbrand (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ := by
-  haveI : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
+  have : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
     CyclicTate.finite_tateH0_of_moduleFinite hgen
-  haveI : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
+  have : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
     CyclicTate.finite_tateH1_of_moduleFinite hgen
   have hse := isShortExact_sUnit_sIdele S hsup
-  haveI := hse.finite_tateH0_right σ
-  haveI := hse.finite_tateH1_right σ
+  have := hse.finite_tateH0_right σ
+  have := hse.finite_tateH1_right σ
   exact hse.herbrand_eq_mul σ
 
 variable [Fintype S]

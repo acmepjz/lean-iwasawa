@@ -204,7 +204,7 @@ theorem isSplittingField_completion {α : L} (hα : K⟮α⟯ = ⊤) :
 /-- **`L_w / K_v` is normal.** -/
 instance normal_completion : Normal v.Completion w.Completion := by
   obtain ⟨α, hα⟩ := Field.exists_primitive_element K L
-  haveI := isSplittingField_completion v w hα
+  have := isSplittingField_completion v w hα
   exact Normal.of_isSplittingField ((minpoly K α).map (algebraMap K v.Completion))
 
 /-- **`L_w / K_v` is a finite Galois extension.** -/
@@ -431,7 +431,7 @@ theorem exists_uniform_preimage_infinite (v : InfinitePlace K) :
     ∃ c : v.Completion, ∀ (w : InfinitePlace L) [w.LiesOver v],
       algebraMap v.Completion w.Completion c = x w := by
   obtain ⟨w₀, hw₀⟩ := InfinitePlace.comap_surjective (k := K) (K := L) v
-  haveI inst₀ : w₀.LiesOver v := hw₀ ▸ (⟨rfl⟩ : w₀.LiesOver (w₀.comap (algebraMap K L)))
+  have inst₀ : w₀.LiesOver v := hw₀ ▸ (⟨rfl⟩ : w₀.LiesOver (w₀.comap (algebraMap K L)))
   have hfix : ∀ d : MulAction.stabilizer (L ≃ₐ[K] L) w₀, toLocalGal v w₀ d (x w₀) = x w₀ := by
     intro d
     rw [← infiniteAdeleMap_apply_of_mem_stabilizer v w₀ (d : L ≃ₐ[K] L) d.2 x, hx]
@@ -461,7 +461,7 @@ theorem baseChange_invInfiniteAdele :
     InfiniteAdeleRing.baseChange (invInfiniteAdele hx) = x := by
   funext w
   rw [InfiniteAdeleRing.baseChange_apply]
-  haveI : w.LiesOver (w.comap (algebraMap K L)) := ⟨rfl⟩
+  have : w.LiesOver (w.comap (algebraMap K L)) := ⟨rfl⟩
   refine Eq.trans (completionMap_eq_algebraMap (w.comap (algebraMap K L)) w (fun _ ↦ rfl) _) ?_
   exact (exists_uniform_preimage_infinite hx (w.comap (algebraMap K L))).choose_spec w
 

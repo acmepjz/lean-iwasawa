@@ -363,7 +363,7 @@ theorem map_kerSubEquiv_rangeNorm (x₀ : Ω) :
         ((CyclicTate.rangeNorm G (PermLattice G Ω)).addSubgroupOf
           (CyclicTate.kerSub G (PermLattice G Ω) σ))
       = AddSubgroup.zmultiples (Nat.card (stabilizer G x₀) : ℤ) := by
-  haveI : Nonempty Ω := ⟨x₀⟩
+  have : Nonempty Ω := ⟨x₀⟩
   have hd : (0 : ℤ) < (Nat.card Ω : ℤ) := by
     exact_mod_cast Nat.card_pos
   have hcard : (Nat.card Ω : ℤ) * (Nat.card (stabilizer G x₀) : ℤ) = (Nat.card G : ℤ) := by
@@ -404,24 +404,24 @@ def tateH0Equiv (x₀ : Ω) :
 /-- **`#Ĥ⁰(G, ℤ[Ω]) = #Stab_G(x₀)`.** -/
 theorem card_tateH0 (x₀ : Ω) :
     Nat.card (CyclicTate.TateH0 G (PermLattice G Ω) σ) = Nat.card (stabilizer G x₀) := by
-  haveI : NeZero (Nat.card (stabilizer G x₀)) := ⟨Nat.card_pos.ne'⟩
+  have : NeZero (Nat.card (stabilizer G x₀)) := ⟨Nat.card_pos.ne'⟩
   rw [Nat.card_congr (tateH0Equiv hgen x₀).toEquiv, Nat.card_eq_fintype_card, ZMod.card]
 
 theorem finite_tateH0 (x₀ : Ω) : Finite (CyclicTate.TateH0 G (PermLattice G Ω) σ) := by
-  haveI : NeZero (Nat.card (stabilizer G x₀)) := ⟨Nat.card_pos.ne'⟩
+  have : NeZero (Nat.card (stabilizer G x₀)) := ⟨Nat.card_pos.ne'⟩
   exact Finite.of_equiv _ (tateH0Equiv hgen x₀).toEquiv.symm
 
 theorem finite_tateH1 (x₀ : Ω) : Finite (CyclicTate.TateH1 G (PermLattice G Ω) σ) := by
-  haveI : Nonempty Ω := ⟨x₀⟩
-  haveI := subsingleton_tateH1 hgen (Ω := Ω) (σ := σ)
+  have : Nonempty Ω := ⟨x₀⟩
+  have := subsingleton_tateH1 hgen (Ω := Ω) (σ := σ)
   infer_instance
 
 /-- **The Herbrand quotient of a transitive permutation lattice is the order of the
 stabiliser**: `h(ℤ[Ω]) = #Stab_G(x₀) = #G / #Ω`. -/
 theorem herbrand_eq (x₀ : Ω) :
     CyclicTate.herbrand G (PermLattice G Ω) σ = (Nat.card (stabilizer G x₀) : ℚ) := by
-  haveI : Nonempty Ω := ⟨x₀⟩
-  haveI := subsingleton_tateH1 hgen (Ω := Ω) (σ := σ)
+  have : Nonempty Ω := ⟨x₀⟩
+  have := subsingleton_tateH1 hgen (Ω := Ω) (σ := σ)
   have h1 : Nat.card (CyclicTate.TateH1 G (PermLattice G Ω) σ) = 1 :=
     Nat.card_eq_one_iff_unique.2 ⟨inferInstance, ⟨0⟩⟩
   rw [CyclicTate.herbrand_def, card_tateH0 hgen x₀, h1]
@@ -556,23 +556,23 @@ disjoint union of transitive `G`-sets `Ω i` with base points `x i`,
 theorem herbrand_sigma_eq_prod (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = g) (x : ∀ i, Ω i) :
     CyclicTate.herbrand G (PermLattice G (Σ i, Ω i)) σ
       = ∏ i, (Nat.card (MulAction.stabilizer G (x i)) : ℚ) := by
-  haveI : ∀ i, Finite (CyclicTate.TateH0 G (PermLattice G (Ω i)) σ) :=
+  have : ∀ i, Finite (CyclicTate.TateH0 G (PermLattice G (Ω i)) σ) :=
     fun i ↦ finite_tateH0 hgen (x i)
-  haveI : ∀ i, Finite (CyclicTate.TateH1 G (PermLattice G (Ω i)) σ) :=
+  have : ∀ i, Finite (CyclicTate.TateH1 G (PermLattice G (Ω i)) σ) :=
     fun i ↦ finite_tateH1 hgen (x i)
   rw [herbrand_sigma σ]
   exact Finset.prod_congr rfl fun i _ ↦ herbrand_eq hgen (x i)
 
 theorem finite_tateH0_sigma (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = g) (x : ∀ i, Ω i) :
     Finite (CyclicTate.TateH0 G (PermLattice G (Σ i, Ω i)) σ) := by
-  haveI : ∀ i, Finite (CyclicTate.TateH0 G (PermLattice G (Ω i)) σ) :=
+  have : ∀ i, Finite (CyclicTate.TateH0 G (PermLattice G (Ω i)) σ) :=
     fun i ↦ finite_tateH0 hgen (x i)
   exact CyclicTate.finite_tateH0_of_addEquiv (sigmaAddEquiv (G := G) (Ω := Ω)).symm
     (CyclicTate.symm_equivariant _ sigmaAddEquiv_equivariant) σ
 
 theorem finite_tateH1_sigma (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = g) (x : ∀ i, Ω i) :
     Finite (CyclicTate.TateH1 G (PermLattice G (Σ i, Ω i)) σ) := by
-  haveI : ∀ i, Finite (CyclicTate.TateH1 G (PermLattice G (Ω i)) σ) :=
+  have : ∀ i, Finite (CyclicTate.TateH1 G (PermLattice G (Ω i)) σ) :=
     fun i ↦ finite_tateH1 hgen (x i)
   exact CyclicTate.finite_tateH1_of_addEquiv (sigmaAddEquiv (G := G) (Ω := Ω)).symm
     (CyclicTate.symm_equivariant _ sigmaAddEquiv_equivariant) σ
@@ -649,13 +649,13 @@ of the `S`-unit lattice. -/
 theorem herbrand_kerTotal_mul_card (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = g) :
     CyclicTate.herbrand G (kerTotal (G := G) (Ω := Ω)) σ * (Nat.card G : ℚ)
       = CyclicTate.herbrand G (PermLattice G Ω) σ := by
-  haveI := finite_tateH0_of_finite (G := G) (Ω := Ω) (σ := σ) hgen
-  haveI := finite_tateH1_of_finite (G := G) (Ω := Ω) (σ := σ) hgen
-  haveI := finite_tateH0_of_finite (G := G) (Ω := Unit) (σ := σ) hgen
-  haveI := finite_tateH1_of_finite (G := G) (Ω := Unit) (σ := σ) hgen
-  haveI := CyclicTate.finite_tateH0_of_moduleFinite
+  have := finite_tateH0_of_finite (G := G) (Ω := Ω) (σ := σ) hgen
+  have := finite_tateH1_of_finite (G := G) (Ω := Ω) (σ := σ) hgen
+  have := finite_tateH0_of_finite (G := G) (Ω := Unit) (σ := σ) hgen
+  have := finite_tateH1_of_finite (G := G) (Ω := Unit) (σ := σ) hgen
+  have := CyclicTate.finite_tateH0_of_moduleFinite
     (G := G) (M := (kerTotal (G := G) (Ω := Ω) : Type _)) (σ := σ) hgen
-  haveI := CyclicTate.finite_tateH1_of_moduleFinite
+  have := CyclicTate.finite_tateH1_of_moduleFinite
     (G := G) (M := (kerTotal (G := G) (Ω := Ω) : Type _)) (σ := σ) hgen
   have hpt : CyclicTate.herbrand G (PermLattice G Unit) σ = (Nat.card G : ℚ) := by
     rw [herbrand_eq hgen ()]

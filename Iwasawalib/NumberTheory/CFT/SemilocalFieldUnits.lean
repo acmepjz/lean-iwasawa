@@ -69,13 +69,13 @@ variable (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L))
 theorem finite_tateH0_adicCompletion_units (h : v.asIdeal.ramificationIdx' w.asIdeal = 1)
     (hσ : ∀ d : decompositionGroup K L w, d ∈ Subgroup.zpowers σ) :
     Finite (TateH0 (decompositionGroup K L w) (Additive (w.adicCompletion L)ˣ) σ) := by
-  haveI := subsingleton_tateH0_units v w h hσ
-  haveI : Finite (TateH0 (decompositionGroup K L w)
+  have := subsingleton_tateH0_units v w h hσ
+  have : Finite (TateH0 (decompositionGroup K L w)
     (Additive (LocalCFT.integers (F := w.adicCompletion L))ˣ) σ) := Finite.of_subsingleton
   have hgen : ∀ d : decompositionGroup K L w, ∃ k : ℕ, σ ^ k = d := fun d ↦ by
     obtain ⟨k, hk⟩ := (Submonoid.mem_powers_iff d σ).1 (mem_powers_iff_mem_zpowers.2 (hσ d))
     exact ⟨k, hk⟩
-  haveI := PermLattice.finite_tateH0_of_finite
+  have := PermLattice.finite_tateH0_of_finite
     (G := decompositionGroup K L w) (Ω := Unit) (σ := σ) hgen
   have hπ : ∃ π : w.adicCompletion L, (Valued.v π : ℤᵐ⁰) = exp (-1 : ℤ) :=
     valuedAdicCompletion_surjective (K := L) w (exp (-1 : ℤ))
@@ -87,13 +87,13 @@ theorem finite_tateH0_adicCompletion_units (h : v.asIdeal.ramificationIdx' w.asI
 theorem finite_tateH1_adicCompletion_units (h : v.asIdeal.ramificationIdx' w.asIdeal = 1)
     (hσ : ∀ d : decompositionGroup K L w, d ∈ Subgroup.zpowers σ) :
     Finite (TateH1 (decompositionGroup K L w) (Additive (w.adicCompletion L)ˣ) σ) := by
-  haveI := subsingleton_tateH1_units v w h hσ
-  haveI : Finite (TateH1 (decompositionGroup K L w)
+  have := subsingleton_tateH1_units v w h hσ
+  have : Finite (TateH1 (decompositionGroup K L w)
     (Additive (LocalCFT.integers (F := w.adicCompletion L))ˣ) σ) := Finite.of_subsingleton
   have hgen : ∀ d : decompositionGroup K L w, ∃ k : ℕ, σ ^ k = d := fun d ↦ by
     obtain ⟨k, hk⟩ := (Submonoid.mem_powers_iff d σ).1 (mem_powers_iff_mem_zpowers.2 (hσ d))
     exact ⟨k, hk⟩
-  haveI := PermLattice.finite_tateH1_of_finite
+  have := PermLattice.finite_tateH1_of_finite
     (G := decompositionGroup K L w) (Ω := Unit) (σ := σ) hgen
   have hπ : ∃ π : w.adicCompletion L, (Valued.v π : ℤᵐ⁰) = exp (-1 : ℤ) :=
     valuedAdicCompletion_surjective (K := L) w (exp (-1 : ℤ))
@@ -162,8 +162,8 @@ theorem finite_tateH0_localProductUnits
     (hτ : ∀ d : decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)),
       d ∈ Subgroup.zpowers τ) :
     Finite (TateH0 (L ≃ₐ[K] L) (Additive (LocalProduct K L v)ˣ) σ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
-  haveI : (w₀ : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal := ⟨w₀.2.symm⟩
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  have : (w₀ : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal := ⟨w₀.2.symm⟩
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m
@@ -176,19 +176,19 @@ theorem finite_tateH0_localProductUnits
     obtain ⟨k, hk⟩ := (Submonoid.mem_powers_iff d (e τ)).1
       (mem_powers_iff_mem_zpowers.2 (hτ' d))
     exact ⟨k, hk⟩
-  haveI hloc : Subsingleton (TateH0 (decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)))
+  have hloc : Subsingleton (TateH0 (decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)))
       (Additive (LocalCFT.integers
         (F := (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L))ˣ) τ) :=
     subsingleton_tateH0_units v (w₀ : HeightOneSpectrum (𝓞 L)) hram hτ
-  haveI : Subsingleton (TateH0 (stabilizer (L ≃ₐ[K] L) w₀)
+  have : Subsingleton (TateH0 (stabilizer (L ≃ₐ[K] L) w₀)
       (Additive (LocalCFT.integers
         (F := (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L))ˣ) (e τ)) :=
     subsingleton_tateH0_of_groupEquiv e (fun _ _ ↦ rfl)
-  haveI : Finite (TateH0 (stabilizer (L ≃ₐ[K] L) w₀)
+  have : Finite (TateH0 (stabilizer (L ≃ₐ[K] L) w₀)
       (Additive (LocalCFT.integers
         (F := (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L))ˣ) (e τ)) :=
     Finite.of_subsingleton
-  haveI := PermLattice.finite_tateH0_of_finite (G := stabilizer (L ≃ₐ[K] L) w₀)
+  have := PermLattice.finite_tateH0_of_finite (G := stabilizer (L ≃ₐ[K] L) w₀)
     (Ω := Unit) (σ := e τ) hgen'
   have hπ : ∃ π : (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L,
       (Valued.v π : ℤᵐ⁰) = exp (-1 : ℤ) :=
@@ -198,7 +198,7 @@ theorem finite_tateH0_localProductUnits
       (Valued.v (g • x) : ℤᵐ⁰) = Valued.v x := fun g x ↦
     valued_pushAdicCompletion (g : L ≃ₐ[K] L)
       (congrArg Subtype.val (MulAction.mem_stabilizer_iff.1 g.2)) x
-  haveI : Finite (TateH0 (stabilizer (L ≃ₐ[K] L) w₀)
+  have : Finite (TateH0 (stabilizer (L ≃ₐ[K] L) w₀)
       (Additive ((w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L)ˣ) (e τ)) :=
     (LocalCFT.isShortExact_valHom
       (F := (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L)
@@ -215,8 +215,8 @@ theorem finite_tateH1_localProductUnits
     (hτ : ∀ d : decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)),
       d ∈ Subgroup.zpowers τ) :
     Finite (TateH1 (L ≃ₐ[K] L) (Additive (LocalProduct K L v)ˣ) σ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
-  haveI : (w₀ : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal := ⟨w₀.2.symm⟩
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  have : (w₀ : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal := ⟨w₀.2.symm⟩
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m
@@ -229,19 +229,19 @@ theorem finite_tateH1_localProductUnits
     obtain ⟨k, hk⟩ := (Submonoid.mem_powers_iff d (e τ)).1
       (mem_powers_iff_mem_zpowers.2 (hτ' d))
     exact ⟨k, hk⟩
-  haveI hloc : Subsingleton (TateH1 (decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)))
+  have hloc : Subsingleton (TateH1 (decompositionGroup K L (w₀ : HeightOneSpectrum (𝓞 L)))
       (Additive (LocalCFT.integers
         (F := (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L))ˣ) τ) :=
     subsingleton_tateH1_units v (w₀ : HeightOneSpectrum (𝓞 L)) hram hτ
-  haveI : Subsingleton (TateH1 (stabilizer (L ≃ₐ[K] L) w₀)
+  have : Subsingleton (TateH1 (stabilizer (L ≃ₐ[K] L) w₀)
       (Additive (LocalCFT.integers
         (F := (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L))ˣ) (e τ)) :=
     subsingleton_tateH1_of_groupEquiv e (fun _ _ ↦ rfl)
-  haveI : Finite (TateH1 (stabilizer (L ≃ₐ[K] L) w₀)
+  have : Finite (TateH1 (stabilizer (L ≃ₐ[K] L) w₀)
       (Additive (LocalCFT.integers
         (F := (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L))ˣ) (e τ)) :=
     Finite.of_subsingleton
-  haveI := PermLattice.finite_tateH1_of_finite (G := stabilizer (L ≃ₐ[K] L) w₀)
+  have := PermLattice.finite_tateH1_of_finite (G := stabilizer (L ≃ₐ[K] L) w₀)
     (Ω := Unit) (σ := e τ) hgen'
   have hπ : ∃ π : (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L,
       (Valued.v π : ℤᵐ⁰) = exp (-1 : ℤ) :=
@@ -251,7 +251,7 @@ theorem finite_tateH1_localProductUnits
       (Valued.v (g • x) : ℤᵐ⁰) = Valued.v x := fun g x ↦
     valued_pushAdicCompletion (g : L ≃ₐ[K] L)
       (congrArg Subtype.val (MulAction.mem_stabilizer_iff.1 g.2)) x
-  haveI : Finite (TateH1 (stabilizer (L ≃ₐ[K] L) w₀)
+  have : Finite (TateH1 (stabilizer (L ≃ₐ[K] L) w₀)
       (Additive ((w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L)ˣ) (e τ)) :=
     (LocalCFT.isShortExact_valHom
       (F := (w₀ : HeightOneSpectrum (𝓞 L)).adicCompletion L)
@@ -274,13 +274,13 @@ theorem subsingleton_tateH0_infiniteLocalProductUnits (w₁ : Fibre L v')
     [Subsingleton (stabilizer (L ≃ₐ[K] L) w₁)]
     {σ : L ≃ₐ[K] L} (hgen : ∀ g : L ≃ₐ[K] L, ∃ m : ℕ, σ ^ m = g) :
     Subsingleton (TateH0 (L ≃ₐ[K] L) (Additive (InfiniteLocalProduct L v')ˣ) σ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
-  haveI : Unique (stabilizer (L ≃ₐ[K] L) w₁) := uniqueOfSubsingleton 1
-  haveI : Fintype (stabilizer (L ≃ₐ[K] L) w₁) := Unique.fintype
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  have : Unique (stabilizer (L ≃ₐ[K] L) w₁) := uniqueOfSubsingleton 1
+  have : Fintype (stabilizer (L ≃ₐ[K] L) w₁) := Unique.fintype
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m
-  haveI : Subsingleton (TateH0 (stabilizer (L ≃ₐ[K] L) w₁)
+  have : Subsingleton (TateH0 (stabilizer (L ≃ₐ[K] L) w₁)
       (Additive ((w₁ : InfinitePlace L).Completion)ˣ) 1) :=
     subsingleton_tateH0_of_subsingleton_group
   have hτ : ∀ d : stabilizer (L ≃ₐ[K] L) w₁,
@@ -296,13 +296,13 @@ theorem subsingleton_tateH1_infiniteLocalProductUnits (w₁ : Fibre L v')
     [Subsingleton (stabilizer (L ≃ₐ[K] L) w₁)]
     {σ : L ≃ₐ[K] L} (hgen : ∀ g : L ≃ₐ[K] L, ∃ m : ℕ, σ ^ m = g) :
     Subsingleton (TateH1 (L ≃ₐ[K] L) (Additive (InfiniteLocalProduct L v')ˣ) σ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
-  haveI : Unique (stabilizer (L ≃ₐ[K] L) w₁) := uniqueOfSubsingleton 1
-  haveI : Fintype (stabilizer (L ≃ₐ[K] L) w₁) := Unique.fintype
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  have : Unique (stabilizer (L ≃ₐ[K] L) w₁) := uniqueOfSubsingleton 1
+  have : Fintype (stabilizer (L ≃ₐ[K] L) w₁) := Unique.fintype
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m
-  haveI : Subsingleton (TateH1 (stabilizer (L ≃ₐ[K] L) w₁)
+  have : Subsingleton (TateH1 (stabilizer (L ≃ₐ[K] L) w₁)
       (Additive ((w₁ : InfinitePlace L).Completion)ˣ) 1) :=
     subsingleton_tateH1_of_subsingleton_group
   have hτ : ∀ d : stabilizer (L ≃ₐ[K] L) w₁,

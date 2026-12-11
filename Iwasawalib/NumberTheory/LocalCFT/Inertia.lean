@@ -47,8 +47,8 @@ variable (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneSpectrum (𝓞 L))
 residue field `𝓞_L ⧸ w` is faithful. -/
 theorem stabilizerHom_injective (h : v.asIdeal.ramificationIdx' w.asIdeal = 1) :
     Function.Injective (Ideal.Quotient.stabilizerHom w.asIdeal v.asIdeal (L ≃ₐ[K] L)) := by
-  haveI : v.asIdeal.IsMaximal := v.isMaximal
-  haveI : w.asIdeal.IsMaximal := w.isMaximal
+  have : v.asIdeal.IsMaximal := v.isMaximal
+  have : w.asIdeal.IsMaximal := w.isMaximal
   have hcard : Nat.card (w.asIdeal.inertia (L ≃ₐ[K] L)) = 1 := by
     rw [Ideal.card_inertia_eq_ramificationIdxIn v.asIdeal w.asIdeal,
       Ideal.ramificationIdxIn_eq_ramificationIdx v.asIdeal w.asIdeal (L ≃ₐ[K] L),

@@ -90,7 +90,7 @@ variable {K : Type*} [Field K] {F : K[X]} (hF : F.Monic)
 include hF
 
 theorem finrank_adjoinRoot : Module.finrank K (AdjoinRoot F) = F.natDegree := by
-  haveI : Module.Finite K (AdjoinRoot F) := Module.Finite.of_basis (powerBasis' hF).basis
+  have : Module.Finite K (AdjoinRoot F) := Module.Finite.of_basis (powerBasis' hF).basis
   rw [(powerBasis' hF).finrank, powerBasis'_dim]
 
 /-- The characteristic polynomial of the multiplication by `root F` is `F` itself. -/
@@ -121,8 +121,8 @@ theorem charpoly_lmul_root [Module.Free K (AdjoinRoot F)] [Module.Finite K (Adjo
 theorem norm_root_sub_algebraMap (β : K) :
     Algebra.norm K (root F - algebraMap K (AdjoinRoot F) β) =
       (-1) ^ F.natDegree * F.eval β := by
-  haveI : Module.Free K (AdjoinRoot F) := Module.Free.of_basis (powerBasis' hF).basis
-  haveI : Module.Finite K (AdjoinRoot F) := Module.Finite.of_basis (powerBasis' hF).basis
+  have : Module.Free K (AdjoinRoot F) := Module.Free.of_basis (powerBasis' hF).basis
+  have : Module.Finite K (AdjoinRoot F) := Module.Finite.of_basis (powerBasis' hF).basis
   have heq : (algebraMap K (Module.End K (AdjoinRoot F))) β
       - Algebra.lmul K (AdjoinRoot F) (root F)
       = Algebra.lmul K (AdjoinRoot F) (algebraMap K (AdjoinRoot F) β - root F) := by
@@ -150,8 +150,8 @@ theorem norm_mk_eq_prod_roots (G : K[X]) :
   · have hr : F.roots = 0 := Multiset.card_eq_zero.mp (by rw [card_roots, hd])
     rw [norm_mk_eq_det_mulMatrix hF, hr, Matrix.det_eq_one_of_card_eq_zero (by simp [hd])]
     simp
-  haveI : Module.Free K (AdjoinRoot F) := Module.Free.of_basis (powerBasis' hF).basis
-  haveI : Module.Finite K (AdjoinRoot F) := Module.Finite.of_basis (powerBasis' hF).basis
+  have : Module.Free K (AdjoinRoot F) := Module.Free.of_basis (powerBasis' hF).basis
+  have : Module.Finite K (AdjoinRoot F) := Module.Finite.of_basis (powerBasis' hF).basis
   have hcard : 0 < Multiset.card F.roots := by rw [card_roots]; exact hd
   have hstep : ∀ a : K, Algebra.norm K (mk F (X - C a)) = (-1) ^ F.natDegree * F.eval a := by
     intro a
@@ -165,7 +165,7 @@ theorem norm_mk_eq_prod_roots (G : K[X]) :
       Multiset.prod_map_mul, Multiset.map_const', Multiset.prod_replicate, card_roots]
   rcases eq_or_ne G 0 with rfl | hG
   · obtain ⟨α, hα⟩ := Multiset.card_pos_iff_exists_mem.mp hcard
-    haveI : Nontrivial (AdjoinRoot F) :=
+    have : Nontrivial (AdjoinRoot F) :=
       AdjoinRoot.nontrivial F (by
         rw [Polynomial.degree_eq_natDegree hF.ne_zero]; exact_mod_cast hd.ne')
     rw [map_zero, Algebra.norm_zero]

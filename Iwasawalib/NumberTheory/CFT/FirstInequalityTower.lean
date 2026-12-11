@@ -180,7 +180,7 @@ theorem subsingleton_groupCohomology_one_ideleClassGroup_of_chain
     letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
     Subsingleton (groupCohomology
       (CyclicTate.rep (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L))) 1 : ModuleCat ℤ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
   rw [subsingleton_groupCohomology_one_ideleClassGroup_iff hgen w₁ w₂ τ₂ hτ₂ hram]
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g

@@ -56,7 +56,7 @@ theorem exists_smul_div_of_mulNorm_eq_one_adicCompletionIntegers
     {x : (LocalCFT.integers (F := w.adicCompletion L))ˣ}
     (hx : CyclicCocycle.mulNorm (G := decompositionGroup K L w) x = 1) :
     ∃ y : (LocalCFT.integers (F := w.adicCompletion L))ˣ, σ • y / y = x := by
-  haveI := faithfulSMul_residueField_integers v w h
+  have := faithfulSMul_residueField_integers v w h
   obtain ⟨π, hπ, hfix⟩ := exists_fixed_uniformizer_integers v w h
   exact LocalCFT.exists_smul_div_of_mulNorm_eq_one_of_finiteResidue hσ
     (valued_decomposition_smul_integers w) hπ hfix hx
@@ -68,7 +68,7 @@ theorem isMulCoboundary₁_adicCompletionIntegers
       d ∈ Subgroup.zpowers σ)
     {f : decompositionGroup K L w → (LocalCFT.integers (F := w.adicCompletion L))ˣ}
     (hf : groupCohomology.IsMulCocycle₁ f) : groupCohomology.IsMulCoboundary₁ f := by
-  haveI := faithfulSMul_residueField_integers v w h
+  have := faithfulSMul_residueField_integers v w h
   obtain ⟨π, hπ, hfix⟩ := exists_fixed_uniformizer_integers v w h
   exact LocalCFT.isMulCoboundary₁_of_finiteResidue hσ
     (valued_decomposition_smul_integers w) hπ hfix hf
@@ -81,7 +81,7 @@ theorem exists_mulNorm_eq_of_smul_eq_adicCompletionIntegers
     {x : (LocalCFT.integers (F := w.adicCompletion L))ˣ} (hx : σ • x = x) :
     ∃ y : (LocalCFT.integers (F := w.adicCompletion L))ˣ,
       CyclicCocycle.mulNorm (G := decompositionGroup K L w) y = x := by
-  haveI := faithfulSMul_residueField_integers v w h
+  have := faithfulSMul_residueField_integers v w h
   obtain ⟨π, hπ, hfix⟩ := exists_fixed_uniformizer_integers v w h
   exact LocalCFT.exists_mulNorm_eq_of_smul_eq_of_finiteResidue hσ
     (valued_decomposition_smul_integers w) hπ hfix hx
@@ -93,7 +93,7 @@ theorem herbrand_adicCompletionIntegers_units_eq_one
       d ∈ Subgroup.zpowers σ) :
     CyclicTate.herbrand (decompositionGroup K L w)
       (Additive (LocalCFT.integers (F := w.adicCompletion L))ˣ) σ = 1 := by
-  haveI := faithfulSMul_residueField_integers v w h
+  have := faithfulSMul_residueField_integers v w h
   obtain ⟨π, hπ, hfix⟩ := exists_fixed_uniformizer_integers v w h
   exact LocalCFT.herbrand_units_eq_one hσ (valued_decomposition_smul_integers w) hπ hfix
 

@@ -122,7 +122,7 @@ variable {R : Type*} [CommRing R] {M N : Type*} [AddCommGroup M] [Module R M]
 theorem Module.finite_quotSMulTop_of_finite_coker (φ : M →ₗ[R] N) (g : R)
     [Finite (N ⧸ LinearMap.range φ)] [Finite (QuotSMulTop g M)] :
     Finite (QuotSMulTop g N) := by
-  haveI : Finite (QuotSMulTop g (LinearMap.range φ)) :=
+  have : Finite (QuotSMulTop g (LinearMap.range φ)) :=
     _root_.Finite.of_surjective _ (QuotSMulTop.map_surjective g φ.surjective_rangeRestrict)
   exact Module.finite_quotSMulTop_middle g (LinearMap.range φ).subtype (LinearMap.range φ).mkQ
     (LinearMap.exact_subtype_mkQ _) (Submodule.subtype_injective _) (Submodule.mkQ_surjective _)
@@ -158,15 +158,15 @@ theorem not_dvd_of_finite_quotSMulTop {F : Polynomial ℤ_[p]}
     (hfin : Finite (QuotSMulTop G (ℤ_[p]⟦X⟧ ⧸ (Ideal.span {q} : Ideal ℤ_[p]⟦X⟧)))) :
     ¬ (F : ℤ_[p]⟦X⟧) ∣ G := by
   intro hFG
-  haveI := hfin
+  have := hfin
   have hcard : Nat.card (ℤ_[p]⟦X⟧ ⧸ (Ideal.span {q, G} : Ideal ℤ_[p]⟦X⟧)) ≠ 0 := by
     rw [← Ideal.card_quotSMulTop_quotient_span_singleton q G]
     exact Nat.card_ne_zero.2 ⟨⟨0⟩, inferInstance⟩
-  haveI : Finite (ℤ_[p]⟦X⟧ ⧸ (Ideal.span {q, G} : Ideal ℤ_[p]⟦X⟧)) := (Nat.card_ne_zero.1 hcard).2
+  have : Finite (ℤ_[p]⟦X⟧ ⧸ (Ideal.span {q, G} : Ideal ℤ_[p]⟦X⟧)) := (Nat.card_ne_zero.1 hcard).2
   have hle : (Ideal.span {q, G} : Ideal ℤ_[p]⟦X⟧) ≤ Ideal.span {(F : ℤ_[p]⟦X⟧)} := by
     rw [Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
     exact ⟨Ideal.mem_span_singleton.2 hqF, Ideal.mem_span_singleton.2 hFG⟩
-  haveI : Finite (ℤ_[p]⟦X⟧ ⧸ (Ideal.span {(F : ℤ_[p]⟦X⟧)} : Ideal ℤ_[p]⟦X⟧)) :=
+  have : Finite (ℤ_[p]⟦X⟧ ⧸ (Ideal.span {(F : ℤ_[p]⟦X⟧)} : Ideal ℤ_[p]⟦X⟧)) :=
     Ideal.finite_quotient_of_le hle
   have h0 := Module.finrank_eq_zero_of_finite ℤ_[p]
     (ℤ_[p]⟦X⟧ ⧸ (Ideal.span {(F : ℤ_[p]⟦X⟧)} : Ideal ℤ_[p]⟦X⟧))
@@ -351,11 +351,11 @@ theorem exists_factorization_card_quotSMulTop_eq
     | succ n hn ih => exact ih.trans (hchain n (hm.trans hn))
   obtain ⟨ι, hι, q, e, hqprime, hepos, hqcases, hpis⟩ := exists_isPseudoIsomorphic_pi hM
   obtain ⟨φ, hφ⟩ := hpis.exists_isPseudoIsomorphism
-  haveI := hφ.isPseudoNull_ker
-  haveI := hφ.isPseudoNull_coker
-  haveI hfk : Finite (LinearMap.ker φ) :=
+  have := hφ.isPseudoNull_ker
+  have := hφ.isPseudoNull_coker
+  have hfk : Finite (LinearMap.ker φ) :=
     finite_of_isPseudoNull (p := p) (LinearMap.ker φ)
-  haveI hfc : Finite (((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {q i ^ e i}) ⧸ LinearMap.range φ) :=
+  have hfc : Finite (((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {q i ^ e i}) ⧸ LinearMap.range φ) :=
     finite_of_isPseudoNull (p := p)
       (((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {q i ^ e i}) ⧸ LinearMap.range φ)
   obtain ⟨hmu, hlam⟩ := muMod_eq_sum_and_lambdaMod_eq_sum q e hqprime
@@ -363,7 +363,7 @@ theorem exists_factorization_card_quotSMulTop_eq
   have hfinE : ∀ n, n₀ ≤ n →
       Finite (QuotSMulTop ((g n : ℤ_[p]⟦X⟧)) ((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {q i ^ e i})) := by
     intro n hn
-    haveI := hfin n hn
+    have := hfin n hn
     exact Module.finite_quotSMulTop_of_finite_coker φ _
   have hcardpi : ∀ G : ℤ_[p]⟦X⟧,
       Nat.card (QuotSMulTop G ((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {q i ^ e i})) =
@@ -373,7 +373,7 @@ theorem exists_factorization_card_quotSMulTop_eq
   have hfinfac : ∀ n, n₀ ≤ n → ∀ i,
       Finite (QuotSMulTop ((g n : ℤ_[p]⟦X⟧)) (ℤ_[p]⟦X⟧ ⧸ Ideal.span {q i ^ e i})) := by
     intro n hn i
-    haveI := hfinE n hn
+    have := hfinE n hn
     have h1 : Nat.card (QuotSMulTop ((g n : ℤ_[p]⟦X⟧))
         ((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {q i ^ e i})) ≠ 0 :=
       Nat.card_ne_zero.2 ⟨⟨0⟩, inferInstance⟩
@@ -392,7 +392,7 @@ theorem exists_factorization_card_quotSMulTop_eq
       Subsingleton (Submodule.torsionBy ℤ_[p]⟦X⟧
         ((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {q i ^ e i}) ((g n : ℤ_[p]⟦X⟧))) := by
     intro n hn
-    haveI : ∀ i, Subsingleton (Submodule.torsionBy ℤ_[p]⟦X⟧
+    have : ∀ i, Subsingleton (Submodule.torsionBy ℤ_[p]⟦X⟧
         (ℤ_[p]⟦X⟧ ⧸ (Ideal.span {q i ^ e i} : Ideal ℤ_[p]⟦X⟧)) ((g n : ℤ_[p]⟦X⟧))) := fun i ↦
       Submodule.subsingleton_torsionBy_quotient_span_pow (hqprime i) (e i) (hqnotdvd n hn i)
     exact (Module.torsionByPiEquiv ((g n : ℤ_[p]⟦X⟧))
@@ -404,10 +404,10 @@ theorem exists_factorization_card_quotSMulTop_eq
         ((Nat.card (Submodule.torsionBy ℤ_[p]⟦X⟧ (LinearMap.ker φ)
             ((g n : ℤ_[p]⟦X⟧)))).factorization p : ℤ) := by
     intro n hn
-    haveI := hfin n hn
-    haveI := hfinE n hn
-    haveI := hsub n hn
-    haveI : Finite (Submodule.torsionBy ℤ_[p]⟦X⟧
+    have := hfin n hn
+    have := hfinE n hn
+    have := hsub n hn
+    have : Finite (Submodule.torsionBy ℤ_[p]⟦X⟧
         ((i : ι) → ℤ_[p]⟦X⟧ ⧸ Ideal.span {q i ^ e i}) ((g n : ℤ_[p]⟦X⟧))) :=
       Finite.of_subsingleton
     have hchi := Module.chi_eq_of_finite_ker_of_finite_coker p ((g n : ℤ_[p]⟦X⟧)) φ
@@ -452,7 +452,7 @@ theorem exists_factorization_card_quotSMulTop_eq
     have hne : ∀ i ∈ (Finset.univ : Finset ι), Nat.card (QuotSMulTop ((g n : ℤ_[p]⟦X⟧))
         (ℤ_[p]⟦X⟧ ⧸ (Ideal.span {q i ^ e i} : Ideal ℤ_[p]⟦X⟧))) ≠ 0 := by
       intro i _
-      haveI := hfinfac n hn0 i
+      have := hfinfac n hn0 i
       exact Nat.card_ne_zero.2 ⟨⟨0⟩, inferInstance⟩
     have h3 := congrArg (fun F : ℕ →₀ ℕ ↦ F p) (Nat.factorization_prod hne)
     simp only [Finsupp.finsetSum_apply] at h3

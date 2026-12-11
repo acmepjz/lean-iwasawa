@@ -53,7 +53,7 @@ namespace LocalCFT
 /-- A group with one element is cyclic. -/
 theorem isAddCyclic_of_card_eq_one {A : Type*} [AddGroup A] (h : Nat.card A = 1) :
     IsAddCyclic A := by
-  haveI : Subsingleton A := (Nat.card_eq_one_iff_unique.1 h).1
+  have : Subsingleton A := (Nat.card_eq_one_iff_unique.1 h).1
   refine ⟨⟨0, fun x ↦ ?_⟩⟩
   rw [Subsingleton.elim x (0 : A)]
   exact AddSubgroup.zero_mem (AddSubgroup.zmultiples (0 : A))
@@ -61,7 +61,7 @@ theorem isAddCyclic_of_card_eq_one {A : Type*} [AddGroup A] (h : Nat.card A = 1)
 /-- A group of order `2` is cyclic. -/
 theorem isAddCyclic_of_card_eq_two {A : Type*} [AddGroup A] (h : Nat.card A = 2) :
     IsAddCyclic A := by
-  haveI : Finite A := Nat.finite_of_card_ne_zero (by rw [h]; exact two_ne_zero)
+  have : Finite A := Nat.finite_of_card_ne_zero (by rw [h]; exact two_ne_zero)
   obtain ⟨a, -, ha⟩ := (Nat.card_eq_two_iff' (0 : A)).1 h
   refine ⟨⟨a, fun x ↦ ?_⟩⟩
   by_cases hx : x = 0
@@ -97,7 +97,7 @@ omit [NumberField K] [NumberField L] [IsGalois K L] [w.LiesOver v]
 /-- A generator of a group of order `2` is not the identity. -/
 theorem ne_one_of_card_eq_two (h : Nat.card (stabilizer (L ≃ₐ[K] L) w) = 2) : σ ≠ 1 := by
   intro h1
-  haveI : Subsingleton (stabilizer (L ≃ₐ[K] L) w) := by
+  have : Subsingleton (stabilizer (L ≃ₐ[K] L) w) := by
     refine ⟨fun a b ↦ ?_⟩
     obtain ⟨m, hm⟩ := Subgroup.mem_zpowers_iff.1 (hσ a)
     obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.1 (hσ b)

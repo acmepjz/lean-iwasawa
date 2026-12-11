@@ -231,7 +231,7 @@ theorem brauerHassePrinciple_iff_card_le :
       ↔ Nat.card (groupCohomology
           (CyclicTate.rep (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L))) 2 : ModuleCat ℤ)
           ≤ Nat.card (L ≃ₐ[K] L) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
   rw [← subsingleton_groupCohomology_one_ideleClassGroup_iff hgen w₁ w₂ τ₂ hτ₂ hram,
     brauerHassePrinciple_iff_isZero_H1_repIdeleClass]
   exact ModuleCat.isZero_iff_subsingleton
@@ -246,14 +246,14 @@ theorem brauerHassePrinciple_iff_card_eq :
       ↔ Nat.card (groupCohomology
           (CyclicTate.rep (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L))) 2 : ModuleCat ℤ)
           = Nat.card (L ≃ₐ[K] L) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
   rw [brauerHassePrinciple_iff_card_le hgen w₁ w₂ τ₂ hτ₂ hram]
   refine ⟨fun h ↦ le_antisymm h ?_, le_of_eq⟩
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m
-  haveI := finite_tateH0_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
-  haveI := finite_tateH1_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
+  have := finite_tateH0_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
+  have := finite_tateH1_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
   rw [← CyclicTate.card_tateH0_eq (M := Additive (IdeleClassGroup (𝓞 L) L)) σ hσ 2 (by decide)]
   exact card_tateH0_ideleClassGroup_ge_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
 
@@ -274,7 +274,7 @@ theorem subsingleton_groupCohomology_one_ideleClassGroup_of_brauerHassePrinciple
     letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
     Subsingleton (groupCohomology
       (CyclicTate.rep (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L))) 1 : ModuleCat ℤ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
   exact (subsingleton_groupCohomology_one_ideleClassGroup_iff hgen w₁ w₂ τ₂ hτ₂ hram).2
     ((brauerHassePrinciple_iff_card_le hgen w₁ w₂ τ₂ hτ₂ hram).1 h)
 

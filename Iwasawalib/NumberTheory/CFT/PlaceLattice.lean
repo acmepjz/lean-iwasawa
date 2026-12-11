@@ -75,7 +75,7 @@ theorem herbrand_infinitePlace [IsGalois K L] {σ : L ≃ₐ[K] L}
     CyclicTate.herbrand (L ≃ₐ[K] L) (PermLattice (L ≃ₐ[K] L) (InfinitePlace L)) σ
       = ∏ v : InfinitePlace K, (Nat.card (stabilizer (L ≃ₐ[K] L) (w v)) : ℚ) := by
   classical
-  haveI : ∀ v : InfinitePlace K, Fintype (Fibre L v) := fun _ ↦ Fintype.ofFinite _
+  have : ∀ v : InfinitePlace K, Fintype (Fibre L v) := fun _ ↦ Fintype.ofFinite _
   rw [PermLattice.herbrand_congr σ (infinitePlaceSigmaEquiv_equivariant (K := K) (L := L))]
   exact PermLattice.herbrand_sigma_eq_prod hgen w
 
@@ -125,9 +125,9 @@ theorem herbrand_placesOverSet [IsGalois K L] (S : Set (HeightOneSpectrum (𝓞 
     CyclicTate.herbrand (L ≃ₐ[K] L) (PermLattice (L ≃ₐ[K] L) (placesOverSet K L S)) σ
       = ∏ v : S, (Nat.card (stabilizer (L ≃ₐ[K] L) (w v)) : ℚ) := by
   classical
-  haveI : ∀ v : S, Finite (FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K))) :=
+  have : ∀ v : S, Finite (FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K))) :=
     fun v ↦ finite_finitePlaceFibre _
-  haveI : ∀ v : S, Fintype (FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K))) :=
+  have : ∀ v : S, Fintype (FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K))) :=
     fun _ ↦ Fintype.ofFinite _
   rw [PermLattice.herbrand_congr σ (placesOverSetSigmaEquiv_equivariant S)]
   exact PermLattice.herbrand_sigma_eq_prod hgen w
@@ -219,38 +219,38 @@ theorem herbrand_sPlace [IsGalois K L] (S : Set (HeightOneSpectrum (𝓞 K))) [F
       = (∏ v : InfinitePlace K, (Nat.card (stabilizer (L ≃ₐ[K] L) (w₁ v)) : ℚ))
         * ∏ v : S, (Nat.card (stabilizer (L ≃ₐ[K] L) (w₂ v)) : ℚ) := by
   classical
-  haveI : ∀ v : InfinitePlace K, Fintype (Fibre L v) := fun _ ↦ Fintype.ofFinite _
-  haveI : ∀ v : S, Finite (FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K))) :=
+  have : ∀ v : InfinitePlace K, Fintype (Fibre L v) := fun _ ↦ Fintype.ofFinite _
+  have : ∀ v : S, Finite (FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K))) :=
     fun v ↦ finite_finitePlaceFibre _
-  haveI : ∀ v : S, Fintype (FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K))) :=
+  have : ∀ v : S, Fintype (FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K))) :=
     fun _ ↦ Fintype.ofFinite _
-  haveI h01 : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
+  have h01 : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
       (PermLattice (L ≃ₐ[K] L) (Σ v : InfinitePlace K, Fibre L v)) σ) :=
     PermLattice.finite_tateH0_sigma hgen w₁
-  haveI h11 : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
+  have h11 : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
       (PermLattice (L ≃ₐ[K] L) (Σ v : InfinitePlace K, Fibre L v)) σ) :=
     PermLattice.finite_tateH1_sigma hgen w₁
-  haveI h02 : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
+  have h02 : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
       (PermLattice (L ≃ₐ[K] L)
         (Σ v : S, FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K)))) σ) :=
     PermLattice.finite_tateH0_sigma hgen w₂
-  haveI h12 : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
+  have h12 : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
       (PermLattice (L ≃ₐ[K] L)
         (Σ v : S, FinitePlaceFibre L (v : HeightOneSpectrum (𝓞 K)))) σ) :=
     PermLattice.finite_tateH1_sigma hgen w₂
-  haveI : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
       (PermLattice (L ≃ₐ[K] L) (InfinitePlace L)) σ) :=
     PermLattice.finite_tateH0_congr σ
       (PermLattice.equiv_symm_equivariant (infinitePlaceSigmaEquiv_equivariant (K := K) (L := L)))
-  haveI : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
       (PermLattice (L ≃ₐ[K] L) (InfinitePlace L)) σ) :=
     PermLattice.finite_tateH1_congr σ
       (PermLattice.equiv_symm_equivariant (infinitePlaceSigmaEquiv_equivariant (K := K) (L := L)))
-  haveI : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
       (PermLattice (L ≃ₐ[K] L) (placesOverSet K L S)) σ) :=
     PermLattice.finite_tateH0_congr σ
       (PermLattice.equiv_symm_equivariant (placesOverSetSigmaEquiv_equivariant S))
-  haveI : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
       (PermLattice (L ≃ₐ[K] L) (placesOverSet K L S)) σ) :=
     PermLattice.finite_tateH1_congr σ
       (PermLattice.equiv_symm_equivariant (placesOverSetSigmaEquiv_equivariant S))

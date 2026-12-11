@@ -221,7 +221,7 @@ theorem isSplittingField_adicCompletion {α : L} (hα : K⟮α⟯ = ⊤) :
 /-- **`L_w / K_v` is normal.** -/
 instance normal_adicCompletion : Normal (v.adicCompletion K) (w.adicCompletion L) := by
   obtain ⟨α, hα⟩ := Field.exists_primitive_element K L
-  haveI := isSplittingField_adicCompletion v w hα
+  have := isSplittingField_adicCompletion v w hα
   exact Normal.of_isSplittingField ((minpoly K α).map (algebraMap K (v.adicCompletion K)))
 
 /-- **`L_w / K_v` is a finite Galois extension.** -/
@@ -495,8 +495,8 @@ theorem decompositionGroup_eq_stabilizer :
 theorem finrank_adicCompletion_eq_ramificationIdx_mul_inertiaDeg :
     Module.finrank (v.adicCompletion K) (w.adicCompletion L)
       = v.asIdeal.ramificationIdx' w.asIdeal * w.asIdeal.inertiaDeg (𝓞 K) := by
-  haveI : v.asIdeal.IsMaximal := v.isMaximal
-  haveI : w.asIdeal.IsMaximal := w.isMaximal
+  have : v.asIdeal.IsMaximal := v.isMaximal
+  have : w.asIdeal.IsMaximal := w.isMaximal
   rw [finrank_adicCompletion v w, decompositionGroup_eq_stabilizer (K := K) w,
     Ideal.card_stabilizer_eq (G := L ≃ₐ[K] L) v.asIdeal w.asIdeal,
     Ideal.ramificationIdxIn_eq_ramificationIdx v.asIdeal w.asIdeal (L ≃ₐ[K] L),
@@ -540,7 +540,7 @@ theorem comap_smul_eq_component (v : HeightOneSpectrum (𝓞 K)) (w : HeightOneS
     (inst : (σ • w).asIdeal.LiesOver v.asIdeal) (c : v.adicCompletion K)
     (hc : adicCompletionComap K L v w c = a w) :
     adicCompletionComap K L v (σ • w) c = a (σ • w) := by
-  haveI := inst
+  have := inst
   rw [← adicCompletionCongr_adicCompletionComap K L (σ : L ≃+* L) (fun k ↦ σ.commutes k) v w
     (σ • w) (valuation_smul_heightOneSpectrum σ w) c, hc,
     show adicCompletionCongr (σ : L ≃+* L) w (σ • w) (valuation_smul_heightOneSpectrum σ w)
@@ -553,7 +553,7 @@ theorem exists_uniform_comap (v : HeightOneSpectrum (𝓞 K)) :
     ∃ c : v.adicCompletion K, ∀ (w : HeightOneSpectrum (𝓞 L)) [w.asIdeal.LiesOver v.asIdeal],
       adicCompletionComap K L v w c = a w := by
   obtain ⟨w₀, hw₀⟩ := IsDedekindDomain.HeightOneSpectrum.exists_under_eq (B := 𝓞 L) v
-  haveI inst₀ : w₀.asIdeal.LiesOver v.asIdeal := liesOver_of_under_eq hw₀
+  have inst₀ : w₀.asIdeal.LiesOver v.asIdeal := liesOver_of_under_eq hw₀
   obtain ⟨c, hc⟩ := exists_comap_eq_component ha v w₀
   refine ⟨c, ?_⟩
   intro w inst
@@ -590,7 +590,7 @@ noncomputable def invAdele : FiniteAdeleRing (𝓞 K) K :=
     refine Set.Finite.subset (hfin.image (fun w ↦ w.under (𝓞 K))) ?_
     intro v hv
     obtain ⟨w, hw⟩ := IsDedekindDomain.HeightOneSpectrum.exists_under_eq (B := 𝓞 L) v
-    haveI := liesOver_of_under_eq hw
+    have := liesOver_of_under_eq hw
     exact ⟨w, fun hmem ↦ hv (invComponent_mem_integers ha v w hmem), hw⟩⟩
 
 theorem finiteAdeleBaseChange_invAdele : finiteAdeleBaseChange K L (invAdele ha) = a := by

@@ -69,7 +69,7 @@ theorem inertiaSubgroup_le_commutator_sup_of_conjugate
     (τ : H.GG) (hvw : v.comp (f := τ) τ.injective = w) :
     w.inertiaSubgroup K ≤ commutator H.GG ⊔ v.inertiaSubgroup K := by
   let Q : Subgroup H.GG := commutator H.GG ⊔ v.inertiaSubgroup K
-  letI : Q.Normal := Subgroup.normal_of_commutator_le le_sup_left
+  let : Q.Normal := Subgroup.normal_of_commutator_le le_sup_left
   intro σ hσ
   have hsub : w.inertiaSubgroup K = (MulAut.conj τ)⁻¹ • v.inertiaSubgroup K := by
     rw [← hvw, AbsoluteValue.inertiaSubgroup_comp_algEquiv_eq_smul]

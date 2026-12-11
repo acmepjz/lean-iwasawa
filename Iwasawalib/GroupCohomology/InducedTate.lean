@@ -195,8 +195,8 @@ theorem subsingleton_tateH1_of_regular (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = 
 /-- **The Herbrand quotient of a regularly induced module is `1`.** -/
 theorem herbrand_eq_one_of_regular (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = g) :
     herbrand G M σ = 1 := by
-  haveI := subsingleton_tateH0_of_regular e he hgen
-  haveI := subsingleton_tateH1_of_regular e he hgen
+  have := subsingleton_tateH0_of_regular e he hgen
+  have := subsingleton_tateH1_of_regular e he hgen
   exact herbrand_eq_one_of_subsingleton σ
 
 /-- The Tate groups of a regularly induced module are finite (they vanish). -/
@@ -249,7 +249,7 @@ theorem herbrand_eq_one_of_regularLattice (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k
     (f : (G → N) →+ B) (hf : ∀ (g : G) (F : G → N), f (fun x ↦ F (g⁻¹ * x)) = g • f F)
     (hinj : Function.Injective f) (hcoker : Finite (B ⧸ f.range)) :
     herbrand G B σ = 1 := by
-  letI : DistribMulAction G (G → N) := regularAction G N
+  let : DistribMulAction G (G → N) := regularAction G N
   have hsmul : ∀ (g : G) (F : G → N), g • F = fun x ↦ F (g⁻¹ * x) := fun _ _ ↦ rfl
   let f' : (G → N) →+[G] B :=
     { toFun := f
@@ -257,16 +257,16 @@ theorem herbrand_eq_one_of_regularLattice (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k
       map_zero' := f.map_zero
       map_add' := f.map_add }
   have hrange : f'.toAddMonoidHom.range = f.range := rfl
-  haveI : Finite (TateH0 G (G → N) σ) :=
+  have : Finite (TateH0 G (G → N) σ) :=
     finite_tateH0_of_regular (AddEquiv.refl (G → N)) (fun _ _ _ ↦ rfl) hgen
-  haveI : Finite (TateH1 G (G → N) σ) :=
+  have : Finite (TateH1 G (G → N) σ) :=
     finite_tateH1_of_regular (AddEquiv.refl (G → N)) (fun _ _ _ ↦ rfl) hgen
-  haveI : Finite f'.toAddMonoidHom.ker := by
+  have : Finite f'.toAddMonoidHom.ker := by
     have h0 : f'.toAddMonoidHom.ker = (⊥ : AddSubgroup (G → N)) :=
       (AddMonoidHom.ker_eq_bot_iff _).2 hinj
     rw [h0]
     infer_instance
-  haveI : Finite (B ⧸ f'.toAddMonoidHom.range) := by rw [hrange]; exact hcoker
+  have : Finite (B ⧸ f'.toAddMonoidHom.range) := by rw [hrange]; exact hcoker
   rw [← herbrand_eq_of_finite_ker_coker f' σ]
   exact herbrand_eq_one_of_regular (AddEquiv.refl (G → N)) (fun _ _ _ ↦ rfl) hgen
 
@@ -278,8 +278,8 @@ theorem finite_tateH0_of_finite_ker_coker {A : Type*} [AddCommGroup A] [DistribM
     [Finite (TateH0 G A σ)] [Finite (TateH1 G A σ)] : Finite (TateH0 G B σ) := by
   have h₁ := isShortExact_ker_range f
   have h₂ := isShortExact_stableQuotient G f.toAddMonoidHom.range
-  haveI : Finite (TateH0 G f.toAddMonoidHom.range σ) := h₁.finite_tateH0_right σ
-  haveI : Finite (TateH1 G f.toAddMonoidHom.range σ) := h₁.finite_tateH1_right σ
+  have : Finite (TateH0 G f.toAddMonoidHom.range σ) := h₁.finite_tateH0_right σ
+  have : Finite (TateH1 G f.toAddMonoidHom.range σ) := h₁.finite_tateH1_right σ
   exact h₂.finite_tateH0_mid σ
 
 /-- **Finiteness of `Ĥ¹` transfers along a map with finite kernel and cokernel.** -/
@@ -288,8 +288,8 @@ theorem finite_tateH1_of_finite_ker_coker {A : Type*} [AddCommGroup A] [DistribM
     [Finite (TateH0 G A σ)] [Finite (TateH1 G A σ)] : Finite (TateH1 G B σ) := by
   have h₁ := isShortExact_ker_range f
   have h₂ := isShortExact_stableQuotient G f.toAddMonoidHom.range
-  haveI : Finite (TateH0 G f.toAddMonoidHom.range σ) := h₁.finite_tateH0_right σ
-  haveI : Finite (TateH1 G f.toAddMonoidHom.range σ) := h₁.finite_tateH1_right σ
+  have : Finite (TateH0 G f.toAddMonoidHom.range σ) := h₁.finite_tateH0_right σ
+  have : Finite (TateH1 G f.toAddMonoidHom.range σ) := h₁.finite_tateH1_right σ
   exact h₂.finite_tateH1_mid σ
 
 /-- The Tate cohomology of a module containing a regularly induced module with finite index is
@@ -298,22 +298,22 @@ theorem finite_tateH0_of_regularLattice (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k =
     (f : (G → N) →+ B) (hf : ∀ (g : G) (F : G → N), f (fun x ↦ F (g⁻¹ * x)) = g • f F)
     (hinj : Function.Injective f) (hcoker : Finite (B ⧸ f.range)) :
     Finite (TateH0 G B σ) := by
-  letI : DistribMulAction G (G → N) := regularAction G N
+  let : DistribMulAction G (G → N) := regularAction G N
   let f' : (G → N) →+[G] B :=
     { toFun := f
       map_smul' := fun g F ↦ hf g F
       map_zero' := f.map_zero
       map_add' := f.map_add }
-  haveI : Finite (TateH0 G (G → N) σ) :=
+  have : Finite (TateH0 G (G → N) σ) :=
     finite_tateH0_of_regular (AddEquiv.refl (G → N)) (fun _ _ _ ↦ rfl) hgen
-  haveI : Finite (TateH1 G (G → N) σ) :=
+  have : Finite (TateH1 G (G → N) σ) :=
     finite_tateH1_of_regular (AddEquiv.refl (G → N)) (fun _ _ _ ↦ rfl) hgen
-  haveI : Finite f'.toAddMonoidHom.ker := by
+  have : Finite f'.toAddMonoidHom.ker := by
     have h0 : f'.toAddMonoidHom.ker = (⊥ : AddSubgroup (G → N)) :=
       (AddMonoidHom.ker_eq_bot_iff _).2 hinj
     rw [h0]
     infer_instance
-  haveI : Finite (B ⧸ f'.toAddMonoidHom.range) := hcoker
+  have : Finite (B ⧸ f'.toAddMonoidHom.range) := hcoker
   exact finite_tateH0_of_finite_ker_coker f' σ
 
 /-- The Tate cohomology of a module containing a regularly induced module with finite index is
@@ -322,22 +322,22 @@ theorem finite_tateH1_of_regularLattice (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k =
     (f : (G → N) →+ B) (hf : ∀ (g : G) (F : G → N), f (fun x ↦ F (g⁻¹ * x)) = g • f F)
     (hinj : Function.Injective f) (hcoker : Finite (B ⧸ f.range)) :
     Finite (TateH1 G B σ) := by
-  letI : DistribMulAction G (G → N) := regularAction G N
+  let : DistribMulAction G (G → N) := regularAction G N
   let f' : (G → N) →+[G] B :=
     { toFun := f
       map_smul' := fun g F ↦ hf g F
       map_zero' := f.map_zero
       map_add' := f.map_add }
-  haveI : Finite (TateH0 G (G → N) σ) :=
+  have : Finite (TateH0 G (G → N) σ) :=
     finite_tateH0_of_regular (AddEquiv.refl (G → N)) (fun _ _ _ ↦ rfl) hgen
-  haveI : Finite (TateH1 G (G → N) σ) :=
+  have : Finite (TateH1 G (G → N) σ) :=
     finite_tateH1_of_regular (AddEquiv.refl (G → N)) (fun _ _ _ ↦ rfl) hgen
-  haveI : Finite f'.toAddMonoidHom.ker := by
+  have : Finite f'.toAddMonoidHom.ker := by
     have h0 : f'.toAddMonoidHom.ker = (⊥ : AddSubgroup (G → N)) :=
       (AddMonoidHom.ker_eq_bot_iff _).2 hinj
     rw [h0]
     infer_instance
-  haveI : Finite (B ⧸ f'.toAddMonoidHom.range) := hcoker
+  have : Finite (B ⧸ f'.toAddMonoidHom.range) := hcoker
   exact finite_tateH1_of_finite_ker_coker f' σ
 
 end Lattice

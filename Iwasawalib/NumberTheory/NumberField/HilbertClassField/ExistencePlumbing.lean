@@ -98,9 +98,9 @@ theorem exists_classGroupEquivalentLayerInMaximal_of_model
         Nonempty (ClassGroup (𝓞 F) ≃* Gal(E/F)) := by
   let embedded := embeddedFiniteUnramifiedAbelianModel F L Ω
   let layer := embedded.layerInMaximal
-  letI : IsAbelianGalois F layer.field := layer.isAbelianGalois
-  letI : NumberField.IsUnramifiedEverywhere F layer.field := layer.isUnramifiedEverywhere
-  letI : FiniteDimensional F layer.field := layer.finiteDimensional
+  let : IsAbelianGalois F layer.field := layer.isAbelianGalois
+  let : NumberField.IsUnramifiedEverywhere F layer.field := layer.isUnramifiedEverywhere
+  let : FiniteDimensional F layer.field := layer.finiteDimensional
   exact ⟨layer.field, inferInstance, inferInstance,
     ⟨layer.classGroupEquivGal hilbertEquivL⟩⟩
 

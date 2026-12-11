@@ -250,7 +250,7 @@ theorem herbrand_completion_units_eq_one_of_isUnramified
     (σ : MulAction.stabilizer (L ≃ₐ[K] L) w) :
     CyclicTate.herbrand (MulAction.stabilizer (L ≃ₐ[K] L) w)
       (Additive (w.Completion)ˣ) σ = 1 := by
-  haveI : Subsingleton (MulAction.stabilizer (L ≃ₐ[K] L) w) :=
+  have : Subsingleton (MulAction.stabilizer (L ≃ₐ[K] L) w) :=
     (Nat.card_eq_one_iff_unique.1 (card_stabilizer_eq_one_of_isUnramified v w h)).1
   exact CyclicTate.herbrand_eq_one_of_subsingleton_group
 

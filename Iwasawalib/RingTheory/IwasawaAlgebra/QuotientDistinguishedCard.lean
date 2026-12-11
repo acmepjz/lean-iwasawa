@@ -114,8 +114,8 @@ theorem card_quotient_span_singleton (hdvd : ∀ h : Polynomial ℤ_[p], F ∣ g
 /-- If multiplication by `g` is injective on `ℤ_p[X] ⧸ (F)`, then its norm is nonzero. -/
 theorem norm_mk_ne_zero (hdvd : ∀ h : Polynomial ℤ_[p], F ∣ g * h → F ∣ h) :
     Algebra.norm ℤ_[p] (mk F g) ≠ 0 := by
-  haveI : Module.Free ℤ_[p] (AdjoinRoot F) := .of_basis (powerBasis' hF).basis
-  haveI : Module.Finite ℤ_[p] (AdjoinRoot F) := .of_basis (powerBasis' hF).basis
+  have : Module.Free ℤ_[p] (AdjoinRoot F) := .of_basis (powerBasis' hF).basis
+  have : Module.Finite ℤ_[p] (AdjoinRoot F) := .of_basis (powerBasis' hF).basis
   rw [Algebra.norm_apply]
   intro h
   exact LinearMap.det_eq_zero_iff_ker_ne_bot.1 h

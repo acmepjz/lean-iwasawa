@@ -72,7 +72,7 @@ theorem exists_smul_div_of_mulNorm_eq_one {σ : E ≃ₐ[F] E}
     (hg : ∀ g : E ≃ₐ[F] E, g ∈ Subgroup.zpowers σ) {x : Eˣ}
     (hx : CyclicCocycle.mulNorm (G := E ≃ₐ[F] E) x = 1) :
     ∃ y : Eˣ, σ • y / y = x := by
-  haveI : IsCyclic (E ≃ₐ[F] E) := ⟨⟨σ, hg⟩⟩
+  have : IsCyclic (E ≃ₐ[F] E) := ⟨⟨σ, hg⟩⟩
   obtain ⟨y, hy⟩ := groupCohomology.exists_div_of_norm_eq_one (K := F) (L := E) (g := σ) hg
     ((mulNorm_units_eq_one_iff x).1 hx)
   refine ⟨y⁻¹, Units.ext ?_⟩

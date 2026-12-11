@@ -80,12 +80,12 @@ theorem topologicalClosure_span_sup_eq (a : Finset (Additive ↥H.Xinf)) (n : �
       = Submodule.span ℤ_[p] (a : Set (Additive ↥H.Xinf)) ⊔
         ((Ideal.span {((Polynomial.oneAddXPowSubOne ℤ_[p] (p ^ n) : Polynomial ℤ_[p]) :
           ℤ_[p]⟦X⟧)} • (⊤ : Submodule ℤ_[p]⟦X⟧ (Additive ↥H.Xinf))).restrictScalars ℤ_[p]) := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
-  haveI := H.continuousSMul_XinfZpModule
-  haveI := H.continuousSMul_XinfLambdaModule γ
-  haveI := H.t2Space_additive_Xinf
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
+  have := H.continuousSMul_XinfZpModule
+  have := H.continuousSMul_XinfLambdaModule γ
+  have := H.t2Space_additive_Xinf
   exact le_antisymm (Submodule.topologicalClosure_minimal _ le_rfl
     (IwasawaAlgebra.isClosed_coe_span_sup a _)) (Submodule.le_topologicalClosure _)
 
@@ -110,9 +110,9 @@ theorem Ye_eq_of_generators (e : ℕ) (a : Finset (Additive ↥H.Xinf))
       Submodule.span ℤ_[p] (a : Set (Additive ↥H.Xinf)) ⊔
         ((Ideal.span {((Polynomial.oneAddXPowSubOne ℤ_[p] (p ^ e) : Polynomial ℤ_[p]) :
           ℤ_[p]⟦X⟧)} • (⊤ : Submodule ℤ_[p]⟦X⟧ (Additive ↥H.Xinf))).restrictScalars ℤ_[p]) := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
   rw [hgen, IwasawaAlgebra.nu_self, Polynomial.coe_one, one_smul]
 
 set_option synthInstance.maxHeartbeats 800000 in
@@ -161,9 +161,9 @@ theorem hstep2_of_generators (e : ℕ) (a : Finset (Additive ↥H.Xinf))
           ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧))
         (H.xinfZpSubmoduleOfSubgroup (H.YnIn e) (H.isClosed_YnIn e))
       = H.xinfZpSubmoduleOfSubgroup (H.YnIn n) (H.isClosed_YnIn n) := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
   intro n hn
   rw [H.Ye_eq_of_generators γ e a (hgen e le_rfl), hgen n hn,
     IwasawaAlgebra.map_lsmulZp_span_sup (M := Additive ↥H.Xinf) (a : Set (Additive ↥H.Xinf)) hn]
@@ -191,12 +191,12 @@ theorem topologicalClosure_closure_union_eq_span_sup_Xinf (b : Finset (Additive 
           ((Ideal.span {((Polynomial.oneAddXPowSubOne ℤ_[p] (p ^ n) : Polynomial ℤ_[p]) :
             ℤ_[p]⟦X⟧)} • (⊤ : Submodule ℤ_[p]⟦X⟧ (Additive ↥H.Xinf))).restrictScalars ℤ_[p] :
               Submodule ℤ_[p] (Additive ↥H.Xinf))).toAddSubgroup := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
-  haveI := H.continuousSMul_XinfZpModule
-  haveI := H.continuousSMul_XinfLambdaModule γ
-  haveI := H.t2Space_additive_Xinf
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
+  have := H.continuousSMul_XinfZpModule
+  have := H.continuousSMul_XinfLambdaModule γ
+  have := H.t2Space_additive_Xinf
   exact IwasawaAlgebra.topologicalClosure_closure_union_eq_span_sup b _
 
 end MvZpExtension

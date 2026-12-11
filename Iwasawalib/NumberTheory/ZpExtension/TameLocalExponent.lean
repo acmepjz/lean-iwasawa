@@ -85,7 +85,7 @@ theorem exists_heightOneSpectrum_isEquiv_of_liesOver_adicAbv
     vL.isNormalized_normalization_of_isNontrivial_of_isAlgebraic hnt
   have hvn_na : IsNonarchimedean vL.normalization :=
     (AbsoluteValue.isNonarchimedean_iff_of_equiv vL.isEquiv_normalization).1 hna
-  letI : vL.normalization.IsNormalized := hvn_norm
+  let : vL.normalization.IsNormalized := hvn_norm
   obtain ⟨w, hw, _⟩ :=
     NumberField.existsUnique_heightOneSpectrum_adicAbv_isEquiv vL.normalization hvn_na
   have hvw : vL.IsEquiv (NumberField.HeightOneSpectrum.adicAbv L w) :=
@@ -138,7 +138,7 @@ theorem restrictNormalHom_mem_inertia_of_mem_inertiaSubgroup
       (NumberField.HeightOneSpectrum.adicAbv (H.Kn n) w))
     {σ : H.Γ} (hσ : σ ∈ v.inertiaSubgroup K) :
     AlgEquiv.restrictNormalHom (H.Kn n) σ ∈ w.asIdeal.inertia ((H.Kn n) ≃ₐ[K] (H.Kn n)) := by
-  haveI : v.LiesOver (v.comp (algebraMap (H.Kn n) Kinf).injective) := ⟨rfl⟩
+  have : v.LiesOver (v.comp (algebraMap (H.Kn n) Kinf).injective) := ⟨rfl⟩
   have hmem : AlgEquiv.restrictNormalHom (H.Kn n) σ ∈
       (v.inertiaSubgroup K).map (AlgEquiv.restrictNormalHom (H.Kn n)) :=
     Subgroup.mem_map_of_mem _ hσ
@@ -179,7 +179,7 @@ theorem exists_restrictNormalHom_pow_eq_one_of_liesOver_adicAbv :
   intro n σ hσ
   obtain ⟨w, hw, hwq⟩ := NumberField.exists_heightOneSpectrum_isEquiv_of_liesOver_adicAbv
     (L := H.Kn n) q v
-  haveI := hwq
+  have := hwq
   have hmem := H.restrictNormalHom_mem_inertia_of_mem_inertiaSubgroup v n w hw hσ
   have hpow := H.restrictNormalHom_pow_finrank_eq_one n σ
   have hp := NumberField.natCast_pow_notMem_of_liesOver q w hq (n * Nat.card ι)

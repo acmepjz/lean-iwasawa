@@ -129,7 +129,7 @@ variable (H : MvZpExtension p ι K Kinf)
 theorem range_restrictRestrict_Kn (n : ℕ) :
     (IntermediateField.restrictRestrictAlgEquivMapHom K Kinf ↥(H.Kn n) Kinf).range
       = (H.Γpow n : Subgroup H.Γ) := by
-  haveI := H.isGalois (H.Kn n)
+  have := H.isGalois (H.Kn n)
   rw [IntermediateField.range_restrictRestrictAlgEquivMapHom_eq_fixingSubgroup' K (H.Kn n),
     H.fixingSubgroup_Kn]
 
@@ -258,7 +258,7 @@ theorem exists_totally_ramified_of_finite_ramified [Unique ι]
     (hfin : {w : AbsoluteValue Kinf ℝ | w.inertiaSubgroup K ≠ ⊥}.Finite) :
     ∃ e : ℕ, ∀ n, e ≤ n → ∀ w : AbsoluteValue Kinf ℝ, w.inertiaSubgroup K ≠ ⊥ →
       w.inertiaSubgroup ↥(H.Kn n) = ⊤ := by
-  haveI := hfin.to_subtype
+  have := hfin.to_subtype
   obtain ⟨e, he⟩ := H.exists_totally_ramified
     (s := ↥{w : AbsoluteValue Kinf ℝ | w.inertiaSubgroup K ≠ ⊥}) (fun j ↦ (j : _)) fun j ↦ j.2
   exact ⟨e, fun n hn w hw ↦ he n hn ⟨w, hw⟩⟩
@@ -280,7 +280,7 @@ theorem exists_shift_totally_ramified_of_finite_ramified [Unique ι]
       ∀ w : AbsoluteValue ↥((H.shift n).Linf.restrictScalars ↥(H.Kn n)) ℝ,
         ((H.shift n).placeBelow w).inertiaSubgroup K ≠ ⊥ →
           ((H.shift n).placeBelow w).inertiaSubgroup ↥(H.Kn n) = ⊤ := by
-  haveI := hfin.to_subtype
+  have := hfin.to_subtype
   obtain ⟨e, he⟩ := H.exists_shift_totally_ramified
     (s := ↥{w : AbsoluteValue Kinf ℝ | w.inertiaSubgroup K ≠ ⊥}) (fun j ↦ (j : _)) fun j ↦ j.2
   exact ⟨e, fun n hn w hw ↦ he n hn ⟨_, hw⟩ w rfl⟩

@@ -448,7 +448,7 @@ theorem continuousSMul_lambdaModule (hd : IsUnifTopNilpotent d) (hdc : Continuou
 theorem isScalarTower_lambdaModule (hd : IsUnifTopNilpotent d) (hdc : Continuous d) :
     letI := lambdaModule hd hdc
     IsScalarTower ℤ_[p] ℤ_[p]⟦X⟧ Z := by
-  letI := lambdaModule hd hdc
+  let := lambdaModule hd hdc
   refine ⟨fun a f z ↦ ?_⟩
   show lsmul d (a • f) z = a • lsmul d f z
   rw [show a • f = f * PowerSeries.C a by

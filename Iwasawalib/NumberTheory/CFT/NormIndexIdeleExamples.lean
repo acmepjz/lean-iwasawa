@@ -117,7 +117,7 @@ theorem lt_powIndex_adicCompletion_units {p : ℕ} (hp : p.Prime)
     p * Nat.card (rootsOfUnity p (LocalCFT.integers (F := v.adicCompletion K)))
       < PowerIndex.powIndex p (Additive (v.adicCompletion K)ˣ) := by
   rw [powIndex_adicCompletion_units_eq_absNorm_pow_ord v hp.pos.ne']
-  haveI : NeZero p := ⟨hp.pos.ne'⟩
+  have : NeZero p := ⟨hp.pos.ne'⟩
   have hpos : 0 < Nat.card (rootsOfUnity p (LocalCFT.integers (F := v.adicCompletion K))) := by
     rw [← PowerIndex.powKer_additive_units_eq_card_rootsOfUnity]
     exact PowerIndex.powKer_additive_units_pos _ p

@@ -125,8 +125,8 @@ theorem herbrand_adicCompletionIntegers_units_eq_one_of_comparison
       f.toAddMonoidHom.range)] :
     CyclicTate.herbrand (decompositionGroup K L w)
       (Additive (LocalCFT.integers (F := w.adicCompletion L))ˣ) σ = 1 := by
-  haveI := finite_tateH0_adicCompletionIntegers v w hσ
-  haveI := finite_tateH1_adicCompletionIntegers v w hσ
+  have := finite_tateH0_adicCompletionIntegers v w hσ
+  have := finite_tateH1_adicCompletionIntegers v w hσ
   rw [← CyclicTate.herbrand_eq_of_finite_ker_coker f σ]
   exact herbrand_adicCompletionIntegers_eq_one v w hσ
 
@@ -151,15 +151,15 @@ theorem finite_tate_valBall
         (LocalCFT.valBall (w.adicCompletion L) k) σ) ∧
       Finite (CyclicTate.TateH1 (decompositionGroup K L w)
         (LocalCFT.valBall (w.adicCompletion L) k) σ) := by
-  haveI : Finite (IsLocalRing.ResidueField
+  have : Finite (IsLocalRing.ResidueField
       (LocalCFT.integers (F := w.adicCompletion L))) :=
     HeightOneSpectrum.finite_residueField (F := L) w
   obtain ⟨π, hπ⟩ := valuedAdicCompletion_surjective (K := L) w (exp (-1 : ℤ))
-  haveI : Finite (LocalCFT.integers (F := w.adicCompletion L) ⧸
+  have : Finite (LocalCFT.integers (F := w.adicCompletion L) ⧸
       LocalCFT.valBall (w.adicCompletion L) k) :=
     LocalCFT.finite_quotient_of_valBall_le (π := π) hπ (le_refl _)
-  haveI := finite_tateH0_adicCompletionIntegers v w hσ
-  haveI := finite_tateH1_adicCompletionIntegers v w hσ
+  have := finite_tateH0_adicCompletionIntegers v w hσ
+  have := finite_tateH1_adicCompletionIntegers v w hσ
   have h₂ := CyclicTate.isShortExact_stableQuotient (decompositionGroup K L w)
     (LocalCFT.valBall (w.adicCompletion L) k)
   exact ⟨h₂.finite_tateH0_left σ, h₂.finite_tateH1_left σ⟩
@@ -177,25 +177,25 @@ theorem herbrand_valBall_eq_one
     (hσ : ∀ d : decompositionGroup K L w, d ∈ Subgroup.zpowers σ) (k : ℕ) :
     CyclicTate.herbrand (decompositionGroup K L w)
       (LocalCFT.valBall (w.adicCompletion L) k) σ = 1 := by
-  haveI : Finite (IsLocalRing.ResidueField
+  have : Finite (IsLocalRing.ResidueField
       (LocalCFT.integers (F := w.adicCompletion L))) :=
     HeightOneSpectrum.finite_residueField (F := L) w
   obtain ⟨π, hπ⟩ := valuedAdicCompletion_surjective (K := L) w (exp (-1 : ℤ))
-  haveI : Finite (LocalCFT.integers (F := w.adicCompletion L) ⧸
+  have : Finite (LocalCFT.integers (F := w.adicCompletion L) ⧸
       LocalCFT.valBall (w.adicCompletion L) k) :=
     LocalCFT.finite_quotient_of_valBall_le (π := π) hπ (le_refl _)
-  haveI := finite_tateH0_adicCompletionIntegers v w hσ
-  haveI := finite_tateH1_adicCompletionIntegers v w hσ
+  have := finite_tateH0_adicCompletionIntegers v w hσ
+  have := finite_tateH1_adicCompletionIntegers v w hσ
   have h₂ := CyclicTate.isShortExact_stableQuotient (decompositionGroup K L w)
     (LocalCFT.valBall (w.adicCompletion L) k)
-  haveI : Finite (CyclicTate.TateH0 (decompositionGroup K L w)
+  have : Finite (CyclicTate.TateH0 (decompositionGroup K L w)
     (LocalCFT.integers (F := w.adicCompletion L) ⧸
       LocalCFT.valBall (w.adicCompletion L) k) σ) := inferInstance
-  haveI : Finite (CyclicTate.TateH1 (decompositionGroup K L w)
+  have : Finite (CyclicTate.TateH1 (decompositionGroup K L w)
     (LocalCFT.integers (F := w.adicCompletion L) ⧸
       LocalCFT.valBall (w.adicCompletion L) k) σ) := inferInstance
-  haveI := h₂.finite_tateH0_left σ
-  haveI := h₂.finite_tateH1_left σ
+  have := h₂.finite_tateH0_left σ
+  have := h₂.finite_tateH1_left σ
   have hmul := h₂.herbrand_eq_mul σ
   rw [herbrand_adicCompletionIntegers_eq_one v w hσ,
     CyclicTate.herbrand_eq_one_of_finite (M := LocalCFT.integers (F := w.adicCompletion L) ⧸
@@ -230,45 +230,45 @@ theorem card_tateH0_adicCompletionUnits_of_expComparison
       f.toAddMonoidHom.range)) :
     Nat.card (CyclicTate.TateH0 (decompositionGroup K L w)
       (Additive (w.adicCompletion L)ˣ) σ) = Nat.card (decompositionGroup K L w) := by
-  haveI : Finite (IsLocalRing.ResidueField
+  have : Finite (IsLocalRing.ResidueField
       (LocalCFT.integers (F := w.adicCompletion L))) :=
     HeightOneSpectrum.finite_residueField (F := L) w
-  haveI := LocalCFT.finite_quotient_unitFiltration_one (F := w.adicCompletion L)
+  have := LocalCFT.finite_quotient_unitFiltration_one (F := w.adicCompletion L)
   obtain ⟨π, hπ⟩ := valuedAdicCompletion_surjective (K := L) w (exp (-1 : ℤ))
-  haveI : Finite ((LocalCFT.integers (F := w.adicCompletion L))ˣ ⧸
+  have : Finite ((LocalCFT.integers (F := w.adicCompletion L))ˣ ⧸
       LocalCFT.unitFiltration (F := w.adicCompletion L) m) :=
     LocalCFT.finite_quotient_unitFiltration (π := π) hπ m
   obtain ⟨hf0, hf1⟩ := finite_tate_valBall v w hσ k
-  haveI := hf0
-  haveI := hf1
-  haveI := hker
-  haveI := hcoker
+  have := hf0
+  have := hf1
+  have := hker
+  have := hcoker
   -- `h(U^(m)) = h(𝔪^k) = 1`
   have hU : CyclicTate.herbrand (decompositionGroup K L w)
       (Additive (LocalCFT.unitFiltration (F := w.adicCompletion L) m)) σ = 1 := by
     rw [← CyclicTate.herbrand_eq_of_finite_ker_coker f σ]
     exact herbrand_valBall_eq_one v w hσ k
-  haveI := CyclicTate.finite_tateH0_of_finite_ker_coker f σ
-  haveI := CyclicTate.finite_tateH1_of_finite_ker_coker f σ
+  have := CyclicTate.finite_tateH0_of_finite_ker_coker f σ
+  have := CyclicTate.finite_tateH1_of_finite_ker_coker f σ
   -- `h(O_w^×) = h(U^(m)) = 1`
   let incl : Additive (LocalCFT.unitFiltration (F := w.adicCompletion L) m)
       →+[decompositionGroup K L w] Additive (LocalCFT.integers (F := w.adicCompletion L))ˣ :=
     { LocalCFT.unitFiltrationIncl (w.adicCompletion L) m with
       map_smul' := fun _ _ ↦ rfl }
-  haveI : Finite incl.toAddMonoidHom.ker := by
+  have : Finite incl.toAddMonoidHom.ker := by
     have h0 : incl.toAddMonoidHom.ker = ⊥ :=
       (AddMonoidHom.ker_eq_bot_iff _).2 (LocalCFT.unitFiltrationIncl_injective m)
     rw [h0]
     infer_instance
-  haveI : Finite (Additive (LocalCFT.integers (F := w.adicCompletion L))ˣ ⧸
+  have : Finite (Additive (LocalCFT.integers (F := w.adicCompletion L))ˣ ⧸
       incl.toAddMonoidHom.range) :=
     LocalCFT.finite_quotient_range_unitFiltrationIncl (F := w.adicCompletion L) (m := m)
   have hOx : CyclicTate.herbrand (decompositionGroup K L w)
       (Additive (LocalCFT.integers (F := w.adicCompletion L))ˣ) σ = 1 := by
     rw [← CyclicTate.herbrand_eq_of_finite_ker_coker incl σ]
     exact hU
-  haveI := CyclicTate.finite_tateH0_of_finite_ker_coker incl σ
-  haveI := CyclicTate.finite_tateH1_of_finite_ker_coker incl σ
+  have := CyclicTate.finite_tateH0_of_finite_ker_coker incl σ
+  have := CyclicTate.finite_tateH1_of_finite_ker_coker incl σ
   exact card_tateH0_adicCompletionUnits_of_herbrand_integers_units w hσ hOx
 
 end NumberField

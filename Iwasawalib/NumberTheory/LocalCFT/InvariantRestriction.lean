@@ -71,7 +71,7 @@ is used to turn the left-coset decomposition into a right-coset one. -/
 theorem exists_normHom_subgroup (hcomm : ∀ a b : G, a * b = b * a) (H : Subgroup G)
     [Fintype H] (x : M) : ∃ y : M, normHom H M y = normHom G M x := by
   classical
-  haveI : Fintype (G ⧸ H) := Fintype.ofFinite _
+  have : Fintype (G ⧸ H) := Fintype.ofFinite _
   refine ⟨∑ q : G ⧸ H, (Quotient.out q : G) • x, ?_⟩
   have hbij : Function.Bijective (fun p : H × (G ⧸ H) ↦ ((Quotient.out p.2 : G) * p.1 : G)) := by
     constructor
@@ -434,8 +434,8 @@ theorem localArtinAdicCompletionUnits_mk_uniformizer
     localArtinAdicCompletionUnits v w h hσ
         (TateH0.mk σ (smul_ofMul_unit_of_eq_adicCompletionComap v w hu σ))
       = Additive.ofMul σ := by
-  haveI := subsingleton_tateH0_units v w h hσ
-  haveI := subsingleton_tateH1_units v w h hσ
+  have := subsingleton_tateH0_units v w h hσ
+  have := subsingleton_tateH1_units v w h hσ
   refine LocalCFT.localArtinEquiv_mk_of_uniformizer _ _ _ _ _ ?_
   show (Valued.v (u : w.adicCompletion L) : ℤᵐ⁰) = exp (-1 : ℤ)
   rw [hu, valued_adicCompletionComap_of_ramificationIdx_eq_one K L v w h, hv]

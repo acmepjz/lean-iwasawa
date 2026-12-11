@@ -43,9 +43,9 @@ theorem nu_smul_YnSubmodule_eq_of_map_lsmulZp_eq
     letI := H.XinfLambdaModule γ
     ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) •
       H.YnSubmodule γ e hTYe = H.YnSubmodule γ n hTYn := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
   apply Submodule.restrictScalars_injective ℤ_[p]
   rw [← IwasawaAlgebra.map_lsmulZp_restrictScalars_smul]
   calc

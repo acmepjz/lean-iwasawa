@@ -154,8 +154,8 @@ omit [NumberField K] [NumberField L] in
 /-- `L ^ ⟨σ ^ p⟩` is Galois over `K` when `σ` generates `Gal(L/K)`. -/
 theorem isGalois_towerField {σ : L ≃ₐ[K] L} (hgen : ∀ g : L ≃ₐ[K] L, ∃ m : ℕ, σ ^ m = g)
     (p : ℕ) : IsGalois K (towerField σ p) := by
-  haveI := isMulCommutative_of_gen hgen
-  haveI : (Subgroup.zpowers (σ ^ p)).Normal := Subgroup.normal_of_isMulCommutative _
+  have := isMulCommutative_of_gen hgen
+  have : (Subgroup.zpowers (σ ^ p)).Normal := Subgroup.normal_of_isMulCommutative _
   exact IsGalois.of_fixedField_normal_subgroup _
 
 omit [NumberField K] [NumberField L] [IsGalois K L] in
@@ -212,7 +212,7 @@ theorem baseChange_prod_smul (hgen : ∀ g : L ≃ₐ[K] L, ∃ m : ℕ, σ ^ m 
     (d : IdeleClassGroup (𝓞 ↥(towerField σ p)) ↥(towerField σ p)) :
     baseChange ↥(towerField σ p) L (∏ g : ↥(towerField σ p) ≃ₐ[K] ↥(towerField σ p), g • d)
       = ∏ i ∈ Finset.range p, (σ ^ i) • baseChange ↥(towerField σ p) L d := by
-  haveI := isGalois_towerField hgen p
+  have := isGalois_towerField hgen p
   revert d
   set E := towerField σ p with hE
   intro d

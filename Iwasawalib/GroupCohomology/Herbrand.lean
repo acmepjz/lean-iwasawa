@@ -221,8 +221,8 @@ middle term is *deduced* from that of the two ends. -/
 theorem herbrand_eq_mul' [Finite (TateH0 G A σ)] [Finite (TateH1 G A σ)]
     [Finite (TateH0 G C σ)] [Finite (TateH1 G C σ)] :
     herbrand G B σ = herbrand G A σ * herbrand G C σ := by
-  haveI := h.finite_tateH0_mid σ
-  haveI := h.finite_tateH1_mid σ
+  have := h.finite_tateH0_mid σ
+  have := h.finite_tateH1_mid σ
   exact h.herbrand_eq_mul σ
 
 end IsShortExact
@@ -366,11 +366,11 @@ theorem herbrand_eq_of_finite_ker_coker [Finite (f.toAddMonoidHom.ker)]
   have h₁ := isShortExact_ker_range f
   have h₂ := isShortExact_stableQuotient G R
   -- the Tate groups of the image are finite
-  haveI : Finite (TateH0 G R σ) := h₁.finite_tateH0_right σ
-  haveI : Finite (TateH1 G R σ) := h₁.finite_tateH1_right σ
+  have : Finite (TateH0 G R σ) := h₁.finite_tateH0_right σ
+  have : Finite (TateH1 G R σ) := h₁.finite_tateH1_right σ
   -- the Tate groups of `B` are finite
-  haveI : Finite (TateH0 G B σ) := h₂.finite_tateH0_mid σ
-  haveI : Finite (TateH1 G B σ) := h₂.finite_tateH1_mid σ
+  have : Finite (TateH0 G B σ) := h₂.finite_tateH0_mid σ
+  have : Finite (TateH1 G B σ) := h₂.finite_tateH1_mid σ
   have e₁ : herbrand G A σ = herbrand G N σ * herbrand G R σ := h₁.herbrand_eq_mul σ
   have e₂ : herbrand G B σ = herbrand G R σ * herbrand G (B ⧸ R) σ := h₂.herbrand_eq_mul σ
   rw [e₁, e₂, herbrand_eq_one_of_finite (M := N) σ, herbrand_eq_one_of_finite (M := B ⧸ R) σ,

@@ -89,28 +89,28 @@ theorem finite_tateH0_sIdele [IsGalois K L] [Fintype S]
       (Additive (localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))) σ)] :
     Finite (TateH0 (L ≃ₐ[K] L)
       (Additive (IdeleGroup.sIdeleSubgroup L (placesOverSet K L S))) σ) := by
-  haveI := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : InfinitePlace K ↦ (InfiniteLocalProduct L v)ˣ)
-  haveI : Finite (TateH0 (L ≃ₐ[K] L) (Additive (InfiniteAdeleRing L)ˣ) σ) :=
+  have : Finite (TateH0 (L ≃ₐ[K] L) (Additive (InfiniteAdeleRing L)ˣ) σ) :=
     CyclicTate.finite_tateH0_of_mulEquiv σ (infiniteIdeleEquivPi K L).symm
       (fun g u ↦ ((infiniteIdeleEquivPi K L).eq_symm_apply.2
         (by rw [infiniteIdeleEquivPi_smul, MulEquiv.apply_symm_apply])).symm)
-  haveI := CyclicTate.subsingleton_tateH0_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.subsingleton_tateH0_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : ↥(Sᶜ) ↦ localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI : Finite (TateH0 (L ≃ₐ[K] L)
+  have : Finite (TateH0 (L ≃ₐ[K] L)
       (Additive (∀ v : ↥(Sᶜ), localProductIntegerUnits K L
         (v : HeightOneSpectrum (𝓞 K)))) σ) := Finite.of_subsingleton
-  haveI := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : S ↦ (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
-  haveI := CyclicTate.finite_tateH0_mulProd (G := L ≃ₐ[K] L) (σ := σ)
+  have := CyclicTate.finite_tateH0_mulProd (G := L ≃ₐ[K] L) (σ := σ)
     (A := ∀ v : S, (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
     (B := ∀ v : ↥(Sᶜ), localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI : Finite (TateH0 (L ≃ₐ[K] L)
+  have : Finite (TateH0 (L ≃ₐ[K] L)
       (Additive (FiniteAdeleRing.sIdeleSubgroup L (placesOverSet K L S))) σ) :=
     CyclicTate.finite_tateH0_of_mulEquiv σ (finiteSIdeleSemilocalEquiv (Set.toFinite S)).symm
       (fun g u ↦ ((finiteSIdeleSemilocalEquiv (Set.toFinite S)).eq_symm_apply.2
         (by rw [finiteSIdeleSemilocalEquiv_smul, MulEquiv.apply_symm_apply])).symm)
-  haveI := CyclicTate.finite_tateH0_mulProd (G := L ≃ₐ[K] L) (σ := σ)
+  have := CyclicTate.finite_tateH0_mulProd (G := L ≃ₐ[K] L) (σ := σ)
     (A := (InfiniteAdeleRing L)ˣ)
     (B := FiniteAdeleRing.sIdeleSubgroup L (placesOverSet K L S))
   exact CyclicTate.finite_tateH0_of_mulEquiv σ (sIdeleProdEquiv K L S).symm
@@ -127,28 +127,28 @@ theorem finite_tateH1_sIdele [IsGalois K L] [Fintype S]
       (Additive (localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))) σ)] :
     Finite (TateH1 (L ≃ₐ[K] L)
       (Additive (IdeleGroup.sIdeleSubgroup L (placesOverSet K L S))) σ) := by
-  haveI := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : InfinitePlace K ↦ (InfiniteLocalProduct L v)ˣ)
-  haveI : Finite (TateH1 (L ≃ₐ[K] L) (Additive (InfiniteAdeleRing L)ˣ) σ) :=
+  have : Finite (TateH1 (L ≃ₐ[K] L) (Additive (InfiniteAdeleRing L)ˣ) σ) :=
     CyclicTate.finite_tateH1_of_mulEquiv σ (infiniteIdeleEquivPi K L).symm
       (fun g u ↦ ((infiniteIdeleEquivPi K L).eq_symm_apply.2
         (by rw [infiniteIdeleEquivPi_smul, MulEquiv.apply_symm_apply])).symm)
-  haveI := CyclicTate.subsingleton_tateH1_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.subsingleton_tateH1_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : ↥(Sᶜ) ↦ localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI : Finite (TateH1 (L ≃ₐ[K] L)
+  have : Finite (TateH1 (L ≃ₐ[K] L)
       (Additive (∀ v : ↥(Sᶜ), localProductIntegerUnits K L
         (v : HeightOneSpectrum (𝓞 K)))) σ) := Finite.of_subsingleton
-  haveI := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : S ↦ (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
-  haveI := CyclicTate.finite_tateH1_mulProd (G := L ≃ₐ[K] L) (σ := σ)
+  have := CyclicTate.finite_tateH1_mulProd (G := L ≃ₐ[K] L) (σ := σ)
     (A := ∀ v : S, (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
     (B := ∀ v : ↥(Sᶜ), localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI : Finite (TateH1 (L ≃ₐ[K] L)
+  have : Finite (TateH1 (L ≃ₐ[K] L)
       (Additive (FiniteAdeleRing.sIdeleSubgroup L (placesOverSet K L S))) σ) :=
     CyclicTate.finite_tateH1_of_mulEquiv σ (finiteSIdeleSemilocalEquiv (Set.toFinite S)).symm
       (fun g u ↦ ((finiteSIdeleSemilocalEquiv (Set.toFinite S)).eq_symm_apply.2
         (by rw [finiteSIdeleSemilocalEquiv_smul, MulEquiv.apply_symm_apply])).symm)
-  haveI := CyclicTate.finite_tateH1_mulProd (G := L ≃ₐ[K] L) (σ := σ)
+  have := CyclicTate.finite_tateH1_mulProd (G := L ≃ₐ[K] L) (σ := σ)
     (A := (InfiniteAdeleRing L)ˣ)
     (B := FiniteAdeleRing.sIdeleSubgroup L (placesOverSet K L S))
   exact CyclicTate.finite_tateH1_of_mulEquiv σ (sIdeleProdEquiv K L S).symm
@@ -192,7 +192,7 @@ theorem herbrand_ideleClassGroup_eq_card_of_unramified
       v.asIdeal.ramificationIdx' (w₂ v : HeightOneSpectrum (𝓞 L)).asIdeal = 1) :
     CyclicTate.herbrand (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ
       = (Nat.card (L ≃ₐ[K] L) : ℚ) := by
-  haveI hli : ∀ v : HeightOneSpectrum (𝓞 K),
+  have hli : ∀ v : HeightOneSpectrum (𝓞 K),
       (w₂ v : HeightOneSpectrum (𝓞 L)).asIdeal.LiesOver v.asIdeal := fun v ↦ ⟨(w₂ v).2.symm⟩
   have hτ₂' : ∀ (v : HeightOneSpectrum (𝓞 K))
       (d : decompositionGroup K L (w₂ v : HeightOneSpectrum (𝓞 L))), ∃ m : ℕ, (τ₂ v) ^ m = d :=
@@ -201,36 +201,36 @@ theorem herbrand_ideleClassGroup_eq_card_of_unramified
         (mem_powers_iff_mem_zpowers.2 (hτ₂ v d))
       exact ⟨k, hk⟩
   -- the archimedean semilocal factors have vanishing Tate cohomology
-  haveI hi0 : ∀ v : InfinitePlace K, Subsingleton (TateH0 (L ≃ₐ[K] L)
+  have hi0 : ∀ v : InfinitePlace K, Subsingleton (TateH0 (L ≃ₐ[K] L)
       (Additive (InfiniteLocalProduct L v)ˣ) σ) := fun v ↦
     subsingleton_tateH0_infiniteLocalProductUnits (w₁ v) hgen
-  haveI hi1 : ∀ v : InfinitePlace K, Subsingleton (TateH1 (L ≃ₐ[K] L)
+  have hi1 : ∀ v : InfinitePlace K, Subsingleton (TateH1 (L ≃ₐ[K] L)
       (Additive (InfiniteLocalProduct L v)ˣ) σ) := fun v ↦
     subsingleton_tateH1_infiniteLocalProductUnits (w₁ v) hgen
-  haveI : ∀ v : InfinitePlace K, Finite (TateH0 (L ≃ₐ[K] L)
+  have : ∀ v : InfinitePlace K, Finite (TateH0 (L ≃ₐ[K] L)
       (Additive (InfiniteLocalProduct L v)ˣ) σ) := fun _ ↦ Finite.of_subsingleton
-  haveI : ∀ v : InfinitePlace K, Finite (TateH1 (L ≃ₐ[K] L)
+  have : ∀ v : InfinitePlace K, Finite (TateH1 (L ≃ₐ[K] L)
       (Additive (InfiniteLocalProduct L v)ˣ) σ) := fun _ ↦ Finite.of_subsingleton
   -- the finite semilocal factors in `S` have finite Tate cohomology
-  haveI : ∀ v : S, Finite (TateH0 (L ≃ₐ[K] L)
+  have : ∀ v : S, Finite (TateH0 (L ≃ₐ[K] L)
       (Additive (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ) σ) := fun v ↦
     finite_tateH0_localProductUnits (w₂ (v : HeightOneSpectrum (𝓞 K)))
       (hram (v : HeightOneSpectrum (𝓞 K))) hgen (hτ₂ (v : HeightOneSpectrum (𝓞 K)))
-  haveI : ∀ v : S, Finite (TateH1 (L ≃ₐ[K] L)
+  have : ∀ v : S, Finite (TateH1 (L ≃ₐ[K] L)
       (Additive (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ) σ) := fun v ↦
     finite_tateH1_localProductUnits (w₂ (v : HeightOneSpectrum (𝓞 K)))
       (hram (v : HeightOneSpectrum (𝓞 K))) hgen (hτ₂ (v : HeightOneSpectrum (𝓞 K)))
   -- the factors outside `S` have vanishing Tate cohomology
-  haveI : ∀ v : ↥(Sᶜ), Subsingleton (TateH0 (L ≃ₐ[K] L)
+  have : ∀ v : ↥(Sᶜ), Subsingleton (TateH0 (L ≃ₐ[K] L)
       (Additive (localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))) σ) := fun v ↦
     subsingleton_tateH0_localProductIntegerUnits (w₂ (v : HeightOneSpectrum (𝓞 K)))
       (hram (v : HeightOneSpectrum (𝓞 K))) hgen (hτ₂ (v : HeightOneSpectrum (𝓞 K)))
-  haveI : ∀ v : ↥(Sᶜ), Subsingleton (TateH1 (L ≃ₐ[K] L)
+  have : ∀ v : ↥(Sᶜ), Subsingleton (TateH1 (L ≃ₐ[K] L)
       (Additive (localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))) σ) := fun v ↦
     subsingleton_tateH1_localProductIntegerUnits (w₂ (v : HeightOneSpectrum (𝓞 K)))
       (hram (v : HeightOneSpectrum (𝓞 K))) hgen (hτ₂ (v : HeightOneSpectrum (𝓞 K)))
-  haveI := finite_tateH0_sIdele (S := S) (σ := σ)
-  haveI := finite_tateH1_sIdele (S := S) (σ := σ)
+  have := finite_tateH0_sIdele (S := S) (σ := σ)
+  have := finite_tateH1_sIdele (S := S) (σ := σ)
   have hidele : CyclicTate.herbrand (L ≃ₐ[K] L)
         (Additive (IdeleGroup.sIdeleSubgroup L (placesOverSet K L S))) σ
       = (∏ v : InfinitePlace K, (Nat.card (stabilizer (L ≃ₐ[K] L) (w₁ v)) : ℚ))
@@ -239,7 +239,7 @@ theorem herbrand_ideleClassGroup_eq_card_of_unramified
     rw [herbrand_sIdele]
     congr 1
     · refine Finset.prod_congr rfl fun v _ ↦ ?_
-      haveI : Unique (stabilizer (L ≃ₐ[K] L) (w₁ v)) := uniqueOfSubsingleton 1
+      have : Unique (stabilizer (L ≃ₐ[K] L) (w₁ v)) := uniqueOfSubsingleton 1
       rw [CyclicTate.herbrand_eq_one_of_subsingleton σ, Nat.card_unique, Nat.cast_one]
     · refine Finset.prod_congr rfl fun v _ ↦ ?_
       rw [herbrand_localProductUnits (w₂ (v : HeightOneSpectrum (𝓞 K))).2 hgen
@@ -262,7 +262,7 @@ theorem finite_tateH0_ideleClassGroup
     [Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
       (Additive (IdeleGroup.sIdeleSubgroup L (placesOverSet K L S))) σ)] :
     Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ) := by
-  haveI : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
+  have : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
     CyclicTate.finite_tateH1_of_moduleFinite hgen
   exact (isShortExact_sUnit_sIdele S hsup).finite_tateH0_right σ
 
@@ -298,11 +298,11 @@ theorem herbrand_ideleClassGroup_eq_card_of_unramified_everywhere
     CyclicTate.herbrand (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ
       = (Nat.card (L ≃ₐ[K] L) : ℚ) := by
   obtain ⟨T, hT, hTfin, hsup⟩ := exists_galois_stable_sIdeleSubgroup_sup (K := K) (L := L)
-  haveI : Fintype T := hT.fintype
-  haveI : Fintype (placesOverSet K L T) := hTfin.fintype
-  haveI : ∀ v : HeightOneSpectrum (𝓞 K), Fintype (stabilizer (L ≃ₐ[K] L) (w₂ v)) := fun _ ↦
+  have : Fintype T := hT.fintype
+  have : Fintype (placesOverSet K L T) := hTfin.fintype
+  have : ∀ v : HeightOneSpectrum (𝓞 K), Fintype (stabilizer (L ≃ₐ[K] L) (w₂ v)) := fun _ ↦
     Fintype.ofFinite _
-  haveI : ∀ v : HeightOneSpectrum (𝓞 K),
+  have : ∀ v : HeightOneSpectrum (𝓞 K),
       Fintype (decompositionGroup K L (w₂ v : HeightOneSpectrum (𝓞 L))) := fun _ ↦
     Fintype.ofFinite _
   exact herbrand_ideleClassGroup_eq_card_of_unramified hgen hsup w₁ w₂ τ₂ hτ₂ hram
@@ -322,27 +322,27 @@ theorem finite_tateH0_ideleClassGroup_of_unramified_everywhere
       v.asIdeal.ramificationIdx' (w₂ v : HeightOneSpectrum (𝓞 L)).asIdeal = 1) :
     Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ) := by
   obtain ⟨T, hT, hTfin, hsup⟩ := exists_galois_stable_sIdeleSubgroup_sup (K := K) (L := L)
-  haveI : Fintype T := hT.fintype
-  haveI : Fintype (placesOverSet K L T) := hTfin.fintype
-  haveI : ∀ v : HeightOneSpectrum (𝓞 K), Fintype (stabilizer (L ≃ₐ[K] L) (w₂ v)) := fun _ ↦
+  have : Fintype T := hT.fintype
+  have : Fintype (placesOverSet K L T) := hTfin.fintype
+  have : ∀ v : HeightOneSpectrum (𝓞 K), Fintype (stabilizer (L ≃ₐ[K] L) (w₂ v)) := fun _ ↦
     Fintype.ofFinite _
-  haveI : ∀ v : HeightOneSpectrum (𝓞 K),
+  have : ∀ v : HeightOneSpectrum (𝓞 K),
       Fintype (decompositionGroup K L (w₂ v : HeightOneSpectrum (𝓞 L))) := fun _ ↦
     Fintype.ofFinite _
-  haveI : ∀ v : InfinitePlace K, Subsingleton (TateH0 (L ≃ₐ[K] L)
+  have : ∀ v : InfinitePlace K, Subsingleton (TateH0 (L ≃ₐ[K] L)
       (Additive (InfiniteLocalProduct L v)ˣ) σ) := fun v ↦
     subsingleton_tateH0_infiniteLocalProductUnits (w₁ v) hgen
-  haveI : ∀ v : InfinitePlace K, Finite (TateH0 (L ≃ₐ[K] L)
+  have : ∀ v : InfinitePlace K, Finite (TateH0 (L ≃ₐ[K] L)
       (Additive (InfiniteLocalProduct L v)ˣ) σ) := fun _ ↦ Finite.of_subsingleton
-  haveI : ∀ v : T, Finite (TateH0 (L ≃ₐ[K] L)
+  have : ∀ v : T, Finite (TateH0 (L ≃ₐ[K] L)
       (Additive (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ) σ) := fun v ↦
     finite_tateH0_localProductUnits (w₂ (v : HeightOneSpectrum (𝓞 K)))
       (hram (v : HeightOneSpectrum (𝓞 K))) hgen (hτ₂ (v : HeightOneSpectrum (𝓞 K)))
-  haveI : ∀ v : ↥(Tᶜ), Subsingleton (TateH0 (L ≃ₐ[K] L)
+  have : ∀ v : ↥(Tᶜ), Subsingleton (TateH0 (L ≃ₐ[K] L)
       (Additive (localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))) σ) := fun v ↦
     subsingleton_tateH0_localProductIntegerUnits (w₂ (v : HeightOneSpectrum (𝓞 K)))
       (hram (v : HeightOneSpectrum (𝓞 K))) hgen (hτ₂ (v : HeightOneSpectrum (𝓞 K)))
-  haveI := finite_tateH0_sIdele (S := T) (σ := σ)
+  have := finite_tateH0_sIdele (S := T) (σ := σ)
   exact finite_tateH0_ideleClassGroup (S := T) hgen hsup
 
 /-- **`Ĥ¹(Gal(L/K), C_L)` is finite** for a cyclic extension unramified everywhere. -/
@@ -360,27 +360,27 @@ theorem finite_tateH1_ideleClassGroup_of_unramified_everywhere
       v.asIdeal.ramificationIdx' (w₂ v : HeightOneSpectrum (𝓞 L)).asIdeal = 1) :
     Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ) := by
   obtain ⟨T, hT, hTfin, hsup⟩ := exists_galois_stable_sIdeleSubgroup_sup (K := K) (L := L)
-  haveI : Fintype T := hT.fintype
-  haveI : Fintype (placesOverSet K L T) := hTfin.fintype
-  haveI : ∀ v : HeightOneSpectrum (𝓞 K), Fintype (stabilizer (L ≃ₐ[K] L) (w₂ v)) := fun _ ↦
+  have : Fintype T := hT.fintype
+  have : Fintype (placesOverSet K L T) := hTfin.fintype
+  have : ∀ v : HeightOneSpectrum (𝓞 K), Fintype (stabilizer (L ≃ₐ[K] L) (w₂ v)) := fun _ ↦
     Fintype.ofFinite _
-  haveI : ∀ v : HeightOneSpectrum (𝓞 K),
+  have : ∀ v : HeightOneSpectrum (𝓞 K),
       Fintype (decompositionGroup K L (w₂ v : HeightOneSpectrum (𝓞 L))) := fun _ ↦
     Fintype.ofFinite _
-  haveI : ∀ v : InfinitePlace K, Subsingleton (TateH1 (L ≃ₐ[K] L)
+  have : ∀ v : InfinitePlace K, Subsingleton (TateH1 (L ≃ₐ[K] L)
       (Additive (InfiniteLocalProduct L v)ˣ) σ) := fun v ↦
     subsingleton_tateH1_infiniteLocalProductUnits (w₁ v) hgen
-  haveI : ∀ v : InfinitePlace K, Finite (TateH1 (L ≃ₐ[K] L)
+  have : ∀ v : InfinitePlace K, Finite (TateH1 (L ≃ₐ[K] L)
       (Additive (InfiniteLocalProduct L v)ˣ) σ) := fun _ ↦ Finite.of_subsingleton
-  haveI : ∀ v : T, Finite (TateH1 (L ≃ₐ[K] L)
+  have : ∀ v : T, Finite (TateH1 (L ≃ₐ[K] L)
       (Additive (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ) σ) := fun v ↦
     finite_tateH1_localProductUnits (w₂ (v : HeightOneSpectrum (𝓞 K)))
       (hram (v : HeightOneSpectrum (𝓞 K))) hgen (hτ₂ (v : HeightOneSpectrum (𝓞 K)))
-  haveI : ∀ v : ↥(Tᶜ), Subsingleton (TateH1 (L ≃ₐ[K] L)
+  have : ∀ v : ↥(Tᶜ), Subsingleton (TateH1 (L ≃ₐ[K] L)
       (Additive (localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))) σ) := fun v ↦
     subsingleton_tateH1_localProductIntegerUnits (w₂ (v : HeightOneSpectrum (𝓞 K)))
       (hram (v : HeightOneSpectrum (𝓞 K))) hgen (hτ₂ (v : HeightOneSpectrum (𝓞 K)))
-  haveI := finite_tateH1_sIdele (S := T) (σ := σ)
+  have := finite_tateH1_sIdele (S := T) (σ := σ)
   exact finite_tateH1_ideleClassGroup T hgen hsup
 
 end Everywhere

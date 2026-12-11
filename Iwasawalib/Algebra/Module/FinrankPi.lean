@@ -77,7 +77,7 @@ theorem finrank_pi_of_fintype : ∀ {ι : Type*} [Fintype ι]
     have : Subsingleton ((i : PEmpty) → M i) := ⟨fun _ _ ↦ funext fun i ↦ i.elim⟩
     simp [Module.finrank_zero_of_subsingleton]
   · intro ι _ IH M _ _ _
-    haveI : Module.Finite A (∀ i : ι, M (some i)) := by
+    have : Module.Finite A (∀ i : ι, M (some i)) := by
       infer_instance
     rw [(LinearEquiv.piOptionEquivProd A).finrank_eq, finrank_prod', IH, add_comm,
       Fintype.sum_option, add_comm]

@@ -139,7 +139,7 @@ theorem continuous_xinfHom : Continuous H.xinfHom := by
   obtain ⟨α, hα⟩ := IntermediateField.exists_adjoin_simple_eq Kinf ↥H.Linf E
   set α' : ↥(H.Linf.restrictScalars K) :=
     (IntermediateField.restrictScalarsAlgEquiv K H.Linf).symm α with hα'
-  haveI : FiniteDimensional K K⟮α'⟯ :=
+  have : FiniteDimensional K K⟮α'⟯ :=
     IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (R := K) α')
   have hopen : IsOpen ((Subtype.val ⁻¹' (K⟮α'⟯.fixingSubgroup : Set H.GG)) : Set ↥H.Xinf) :=
     (IntermediateField.fixingSubgroup_isOpen K⟮α'⟯).preimage continuous_subtype_val

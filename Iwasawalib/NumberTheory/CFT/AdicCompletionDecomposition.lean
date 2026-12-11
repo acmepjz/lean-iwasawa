@@ -47,10 +47,10 @@ variable {A B : Type*} [CommRing A] [IsDedekindDomain A] [CommRing B] [IsDedekin
 
 /-- Every height one prime of `A` has a height one prime of `B` above it. -/
 theorem exists_under_eq (v : HeightOneSpectrum A) : ∃ w : HeightOneSpectrum B, w.under A = v := by
-  haveI : v.asIdeal.IsPrime := v.isPrime
+  have : v.asIdeal.IsPrime := v.isPrime
   obtain ⟨⟨Q, hQp, hQo⟩⟩ := (inferInstance : Nonempty (v.asIdeal.primesOver B))
-  haveI := hQp
-  haveI := hQo
+  have := hQp
+  have := hQo
   have hQbot : Q ≠ ⊥ := by
     intro h
     refine v.ne_bot ?_

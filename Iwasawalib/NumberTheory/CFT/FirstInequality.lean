@@ -240,8 +240,8 @@ theorem card_tateH0_ideleClassGroup_eq_mul_everywhere :
     Nat.card (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ)
       = Nat.card (L ≃ₐ[K] L)
         * Nat.card (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ) := by
-  haveI := finite_tateH0_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
-  haveI := finite_tateH1_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
+  have := finite_tateH0_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
+  have := finite_tateH1_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
   exact CyclicTate.card_tateH0_eq_mul_of_herbrand_eq_natCast σ
     (herbrand_ideleClassGroup_eq_card_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram)
 
@@ -250,7 +250,7 @@ of places and no hypothesis beyond everything-unramified. -/
 theorem card_tateH0_ideleClassGroup_ge_everywhere :
     Nat.card (L ≃ₐ[K] L)
       ≤ Nat.card (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ) := by
-  haveI := finite_tateH1_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
+  have := finite_tateH1_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
   rw [card_tateH0_ideleClassGroup_eq_mul_everywhere hgen w₁ w₂ τ₂ hτ₂ hram]
   exact Nat.le_mul_of_pos_right _ (Nat.card_pos (α := CyclicTate.TateH1 (L ≃ₐ[K] L)
     (Additive (IdeleClassGroup (𝓞 L) L)) σ))
@@ -263,8 +263,8 @@ theorem subsingleton_tateH1_ideleClassGroup_iff_everywhere :
     Subsingleton (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ)
       ↔ Nat.card (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ)
           ≤ Nat.card (L ≃ₐ[K] L) := by
-  haveI := finite_tateH0_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
-  haveI := finite_tateH1_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
+  have := finite_tateH0_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
+  have := finite_tateH1_ideleClassGroup_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram
   exact CyclicTate.subsingleton_tateH1_iff_of_herbrand_eq_natCast σ
     (Nat.card_pos (α := L ≃ₐ[K] L)).ne'
     (herbrand_ideleClassGroup_eq_card_of_unramified_everywhere hgen w₁ w₂ τ₂ hτ₂ hram)
@@ -280,7 +280,7 @@ theorem card_groupCohomology_ideleClassGroup_eq_mul :
       = Nat.card (L ≃ₐ[K] L) * Nat.card (groupCohomology
           (CyclicTate.rep (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L))) 1 :
             ModuleCat ℤ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m
@@ -304,7 +304,7 @@ theorem subsingleton_groupCohomology_one_ideleClassGroup_iff :
       ↔ Nat.card (groupCohomology
           (CyclicTate.rep (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L))) 2 : ModuleCat ℤ)
           ≤ Nat.card (L ≃ₐ[K] L) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m

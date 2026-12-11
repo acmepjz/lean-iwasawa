@@ -101,9 +101,9 @@ of `K`. -/
 theorem exists_algEquiv_map_eq [IsGalois K L] (w w' : HeightOneSpectrum (𝓞 L))
     (h : w.under (𝓞 K) = w'.under (𝓞 K)) :
     ∃ σ : L ≃ₐ[K] L, equivOfRingEquiv (RingOfIntegers.mapRingEquiv (σ : L ≃+* L)) w = w' := by
-  haveI := w.isPrime
-  haveI := w'.isPrime
-  haveI : Algebra.IsInvariant (𝓞 K) (𝓞 L) (𝓞 L ≃ₐ[𝓞 K] 𝓞 L) :=
+  have := w.isPrime
+  have := w'.isPrime
+  have : Algebra.IsInvariant (𝓞 K) (𝓞 L) (𝓞 L ≃ₐ[𝓞 K] 𝓞 L) :=
     Algebra.isInvariant_of_isGalois' (𝓞 K) K L (𝓞 L)
   obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq (𝓞 K) (𝓞 L)
     (𝓞 L ≃ₐ[𝓞 K] 𝓞 L) w.asIdeal w'.asIdeal (congrArg HeightOneSpectrum.asIdeal h)

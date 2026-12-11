@@ -172,14 +172,14 @@ theorem inflation_restriction_mono (n : ℕ) {M : Rep R G}
         quotientToInvariantsFunctor'_shortExact_ofShortExact surj hU (by simpa using hK1)
       have hUp (i : ℕ) (hi : i < n) :
           IsZero (groupCohomology (up.obj M ↓ φ.ker.subtype) (i + 1)) := by
-        letI : NeZero (i + 1) := ⟨by omega⟩
+        let : NeZero (i + 1) := ⟨by omega⟩
         exact (hM (i + 1) (by omega)).of_iso
           (δUpResIso M φ.ker.subtype_injective (i + 1))
-      haveI hmonoUp : Mono ((infl surj (n + 1)).app (up.obj M)) :=
+      have hmonoUp : Mono ((infl surj (n + 1)).app (up.obj M)) :=
         ih hUp
-      haveI hmonoDelta : Mono (δ hU (n + 1) (n + 2) rfl) := by
-        haveI : NeZero (n + 1) := ⟨by omega⟩
-        haveI : IsIso (δ hU (n + 1) (n + 2) rfl) := inferInstance
+      have hmonoDelta : Mono (δ hU (n + 1) (n + 2) rfl) := by
+        have : NeZero (n + 1) := ⟨by omega⟩
+        have : IsIso (δ hU (n + 1) (n + 2) rfl) := inferInstance
         infer_instance
       have hcomm := infl_δ_naturality surj hU hQ (n + 1) (n + 2) rfl
       have hcompU : Mono (δ hQ (n + 1) (n + 2) rfl ≫
@@ -252,11 +252,11 @@ theorem inflation_restriction_exact (n : ℕ) {M : Rep R G}
         quotientToInvariantsFunctor'_shortExact_ofShortExact surj hU (by simpa using hK1)
       have hUp (i : ℕ) (hi : i < n) :
           IsZero (groupCohomology (up.obj M ↓ φ.ker.subtype) (i + 1)) := by
-        letI : NeZero (i + 1) := ⟨by omega⟩
+        let : NeZero (i + 1) := ⟨by omega⟩
         exact (hM (i + 1) (by omega)).of_iso
           (δUpResIso M φ.ker.subtype_injective (i + 1))
       have hLower : (inflationRestriction surj n (up.obj M)).Exact := ih hUp
-      haveI hδQ : IsIso (δ hQ (n + 1) (n + 2) rfl) := by
+      have hδQ : IsIso (δ hQ (n + 1) (n + 2) rfl) := by
         apply isIso_δ_of_isZero hQ (n + 1)
         · simpa only [ShortComplex.map_X₂, upSES_X₂] using
             (isZero_of_trivialCohomology :
@@ -264,7 +264,7 @@ theorem inflation_restriction_exact (n : ℕ) {M : Rep R G}
         · simpa only [ShortComplex.map_X₂, upSES_X₂] using
             (isZero_of_trivialCohomology :
               IsZero (groupCohomology ((coind₁'.obj M) ↑ surj) (n + 2)))
-      letI : NeZero (n + 1) := ⟨by omega⟩
+      let : NeZero (n + 1) := ⟨by omega⟩
       let e₁ := asIso (δ hQ (n + 1) (n + 2) rfl)
       let e₂ := δUpIso M n
       let e₃ := δUpResIso M φ.ker.subtype_injective (n + 1)

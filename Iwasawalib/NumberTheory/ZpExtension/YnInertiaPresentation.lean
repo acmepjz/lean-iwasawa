@@ -82,7 +82,7 @@ theorem oneAddX_smul_ofMul (γ : H.GG ⧸ H.Xinf) (a : H.Xinf) :
     letI := H.XinfLambdaModule γ
     ((1 + X : ℤ_[p]⟦X⟧) • Additive.ofMul a) =
       Additive.ofMul (Subgroup.conjAct H.Xinf H.mul_comm_Xinf' γ a) := by
-  letI := H.XinfLambdaModule γ
+  let := H.XinfLambdaModule γ
   rw [add_smul, one_smul, H.XinfLambdaModule_X_smul]
   change Additive.ofMul (a * (Subgroup.conjAct H.Xinf H.mul_comm_Xinf' γ a / a)) = _
   congr 1
@@ -99,7 +99,7 @@ theorem oneAddX_pow_smul_ofMul (γ : H.GG ⧸ H.Xinf) (a : H.Xinf) (l : ℕ) :
     letI := H.XinfLambdaModule γ
     ((1 + X : ℤ_[p]⟦X⟧) ^ l • Additive.ofMul a) =
       Additive.ofMul (Subgroup.conjAct H.Xinf H.mul_comm_Xinf' (γ ^ l) a) := by
-  letI := H.XinfLambdaModule γ
+  let := H.XinfLambdaModule γ
   induction l with
   | zero => simp
   | succ l ih =>
@@ -131,7 +131,7 @@ theorem nu_smul_ofMul_eq_prod_conjAct (γ : H.GG ⧸ H.Xinf) (a : H.Xinf) (n e :
     ((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • Additive.ofMul a =
       Additive.ofMul (((List.range (p ^ (n - e))).map (fun i ↦
         Subgroup.conjAct H.Xinf H.mul_comm_Xinf' ((γ ^ (p ^ e)) ^ i) a)).prod) := by
-  letI := H.XinfLambdaModule γ
+  let := H.XinfLambdaModule γ
   rw [Polynomial.nu]
   have hcoe :
       (↑((∑ i ∈ Finset.range (p ^ (n - e)),
@@ -166,7 +166,7 @@ theorem pow_eq_nu_smul_mul_pow_of_eq_mul (γ : H.GG ⧸ H.Xinf) (a : H.Xinf)
       ((Additive.toMul
         (((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) •
           Additive.ofMul a) : H.Xinf) : H.GG) * sigma ^ (p ^ (n - e)) := by
-  letI := H.XinfLambdaModule γ
+  let := H.XinfLambdaModule γ
   rw [Subgroup.pow_eq_prod_conjAct_mul_pow_of_eq_mul H.Xinf H.mul_comm_Xinf' a sigma
     sigma_i hsigma]
   congr 1

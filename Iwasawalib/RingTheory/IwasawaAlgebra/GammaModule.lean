@@ -158,7 +158,7 @@ theorem coe_span_X_smul_top (hd : IsUnifTopNilpotent d) (hdc : Continuous d) :
     letI := lambdaModule hd hdc
     ((((Ideal.span {(X : ℤ_[p]⟦X⟧)}) • (⊤ : Submodule ℤ_[p]⟦X⟧ Z)) :
       Submodule ℤ_[p]⟦X⟧ Z) : Set Z) = (LinearMap.range d : Set Z) := by
-  letI := lambdaModule hd hdc
+  let := lambdaModule hd hdc
   ext w
   simp only [SetLike.mem_coe]
   constructor
@@ -182,10 +182,10 @@ theorem moduleFinite_of_finite_quotient_range (hd : IsUnifTopNilpotent d) (hdc :
     (hfin : Finite (Z ⧸ LinearMap.range d)) :
     letI := lambdaModule hd hdc
     Module.Finite ℤ_[p]⟦X⟧ Z := by
-  letI := lambdaModule hd hdc
-  haveI := continuousSMul_lambdaModule hd hdc
+  let := lambdaModule hd hdc
+  have := continuousSMul_lambdaModule hd hdc
   have hcar := coe_span_X_smul_top hd hdc
-  haveI : Finite (Z ⧸ ((Ideal.span {(X : ℤ_[p]⟦X⟧)}) • (⊤ : Submodule ℤ_[p]⟦X⟧ Z))) := by
+  have : Finite (Z ⧸ ((Ideal.span {(X : ℤ_[p]⟦X⟧)}) • (⊤ : Submodule ℤ_[p]⟦X⟧ Z))) := by
     refine Finite.of_equiv (Z ⧸ LinearMap.range d) ?_
     refine Quotient.congr (Equiv.refl Z) fun a b ↦ ?_
     simp only [Equiv.refl_apply, Submodule.quotientRel_def]
@@ -201,9 +201,9 @@ theorem moduleFinite_of_moduleFinite_quotient_range (hd : IsUnifTopNilpotent d)
     (hdc : Continuous d) (hfg : Module.Finite ℤ_[p] (Z ⧸ LinearMap.range d)) :
     letI := lambdaModule hd hdc
     Module.Finite ℤ_[p]⟦X⟧ Z := by
-  letI := lambdaModule hd hdc
-  haveI := continuousSMul_lambdaModule hd hdc
-  haveI := isScalarTower_lambdaModule hd hdc
+  let := lambdaModule hd hdc
+  have := continuousSMul_lambdaModule hd hdc
+  have := isScalarTower_lambdaModule hd hdc
   exact lambdaModuleFinite_of_moduleFinite_quotient (LinearMap.range d)
     (coe_span_X_smul_top hd hdc).symm hfg
 
@@ -293,7 +293,7 @@ theorem eq_gammaLambdaModule_smul (γ : Γ)
     (f : ℤ_[p]⟦X⟧) (z : Z) :
     letI := gammaLambdaModule (Z := Z) γ hγ
     σ f z = f • z := by
-  letI := gammaLambdaModule (Z := Z) γ hγ
+  let := gammaLambdaModule (Z := Z) γ hγ
   have hd := isUnifTopNilpotent_gammaEnd_sub_one (p := p) (Z := Z) γ hγ
   have hdc : Continuous ((gammaEnd (p := p) (Z := Z) γ - 1 : Module.End ℤ_[p] Z)) :=
     (continuous_gammaEnd γ).sub continuous_id

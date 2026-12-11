@@ -168,7 +168,7 @@ of any size. -/
 theorem subsingleton_tateH0_mulPi {ι : Type*} (M : ι → Type*) [∀ i, CommGroup (M i)]
     [∀ i, MulDistribMulAction G (M i)] [∀ i, Subsingleton (TateH0 G (Additive (M i)) σ)] :
     Subsingleton (TateH0 G (Additive (∀ i, M i)) σ) := by
-  haveI : Subsingleton (TateH0 G (∀ i, Additive (M i)) σ) :=
+  have : Subsingleton (TateH0 G (∀ i, Additive (M i)) σ) :=
     (tateH0PiEquiv (M := fun i ↦ Additive (M i)) σ).injective.subsingleton
   exact (tateH0Equiv (additivePiEquiv M) (fun _ _ ↦ rfl) σ).injective.subsingleton
 
@@ -176,7 +176,7 @@ theorem subsingleton_tateH0_mulPi {ι : Type*} (M : ι → Type*) [∀ i, CommGr
 theorem subsingleton_tateH1_mulPi {ι : Type*} (M : ι → Type*) [∀ i, CommGroup (M i)]
     [∀ i, MulDistribMulAction G (M i)] [∀ i, Subsingleton (TateH1 G (Additive (M i)) σ)] :
     Subsingleton (TateH1 G (Additive (∀ i, M i)) σ) := by
-  haveI : Subsingleton (TateH1 G (∀ i, Additive (M i)) σ) :=
+  have : Subsingleton (TateH1 G (∀ i, Additive (M i)) σ) :=
     (tateH1PiEquiv (M := fun i ↦ Additive (M i)) σ).injective.subsingleton
   exact (tateH1Equiv (additivePiEquiv M) (fun _ _ ↦ rfl) σ).injective.subsingleton
 
@@ -221,9 +221,9 @@ theorem herbrand_finiteSIdele [IsGalois K L] [Fintype S]
         * CyclicTate.herbrand (L ≃ₐ[K] L)
             (Additive (∀ v : ↥(Sᶜ), localProductIntegerUnits K L
               (v : HeightOneSpectrum (𝓞 K)))) σ := by
-  haveI := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : S ↦ (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
-  haveI := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : S ↦ (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
   rw [CyclicTate.herbrand_eq_of_mulEquiv σ (finiteSIdeleSemilocalEquiv (Set.toFinite S))
       (fun g u ↦ finiteSIdeleSemilocalEquiv_smul (Set.toFinite S) g u),
@@ -247,14 +247,14 @@ theorem herbrand_finiteSIdele_of_subsingleton [IsGalois K L] [Fintype S]
         (Additive (FiniteAdeleRing.sIdeleSubgroup L (placesOverSet K L S))) σ
       = ∏ v : S, CyclicTate.herbrand (L ≃ₐ[K] L)
           (Additive (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ) σ := by
-  haveI := CyclicTate.subsingleton_tateH0_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.subsingleton_tateH0_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : ↥(Sᶜ) ↦ localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI := CyclicTate.subsingleton_tateH1_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.subsingleton_tateH1_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : ↥(Sᶜ) ↦ localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
       (Additive (∀ v : ↥(Sᶜ), localProductIntegerUnits K L
         (v : HeightOneSpectrum (𝓞 K)))) σ) := Finite.of_subsingleton
-  haveI : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
       (Additive (∀ v : ↥(Sᶜ), localProductIntegerUnits K L
         (v : HeightOneSpectrum (𝓞 K)))) σ) := Finite.of_subsingleton
   rw [herbrand_finiteSIdele, CyclicTate.herbrand_eq_one_of_subsingleton, mul_one]
@@ -362,44 +362,44 @@ theorem herbrand_sIdele [IsGalois K L] [Fintype S]
             (Additive (InfiniteLocalProduct L v)ˣ) σ)
         * ∏ v : S, CyclicTate.herbrand (L ≃ₐ[K] L)
             (Additive (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ) σ := by
-  haveI := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : InfinitePlace K ↦ (InfiniteLocalProduct L v)ˣ)
-  haveI := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : InfinitePlace K ↦ (InfiniteLocalProduct L v)ˣ)
-  haveI : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (InfiniteAdeleRing L)ˣ) σ) :=
+  have : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (InfiniteAdeleRing L)ˣ) σ) :=
     CyclicTate.finite_tateH0_of_mulEquiv σ (infiniteIdeleEquivPi K L).symm
       (fun g u ↦ ((infiniteIdeleEquivPi K L).eq_symm_apply.2
         (by rw [infiniteIdeleEquivPi_smul, MulEquiv.apply_symm_apply])).symm)
-  haveI : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (InfiniteAdeleRing L)ˣ) σ) :=
+  have : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (InfiniteAdeleRing L)ˣ) σ) :=
     CyclicTate.finite_tateH1_of_mulEquiv σ (infiniteIdeleEquivPi K L).symm
       (fun g u ↦ ((infiniteIdeleEquivPi K L).eq_symm_apply.2
         (by rw [infiniteIdeleEquivPi_smul, MulEquiv.apply_symm_apply])).symm)
-  haveI := CyclicTate.subsingleton_tateH0_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.subsingleton_tateH0_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : ↥(Sᶜ) ↦ localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI := CyclicTate.subsingleton_tateH1_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.subsingleton_tateH1_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : ↥(Sᶜ) ↦ localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
       (Additive (∀ v : ↥(Sᶜ), localProductIntegerUnits K L
         (v : HeightOneSpectrum (𝓞 K)))) σ) := Finite.of_subsingleton
-  haveI : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
       (Additive (∀ v : ↥(Sᶜ), localProductIntegerUnits K L
         (v : HeightOneSpectrum (𝓞 K)))) σ) := Finite.of_subsingleton
-  haveI := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH0_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : S ↦ (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
-  haveI := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
+  have := CyclicTate.finite_tateH1_mulPi (G := L ≃ₐ[K] L) σ
     (fun v : S ↦ (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
-  haveI := CyclicTate.finite_tateH0_mulProd (G := L ≃ₐ[K] L) (σ := σ)
+  have := CyclicTate.finite_tateH0_mulProd (G := L ≃ₐ[K] L) (σ := σ)
     (A := ∀ v : S, (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
     (B := ∀ v : ↥(Sᶜ), localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI := CyclicTate.finite_tateH1_mulProd (G := L ≃ₐ[K] L) (σ := σ)
+  have := CyclicTate.finite_tateH1_mulProd (G := L ≃ₐ[K] L) (σ := σ)
     (A := ∀ v : S, (LocalProduct K L (v : HeightOneSpectrum (𝓞 K)))ˣ)
     (B := ∀ v : ↥(Sᶜ), localProductIntegerUnits K L (v : HeightOneSpectrum (𝓞 K)))
-  haveI : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L)
       (Additive (FiniteAdeleRing.sIdeleSubgroup L (placesOverSet K L S))) σ) :=
     CyclicTate.finite_tateH0_of_mulEquiv σ (finiteSIdeleSemilocalEquiv (Set.toFinite S)).symm
       (fun g u ↦ ((finiteSIdeleSemilocalEquiv (Set.toFinite S)).eq_symm_apply.2
         (by rw [finiteSIdeleSemilocalEquiv_smul, MulEquiv.apply_symm_apply])).symm)
-  haveI : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
+  have : Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
       (Additive (FiniteAdeleRing.sIdeleSubgroup L (placesOverSet K L S))) σ) :=
     CyclicTate.finite_tateH1_of_mulEquiv σ (finiteSIdeleSemilocalEquiv (Set.toFinite S)).symm
       (fun g u ↦ ((finiteSIdeleSemilocalEquiv (Set.toFinite S)).eq_symm_apply.2
@@ -431,8 +431,8 @@ theorem herbrand_localProductUnits [IsGalois K L] {v : HeightOneSpectrum (𝓞 K
     CyclicTate.herbrand (L ≃ₐ[K] L) (Additive (LocalProduct K L v)ˣ) σ
       = CyclicTate.herbrand (decompositionGroup K L w₀)
           (Additive (w₀.adicCompletion L)ˣ) τ := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
-  letI : CommGroup (decompositionGroup K L w₀) := CyclicTate.commGroupOfGen hτ
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  let : CommGroup (decompositionGroup K L w₀) := CyclicTate.commGroupOfGen hτ
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m
@@ -467,7 +467,7 @@ theorem herbrand_infiniteLocalProductUnits [IsGalois K L] {v : InfinitePlace K}
     CyclicTate.herbrand (L ≃ₐ[K] L) (Additive (InfiniteLocalProduct L v)ˣ) σ
       = CyclicTate.herbrand (MulAction.stabilizer (L ≃ₐ[K] L) w₀)
           (Additive ((w₀ : InfinitePlace L).Completion)ˣ) τ := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m

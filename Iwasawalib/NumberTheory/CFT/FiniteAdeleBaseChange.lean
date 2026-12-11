@@ -127,10 +127,10 @@ theorem baseChange_injective [FaithfulSMul A B] :
     Function.Injective (baseChange (A := A) (B := B) K L) := by
   intro x y hxy
   refine FiniteAdeleRing.ext K fun v ↦ ?_
-  haveI : v.asIdeal.IsPrime := v.isPrime
+  have : v.asIdeal.IsPrime := v.isPrime
   obtain ⟨⟨Q, hQp, hQo⟩⟩ := (inferInstance : Nonempty (v.asIdeal.primesOver B))
-  haveI := hQp
-  haveI := hQo
+  have := hQp
+  have := hQo
   have hQbot : Q ≠ ⊥ := by
     intro h
     refine v.ne_bot ?_
@@ -141,8 +141,8 @@ theorem baseChange_injective [FaithfulSMul A B] :
     HeightOneSpectrum.ext (Ideal.over_def Q v.asIdeal).symm
   have h := congrArg (fun z : FiniteAdeleRing B L ↦ z w) hxy
   simp only [baseChange_apply] at h
-  haveI : w.asIdeal.LiesOver v.asIdeal := hQo
-  haveI : w.asIdeal.LiesOver (w.under A).asIdeal := ⟨rfl⟩
+  have : w.asIdeal.LiesOver v.asIdeal := hQo
+  have : w.asIdeal.LiesOver (w.under A).asIdeal := ⟨rfl⟩
   rw [adicCompletionComap_index_congr K L hwv w (fun t ↦ x t),
     adicCompletionComap_index_congr K L hwv w (fun t ↦ y t)] at h
   exact adicCompletionComap_injective K L v w h
@@ -227,7 +227,7 @@ theorem finiteAdeleMap_baseChange (σ : L ≃ₐ[K] L) (x : FiniteAdeleRing (�
   set u : HeightOneSpectrum (𝓞 L) :=
     (equivOfRingEquiv (RingOfIntegers.mapRingEquiv (σ : L ≃+* L))).symm w with hu
   have huw : u.under (𝓞 K) = w.under (𝓞 K) := under_equivOfRingEquiv_symm σ w
-  haveI : u.asIdeal.LiesOver (w.under (𝓞 K)).asIdeal := huw ▸ liesOver_under (A := 𝓞 K) u
+  have : u.asIdeal.LiesOver (w.under (𝓞 K)).asIdeal := huw ▸ liesOver_under (A := 𝓞 K) u
   have hcongr := adicCompletionCongr_adicCompletionComap K L (σ : L ≃+* L)
     (fun k ↦ σ.commutes k) (w.under (𝓞 K)) u w
     (valuation_symm_equivOfRingEquiv (RingOfIntegers.mapRingEquiv (σ : L ≃+* L))
@@ -283,7 +283,7 @@ theorem baseChange_trans (x : FiniteAdeleRing A K) :
     baseChange (A := B) (B := C) L M (baseChange (A := A) (B := B) K L x) =
       baseChange (A := A) (B := C) K M x := by
   refine FiniteAdeleRing.ext M fun u ↦ ?_
-  haveI : u.asIdeal.LiesOver ((u.under B).under A).asIdeal :=
+  have : u.asIdeal.LiesOver ((u.under B).under A).asIdeal :=
     ⟨Ideal.under_under u.asIdeal⟩
   rw [baseChange_apply, baseChange_apply, baseChange_apply,
     adicCompletionComap_trans K L M ((u.under B).under A) (u.under B) u]

@@ -87,10 +87,10 @@ theorem herbrand_adicCompletionIntegers_units_eq_one_tame
     {a b : ℤ} (hab : a * (Nat.card (decompositionGroup K L w)) + b * p = 1) :
     CyclicTate.herbrand (decompositionGroup K L w)
       (Additive (LocalCFT.integers (F := w.adicCompletion L))ˣ) σ = 1 := by
-  haveI : Finite (IsLocalRing.ResidueField
+  have : Finite (IsLocalRing.ResidueField
       (LocalCFT.integers (F := w.adicCompletion L))) :=
     HeightOneSpectrum.finite_residueField (F := L) w
-  haveI := LocalCFT.finite_quotient_unitFiltration_one (F := w.adicCompletion L)
+  have := LocalCFT.finite_quotient_unitFiltration_one (F := w.adicCompletion L)
   exact LocalCFT.herbrand_units_eq_one_tame (G := decompositionGroup K L w) hσ
     (valued_natCast_le_of_mem w hp) hab
 
@@ -104,13 +104,13 @@ theorem herbrand_adicCompletion_units_eq_card_tame
     {a b : ℤ} (hab : a * (Nat.card (decompositionGroup K L w)) + b * p = 1) :
     CyclicTate.herbrand (decompositionGroup K L w) (Additive (w.adicCompletion L)ˣ) σ
       = (Nat.card (decompositionGroup K L w) : ℚ) := by
-  haveI : Finite (IsLocalRing.ResidueField
+  have : Finite (IsLocalRing.ResidueField
       (LocalCFT.integers (F := w.adicCompletion L))) :=
     HeightOneSpectrum.finite_residueField (F := L) w
-  haveI := LocalCFT.finite_quotient_unitFiltration_one (F := w.adicCompletion L)
-  haveI := LocalCFT.finite_tateH0_units_tame (G := decompositionGroup K L w) hσ
+  have := LocalCFT.finite_quotient_unitFiltration_one (F := w.adicCompletion L)
+  have := LocalCFT.finite_tateH0_units_tame (G := decompositionGroup K L w) hσ
     (valued_natCast_le_of_mem w hp) hab
-  haveI := LocalCFT.finite_tateH1_units_tame (G := decompositionGroup K L w) hσ
+  have := LocalCFT.finite_tateH1_units_tame (G := decompositionGroup K L w) hσ
     (valued_natCast_le_of_mem w hp) hab
   have hgen : ∀ d : decompositionGroup K L w, ∃ k : ℕ, σ ^ k = d := by
     intro d

@@ -39,7 +39,7 @@ theorem card_classGroup_le_card_gal_maximalUnramifiedAbelianExtension_of_surject
     (hilbertEquiv : ClassGroup (𝓞 F) ≃* Gal(E/F)) :
     Nat.card (ClassGroup (𝓞 F)) <=
       Nat.card Gal(maximalUnramifiedAbelianExtension F Omega/F) := by
-  letI : Finite Gal(maximalUnramifiedAbelianExtension F Omega/F) :=
+  let : Finite Gal(maximalUnramifiedAbelianExtension F Omega/F) :=
     Finite.of_surjective artin hartin
   apply card_classGroup_le_card_gal_maximalUnramifiedAbelianExtension_of_intermediate
     F Omega E

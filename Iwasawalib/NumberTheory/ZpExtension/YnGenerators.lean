@@ -295,10 +295,10 @@ theorem RamifiedBasePlaceData.exists_eventual_Yn_generators [Unique ι]
       obtain ⟨q, -⟩ := D.covers u hu
       exact isEmptyElim q
     refine ⟨γ, hγ, 0, ∅, fun n _ ↦ ?_⟩
-    letI := H.XinfZpModule
-    letI := H.XinfLambdaModule γ
-    haveI := H.isScalarTower_Xinf γ
-    haveI := H.continuousSMul_XinfZpModule
+    let := H.XinfZpModule
+    let := H.XinfLambdaModule γ
+    have := H.isScalarTower_Xinf γ
+    have := H.continuousSMul_XinfZpModule
     refine H.hgen_of_closure γ 0 ∅ ?_
     have hc := Subgroup.isClosed_gammaSubOne H.Xinf H.mul_comm_Xinf' (γ ^ p ^ n) H.isClosed_Xinf
     rw [Finset.coe_empty, Set.smul_set_empty, Set.empty_union, H.coe_omega_smul_top_Xinf γ n,
@@ -312,7 +312,7 @@ theorem RamifiedBasePlaceData.exists_eventual_Yn_generators [Unique ι]
   let j₀ : D.base × (H.Γ ⧸ (H.Γpow e : Subgroup H.Γ)) := (q₀, 1)
   have hv := RamifiedBasePlaceData.Γpow_le_inertiaSubgroup_orbitPlace H D he
   have hcover := RamifiedBasePlaceData.exists_isEquiv_orbitPlace H D he
-  haveI : Finite (D.base × (H.Γ ⧸ (H.Γpow e : Subgroup H.Γ))) :=
+  have : Finite (D.base × (H.Γ ⧸ (H.Γpow e : Subgroup H.Γ))) :=
     RamifiedBasePlaceData.finite_orbitIndex H D e
   choose selected hsel using fun j ↦
     H.exists_Linf_place_placeBelow_eq (RamifiedBasePlaceData.orbitPlace H D e j)
@@ -330,10 +330,10 @@ theorem RamifiedBasePlaceData.exists_eventual_Yn_generators [Unique ι]
     rw [QuotientGroup.mk_mul, QuotientGroup.mk_inv, hσγ j, hσγ j₀, mul_inv_cancel]
   refine ⟨γ, hγ, e, (Set.finite_range fun j ↦
     Additive.ofMul (⟨σ j * (σ j₀)⁻¹, haXmem j⟩ : ↥H.Xinf)).toFinset, fun n hen ↦ ?_⟩
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
-  haveI := H.continuousSMul_XinfZpModule
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
+  have := H.continuousSMul_XinfZpModule
   have haNmem : ∀ j, σ j ^ p ^ (n - e) * (σ j₀ ^ p ^ (n - e))⁻¹ ∈ H.Xinf := by
     intro j
     refine (QuotientGroup.eq_one_iff (N := H.Xinf) _).1 ?_

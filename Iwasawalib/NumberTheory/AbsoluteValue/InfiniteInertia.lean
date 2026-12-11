@@ -201,7 +201,7 @@ claim `L₀ = L∞^H` in Step 1 of Washington's Lemma 13.15. -/
 theorem isUnramifiedEverywhere_of_inertiaSubgroup_le_fixingSubgroup
     (h : ∀ w : AbsoluteValue L ℝ, w.inertiaSubgroup F ≤ E.fixingSubgroup) :
     NumberField.IsUnramifiedEverywhere F ↥E := by
-  haveI : Algebra.IsAlgebraic ↥E L :=
+  have : Algebra.IsAlgebraic ↥E L :=
     Algebra.IsAlgebraic.tower_top (K := F) (L := ↥E) (A := L)
   rw [NumberField.isUnramifiedEverywhere_iff]
   intro u _

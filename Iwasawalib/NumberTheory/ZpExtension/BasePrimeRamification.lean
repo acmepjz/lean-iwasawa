@@ -83,12 +83,12 @@ private theorem inertiaSubgroup_eq_bot_of_archimedean_aux [Unique ι]
     (w : AbsoluteValue Kinf ℝ) (hw : ¬IsNonarchimedean w) :
     w.inertiaSubgroup K = ⊥ := by
   have hcard := AbsoluteValue.card_decompositionSubgroup_dvd_two_of_not_isNonarchimedean K w hw
-  letI : Finite (w.decompositionSubgroup K) :=
+  let : Finite (w.decompositionSubgroup K) :=
     Nat.finite_of_card_ne_zero (by
       intro hc
       rw [hc] at hcard
       norm_num at hcard)
-  letI : Finite (w.inertiaSubgroup K) :=
+  let : Finite (w.inertiaSubgroup K) :=
     Finite.of_injective (fun σ : w.inertiaSubgroup K ↦
       (⟨σ, w.inertiaSubgroup_le_decompositionSubgroup K σ.2⟩ : w.decompositionSubgroup K))
       (fun _ _ h ↦ Subtype.ext (congrArg
@@ -154,14 +154,14 @@ private theorem ramified_place_liesOver_basePrimeAbove_p_aux [Unique ι]
     v.isNormalized_normalization_of_isNontrivial_of_isAlgebraic hnt_v
   have hvn_na : IsNonarchimedean vn :=
     (AbsoluteValue.isNonarchimedean_iff_of_equiv v.isEquiv_normalization).1 hna_v
-  letI : vn.IsNormalized := hvn_norm
+  let : vn.IsNormalized := hvn_norm
   obtain ⟨q, hq, _⟩ := NumberField.existsUnique_heightOneSpectrum_adicAbv_isEquiv vn hvn_na
   have hvq : v.IsEquiv (HeightOneSpectrum.adicAbv K q) :=
     v.isEquiv_normalization.trans hq
   refine ⟨q, ?_, hvq⟩
   by_contra hpq
   obtain ⟨w', hw'eq, hw'comp⟩ := exists_equiv_lift_comp_eq w q hvq
-  letI : w'.LiesOver (HeightOneSpectrum.adicAbv K q) := ⟨hw'comp⟩
+  let : w'.LiesOver (HeightOneSpectrum.adicAbv K q) := ⟨hw'comp⟩
   obtain ⟨M, hM, hfix⟩ := hlocal q hpq w'
   have hw'bot : w'.inertiaSubgroup K = ⊥ := by
     apply H.inertiaSubgroup_eq_bot_of_fixes_Kn w' hM

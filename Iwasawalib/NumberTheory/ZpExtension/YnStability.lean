@@ -52,11 +52,11 @@ private theorem restrictScalars_Ln'_eq_sup (n : ℕ) :
 instance isGalois_K_LnInK (n : ℕ) : IsGalois K (H.LnInK n) := by
   let i : Kinf →ₐ[K] SeparableClosure Kinf := IsScalarTower.toAlgHom K Kinf _
   let Ekinf : IntermediateField K (SeparableClosure Kinf) := i.fieldRange
-  haveI : IsGalois K Ekinf := by
+  have : IsGalois K Ekinf := by
     exact i.equivFieldRange.transfer_galois.1 inferInstance
-  haveI : IsGalois K ((H.Ln n).restrictScalars K) := H.isGalois_K_restrictScalars_Ln n
-  haveI : Normal K ↥(Ekinf ⊔ (H.Ln n).restrictScalars K) := inferInstance
-  haveI : Algebra.IsSeparable K ↥(Ekinf ⊔ (H.Ln n).restrictScalars K) := inferInstance
+  have : IsGalois K ((H.Ln n).restrictScalars K) := H.isGalois_K_restrictScalars_Ln n
+  have : Normal K ↥(Ekinf ⊔ (H.Ln n).restrictScalars K) := inferInstance
+  have : Algebra.IsSeparable K ↥(Ekinf ⊔ (H.Ln n).restrictScalars K) := inferInstance
   have hG : IsGalois K ↥((H.Ln' n).restrictScalars K) := by
     rw [H.restrictScalars_Ln'_eq_sup n]
     exact ⟨⟩
@@ -89,7 +89,7 @@ theorem X_smul_mem_YnIn
     (x : Additive H.Xinf) (hx : x ∈ Subgroup.toAddSubgroup (H.YnIn n)) :
     letI := H.XinfLambdaModule gamma
     (PowerSeries.X : ℤ_[p]⟦X⟧) • x ∈ Subgroup.toAddSubgroup (H.YnIn n) := by
-  letI := H.XinfLambdaModule gamma
+  let := H.XinfLambdaModule gamma
   obtain ⟨y, rfl⟩ : ∃ y : H.Xinf, Additive.ofMul y = x := ⟨Additive.toMul x, rfl⟩
   rw [H.XinfLambdaModule_X_smul gamma y, Subgroup.ofMul_mem_toAddSubgroup]
   exact (H.YnIn n).mul_mem (H.conjAct_mem_YnIn gamma n y hx) ((H.YnIn n).inv_mem hx)
@@ -112,9 +112,9 @@ theorem YnStableSubmodule_restrictScalars
     haveI := H.isScalarTower_Xinf gamma
     (H.YnStableSubmodule gamma n).restrictScalars ℤ_[p] =
       H.xinfZpSubmoduleOfSubgroup (H.YnIn n) (H.isClosed_YnIn n) := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule gamma
-  haveI := H.isScalarTower_Xinf gamma
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule gamma
+  have := H.isScalarTower_Xinf gamma
   apply SetLike.coe_injective
   change ((Subgroup.toAddSubgroup (H.YnIn n) : AddSubgroup (Additive H.Xinf)) :
       Set (Additive H.Xinf)) =

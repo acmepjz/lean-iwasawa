@@ -81,7 +81,7 @@ theorem subsingleton_tateH1_units_of_faithful :
 /-- `#Ĥ¹(G, Fˣ) = 1` for a faithful action of a finite cyclic group on a field. -/
 theorem card_tateH1_units_of_faithful :
     Nat.card (CyclicTate.TateH1 G (Additive Fˣ) σ) = 1 := by
-  haveI := subsingleton_tateH1_units_of_faithful hσ hG
+  have := subsingleton_tateH1_units_of_faithful hσ hG
   exact Nat.card_eq_one_iff_unique.2 ⟨‹_›, ⟨0⟩⟩
 
 /-- **The Herbrand quotient computes the local norm index.**  If the action is faithful and

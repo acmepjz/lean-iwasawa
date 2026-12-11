@@ -145,7 +145,7 @@ lemma TrivialTateCohomology.of_cases [Finite G] {M : Rep R G}
         letI : Fintype H := Fintype.ofFinite _
         (TateCohomology.isoGroupCohomology (n + 1)).app (M ↓ H.subtype)
     | .negSucc (n + 1) =>
-      letI := TrivialHomology.res M (H := H) H.subtype_injective
+      let := TrivialHomology.res M (H := H) H.subtype_injective
       exact isZero_of_trivialHomology.of_iso <|
         letI : Fintype H := Fintype.ofFinite _
         (TateCohomology.isoGroupHomology _ (n + 1) rfl).app (M ↓ H.subtype)
@@ -164,7 +164,7 @@ instance [Finite G] [Subsingleton G] {M : Rep R G} :
     M.TrivialTateCohomology := by
   refine .of_cases ?_
   intro H
-  letI : Fintype H := Fintype.ofFinite _
+  let : Fintype H := Fintype.ofFinite _
   have : (M ↓ H.subtype).ρ.IsTrivial := by
     constructor
     intro g

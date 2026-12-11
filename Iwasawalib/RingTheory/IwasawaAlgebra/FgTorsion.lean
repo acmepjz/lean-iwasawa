@@ -67,11 +67,11 @@ by `s` with finite quotient, then `rank_{ℤ_p} Q ≤ #s`.  In Step 3 this is ap
 theorem finrank_le_card_of_finite_quotient_span (s : Finset Q)
     (hfin : Finite (Q ⧸ Submodule.span ℤ_[p] (s : Set Q))) :
     Module.finrank ℤ_[p] Q ≤ s.card := by
-  haveI := hfin
-  haveI : Module.Finite ℤ_[p] ↥(Submodule.span ℤ_[p] (s : Set Q)) :=
+  have := hfin
+  have : Module.Finite ℤ_[p] ↥(Submodule.span ℤ_[p] (s : Set Q)) :=
     Module.Finite.iff_fg.2 ⟨s, rfl⟩
-  haveI : Module.Finite ℤ_[p] (Q ⧸ Submodule.span ℤ_[p] (s : Set Q)) := Module.Finite.of_finite
-  haveI : Module.Finite ℤ_[p] Q :=
+  have : Module.Finite ℤ_[p] (Q ⧸ Submodule.span ℤ_[p] (s : Set Q)) := Module.Finite.of_finite
+  have : Module.Finite ℤ_[p] Q :=
     Module.Finite.of_submodule_quotient (Submodule.span ℤ_[p] (s : Set Q))
   have hadd := Submodule.finrank_quotient_add_finrank (Submodule.span ℤ_[p] (s : Set Q))
   have h0 : Module.finrank ℤ_[p] (Q ⧸ Submodule.span ℤ_[p] (s : Set Q)) = 0 :=
@@ -88,10 +88,10 @@ theorem moduleFinite_quotient_of_moduleFinite_of_finite {M : Type*} [AddCommGrou
     [Module ℤ_[p] M] (N Y : Submodule ℤ_[p] M) (hNY : N ≤ Y)
     (hY : Module.Finite ℤ_[p] ↥(Y.map N.mkQ)) (hfin : Finite (M ⧸ Y)) :
     Module.Finite ℤ_[p] (M ⧸ N) := by
-  haveI := hY
-  haveI : Finite ((M ⧸ N) ⧸ Y.map N.mkQ) :=
+  have := hY
+  have : Finite ((M ⧸ N) ⧸ Y.map N.mkQ) :=
     Finite.of_equiv _ (Submodule.quotientQuotientEquivQuotient N Y hNY).toEquiv.symm
-  haveI : Module.Finite ℤ_[p] ((M ⧸ N) ⧸ Y.map N.mkQ) := Module.Finite.of_finite
+  have : Module.Finite ℤ_[p] ((M ⧸ N) ⧸ Y.map N.mkQ) := Module.Finite.of_finite
   exact Module.Finite.of_submodule_quotient (Y.map N.mkQ)
 
 end Auxiliary
@@ -148,7 +148,7 @@ theorem lambdaModuleFinite_of_moduleFinite_quotient (N : Submodule ℤ_[p] Z)
           Set Z))
     (hfg : Module.Finite ℤ_[p] (Z ⧸ N)) :
     Module.Finite ℤ_[p]⟦X⟧ Z := by
-  haveI := hfg
+  have := hfg
   refine lambdaModuleFinite_of_moduleFinite_quotient_X_smul ?_
   exact Module.Finite.equiv (Submodule.quotEquivOfEq N _ (SetLike.ext' hN))
 
@@ -166,9 +166,9 @@ theorem isTorsion_of_finrank_eq_zero (hrank : Module.finrank ℤ_[p]⟦X⟧ M = 
     Module.IsTorsion ℤ_[p]⟦X⟧ M := by
   obtain ⟨L, hLfree, hLfin, hLrank, hQtor⟩ :=
     Module.exists_free_submodule_isTorsion_quotient ℤ_[p]⟦X⟧ M
-  haveI := hLfree
-  haveI := hLfin
-  haveI : Subsingleton ↥L := Module.finrank_zero_iff.1 (by rw [hLrank, hrank])
+  have := hLfree
+  have := hLfin
+  have : Subsingleton ↥L := Module.finrank_zero_iff.1 (by rw [hLrank, hrank])
   have hLbot : L = ⊥ := by
     refine (Submodule.eq_bot_iff L).2 fun x hx ↦ ?_
     exact congrArg Subtype.val (Subsingleton.elim (⟨x, hx⟩ : ↥L) 0)
@@ -209,7 +209,7 @@ theorem finrank_quotSMulTop_le_card (g : ℤ_[p]⟦X⟧) (N : Submodule ℤ_[p] 
       y - v ∈ Ideal.span {g} • (⊤ : Submodule ℤ_[p]⟦X⟧ M)) :
     Module.finrank ℤ_[p] (QuotSMulTop g M) ≤ s.card := by
   classical
-  haveI := hfin
+  have := hfin
   have hPeq : Ideal.span {g} • (⊤ : Submodule ℤ_[p]⟦X⟧ M) = g • (⊤ : Submodule ℤ_[p]⟦X⟧ M) :=
     Submodule.ideal_span_singleton_smul g ⊤
   set P : Submodule ℤ_[p]⟦X⟧ M := g • (⊤ : Submodule ℤ_[p]⟦X⟧ M) with hP
@@ -250,7 +250,7 @@ theorem moduleFinite_and_isTorsion [TopologicalSpace M] [IsTopologicalAddGroup M
     (hle : ∀ n : ℕ, Module.finrank ℤ_[p] (QuotSMulTop
       ((Polynomial.oneAddXPowSubOne ℤ_[p] (p ^ n) : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) M) ≤ c) :
     Module.Finite ℤ_[p]⟦X⟧ M ∧ Module.IsTorsion ℤ_[p]⟦X⟧ M := by
-  haveI := lambdaModuleFinite_of_moduleFinite_quotient_X_smul hfg
+  have := lambdaModuleFinite_of_moduleFinite_quotient_X_smul hfg
   exact ⟨this, isTorsion_of_forall_finrank_quotSMulTop_omega_le c hle⟩
 
 /-- **Blueprint node `Xn-isom-qout-of-totally-ramified`, Step 3, assembled.**  Let `M` be a

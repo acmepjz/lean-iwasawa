@@ -60,13 +60,13 @@ variable {A B : Type*} [AddGroup A] [AddGroup B]
 /-- **A surjective homomorphism between groups of the same finite order is bijective.** -/
 theorem bijective_of_surjective_of_card_eq [Finite B] (f : A →+ B)
     (hf : Function.Surjective f) (hcard : Nat.card A = Nat.card B) : Function.Bijective f := by
-  haveI : Finite A := Nat.finite_of_card_eq_of_finite hcard
+  have : Finite A := Nat.finite_of_card_eq_of_finite hcard
   exact (Nat.bijective_iff_surjective_and_card f).2 ⟨hf, hcard⟩
 
 /-- **An injective homomorphism between groups of the same finite order is bijective.** -/
 theorem bijective_of_injective_of_card_eq [Finite B] (f : A →+ B)
     (hf : Function.Injective f) (hcard : Nat.card A = Nat.card B) : Function.Bijective f := by
-  haveI : Finite A := Nat.finite_of_card_eq_of_finite hcard
+  have : Finite A := Nat.finite_of_card_eq_of_finite hcard
   exact (Nat.bijective_iff_injective_and_card f).2 ⟨hf, hcard⟩
 
 /-- **The isomorphism carried by a surjection between groups of the same finite order.** -/
@@ -94,13 +94,13 @@ variable {A B : Type*} [Group A] [Group B]
 /-- **A surjective homomorphism between groups of the same finite order is bijective.** -/
 theorem bijective_of_surjective_of_card_eq [Finite B] (f : A →* B)
     (hf : Function.Surjective f) (hcard : Nat.card A = Nat.card B) : Function.Bijective f := by
-  haveI : Finite A := Nat.finite_of_card_eq_of_finite hcard
+  have : Finite A := Nat.finite_of_card_eq_of_finite hcard
   exact (Nat.bijective_iff_surjective_and_card f).2 ⟨hf, hcard⟩
 
 /-- **An injective homomorphism between groups of the same finite order is bijective.** -/
 theorem bijective_of_injective_of_card_eq [Finite B] (f : A →* B)
     (hf : Function.Injective f) (hcard : Nat.card A = Nat.card B) : Function.Bijective f := by
-  haveI : Finite A := Nat.finite_of_card_eq_of_finite hcard
+  have : Finite A := Nat.finite_of_card_eq_of_finite hcard
   exact (Nat.bijective_iff_injective_and_card f).2 ⟨hf, hcard⟩
 
 /-- **The isomorphism carried by a surjection between groups of the same finite order.** -/

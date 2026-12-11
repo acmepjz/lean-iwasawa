@@ -138,7 +138,7 @@ finite rank, then `#coker(u) = p ^ v(det u)`. -/
 theorem PadicInt.card_quotient_range (b : Basis ι ℤ_[p] M) (u : M →ₗ[ℤ_[p]] M)
     (hu : Function.Injective u) :
     Nat.card (M ⧸ LinearMap.range u) = p ^ (LinearMap.det u).valuation := by
-  haveI : Module.Finite ℤ_[p] M := Module.Finite.of_basis b
+  have : Module.Finite ℤ_[p] M := Module.Finite.of_basis b
   set N := LinearMap.range u with hN
   have h : Module.finrank ℤ_[p] N = Module.finrank ℤ_[p] M :=
     (LinearEquiv.ofInjective u hu).finrank_eq.symm

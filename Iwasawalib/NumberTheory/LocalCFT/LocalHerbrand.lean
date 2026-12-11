@@ -161,8 +161,8 @@ theorem herbrand_units_eq_mul {σ : G} (hgen : ∀ g : G, ∃ k : ℕ, σ ^ k = 
     [Finite (CyclicTate.TateH1 G (Additive (integers (F := F))ˣ) σ)] :
     CyclicTate.herbrand G (Additive Fˣ) σ
       = CyclicTate.herbrand G (Additive (integers (F := F))ˣ) σ * (Nat.card G : ℚ) := by
-  haveI := PermLattice.finite_tateH0_of_finite (G := G) (Ω := Unit) (σ := σ) hgen
-  haveI := PermLattice.finite_tateH1_of_finite (G := G) (Ω := Unit) (σ := σ) hgen
+  have := PermLattice.finite_tateH0_of_finite (G := G) (Ω := Unit) (σ := σ) hgen
+  have := PermLattice.finite_tateH1_of_finite (G := G) (Ω := Unit) (σ := σ) hgen
   rw [(isShortExact_valHom hG hcompat hπ).herbrand_eq_mul' σ]
   congr 1
   rw [PermLattice.herbrand_eq hgen ()]
@@ -219,8 +219,8 @@ theorem herbrand_adicCompletion_units_eq_card
     (hσ : ∀ d : decompositionGroup K L w, d ∈ Subgroup.zpowers σ) :
     CyclicTate.herbrand (decompositionGroup K L w) (Additive (w.adicCompletion L)ˣ) σ
       = (Nat.card (decompositionGroup K L w) : ℚ) := by
-  haveI := subsingleton_tateH0_units v w h hσ
-  haveI := subsingleton_tateH1_units v w h hσ
+  have := subsingleton_tateH0_units v w h hσ
+  have := subsingleton_tateH1_units v w h hσ
   have hgen : ∀ d : decompositionGroup K L w, ∃ k : ℕ, σ ^ k = d := by
     intro d
     obtain ⟨k, hk⟩ := (Submonoid.mem_powers_iff d σ).1

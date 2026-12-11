@@ -74,12 +74,12 @@ variable (K) in
 prime.  Stated for an arbitrary Dedekind domain with finite residue fields. -/
 theorem exists_prime_natCast_mem (v : HeightOneSpectrum R) [Finite (R ⧸ v.asIdeal)] :
     ∃ p : ℕ, p.Prime ∧ (p : R) ∈ v.asIdeal := by
-  haveI : Fact (v.asIdeal.IsMaximal) := ⟨v.isMaximal⟩
-  haveI : Field (R ⧸ v.asIdeal) := Ideal.Quotient.field _
+  have : Fact (v.asIdeal.IsMaximal) := ⟨v.isMaximal⟩
+  have : Field (R ⧸ v.asIdeal) := Ideal.Quotient.field _
   obtain ⟨p, hp⟩ := CharP.exists (R ⧸ v.asIdeal)
-  haveI := hp
+  have := hp
   have hp0 : p ≠ 0 := CharP.char_ne_zero_of_finite (R ⧸ v.asIdeal) p
-  haveI : NeZero p := ⟨hp0⟩
+  have : NeZero p := ⟨hp0⟩
   refine ⟨p, (CharP.char_is_prime_of_pos (R ⧸ v.asIdeal) p).out, ?_⟩
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   exact (CharP.cast_eq_zero_iff (R ⧸ v.asIdeal) p p).2 dvd_rfl

@@ -63,8 +63,8 @@ theorem globalReciprocityMap_singleIdele
           (IdeleGroup.singleIdele v x)) =
       frobAt (K := L) v ^ v.ordCompletion F (x : v.adicCompletion F) := by
   obtain ⟨w, hw⟩ := exists_heightOneSpectrum_under_eq' F L v
-  letI : w.asIdeal.LiesOver v.asIdeal := ⟨hw.symm⟩
-  letI : Fintype (decompositionGroup F L w) := Fintype.ofFinite _
+  let : w.asIdeal.LiesOver v.asIdeal := ⟨hw.symm⟩
+  let : Fintype (decompositionGroup F L w) := Fintype.ofFinite _
   let hram := ramificationIdx'_eq_one_of_isUnramifiedEverywhere w v
   have hlocal := hD.singleIdele_localArtin v w x
   have hArtin :

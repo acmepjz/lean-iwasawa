@@ -157,7 +157,7 @@ def tateH1InfiniteLocalProductUnitsEquiv :
 theorem card_tateH0_infiniteLocalProductUnits :
     Nat.card (TateH0 (L ≃ₐ[K] L) (Additive (InfiniteLocalProduct L v)ˣ) σ)
       = Nat.card (stabilizer (L ≃ₐ[K] L) (w₀ : InfinitePlace L)) := by
-  haveI := fibre_liesOver w₀
+  have := fibre_liesOver w₀
   rw [Nat.card_congr (tateH0InfiniteLocalProductUnitsEquiv w₀ hgen hτ).toEquiv]
   exact card_tateH0_completion_units v (w₀ : InfinitePlace L) hτ
 
@@ -169,7 +169,7 @@ proved independently through the identification of `L_w` with `ℂ`. -/
 theorem card_tateH0_infiniteLocalProductUnits_eq_two_of_isRamified
     (h : (w₀ : InfinitePlace L).IsRamified K) :
     Nat.card (TateH0 (L ≃ₐ[K] L) (Additive (InfiniteLocalProduct L v)ˣ) σ) = 2 := by
-  haveI := fibre_liesOver w₀
+  have := fibre_liesOver w₀
   rw [card_tateH0_infiniteLocalProductUnits w₀ hgen hτ]
   exact card_stabilizer_eq_two_of_isRamified v (w₀ : InfinitePlace L) h
 
@@ -178,7 +178,7 @@ group is trivial and the semilocal `Ĥ⁰` has order `1`. -/
 theorem card_tateH0_infiniteLocalProductUnits_eq_one_of_isUnramified
     (h : (w₀ : InfinitePlace L).IsUnramified K) :
     Nat.card (TateH0 (L ≃ₐ[K] L) (Additive (InfiniteLocalProduct L v)ˣ) σ) = 1 := by
-  haveI := fibre_liesOver w₀
+  have := fibre_liesOver w₀
   rw [card_tateH0_infiniteLocalProductUnits w₀ hgen hτ]
   exact card_stabilizer_eq_one_of_isUnramified v (w₀ : InfinitePlace L) h
 

@@ -177,7 +177,7 @@ have the same roots of unity. -/
 theorem powIndex_units_eq_mul (n : ℕ) (hn : n ≠ 0)
     (hπ : ∃ π : F, (Valued.v π : ℤᵐ⁰) = exp (-1 : ℤ)) :
     powIndex n (Additive Fˣ) = n * powIndex n (Additive (integers (F := F))ˣ) := by
-  haveI : NeZero n := ⟨hn⟩
+  have : NeZero n := ⟨hn⟩
   have h := powIndex_mul_powIndex_mul_powKer (A := Additive (integers (F := F))ˣ)
     (B := Additive Fˣ) (C := ℤ) hn unitsInclAdd valAdd unitsInclAdd_injective
     (valAdd_surjective hπ) (fun u ↦ valAdd_eq_zero_iff u)

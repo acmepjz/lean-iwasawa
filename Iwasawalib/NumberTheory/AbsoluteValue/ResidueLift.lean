@@ -55,7 +55,7 @@ theorem _root_.AlgHom.fieldRange_eq_of_normal {F K M : Type*} [Field F] [Field K
     [Algebra F K] [Algebra F M] [Normal F K] (f g : K →ₐ[F] M) :
     g.fieldRange = f.fieldRange := by
   have e : K ≃ₐ[F] f.fieldRange := AlgEquiv.ofInjectiveField f
-  haveI : Normal F f.fieldRange := Normal.of_algEquiv e
+  have : Normal F f.fieldRange := Normal.of_algEquiv e
   have h := AlgHom.fieldRange_of_normal (g.comp e.symm.toAlgHom)
   rw [← h]
   ext x
@@ -230,9 +230,9 @@ theorem exists_algEquiv_residue_of_isGalois {L : Type*} [Field L] [Algebra N L]
     intro a ρ
     rw [AlgEquiv.commutes]
     exact (mem_valSubring_iff hWE _).1 a.2
-  letI : Algebra A B := (((algebraMap E N).comp (algebraMap A E)).codRestrict B.toSubsemiring
+  let : Algebra A B := (((algebraMap E N).comp (algebraMap A E)).codRestrict B.toSubsemiring
     (fun a ↦ hAB a)).toAlgebra
-  letI : MulSemiringAction (N ≃ₐ[E] N) B := {
+  let : MulSemiringAction (N ≃ₐ[E] N) B := {
     smul ρ b := ⟨ρ b, fun τ ↦ by
       have := b.2 (τ * ρ)
       simpa using this⟩
@@ -242,12 +242,12 @@ theorem exists_algEquiv_residue_of_isGalois {L : Type*} [Field L] [Algebra N L]
     smul_add ρ a b := Subtype.ext (map_add ρ _ _)
     smul_one ρ := Subtype.ext (map_one ρ)
     smul_mul ρ a b := Subtype.ext (map_mul ρ _ _) }
-  haveI : SMulCommClass (N ≃ₐ[E] N) A B := ⟨by
+  have : SMulCommClass (N ≃ₐ[E] N) A B := ⟨by
     intro ρ a b
     ext
     show ρ ((algebraMap E N a) * (b : N)) = (algebraMap E N a) * (ρ (b : N))
     rw [map_mul, AlgEquiv.commutes]⟩
-  haveI : Algebra.IsInvariant A B (N ≃ₐ[E] N) := by
+  have : Algebra.IsInvariant A B (N ≃ₐ[E] N) := by
     refine ⟨fun b hb ↦ ?_⟩
     have hfix : (b : N) ∈ IntermediateField.fixedField (⊤ : Subgroup (N ≃ₐ[E] N)) := by
       rintro ⟨g, -⟩
@@ -262,7 +262,7 @@ theorem exists_algEquiv_residue_of_isGalois {L : Type*} [Field L] [Algebra N L]
       rw [hc]
       simpa using b.2 1
     exact ⟨⟨c, hcA⟩, by ext; exact hc⟩
-  haveI : Algebra.IsIntegral A B := Algebra.IsInvariant.isIntegral A B (N ≃ₐ[E] N)
+  have : Algebra.IsIntegral A B := Algebra.IsInvariant.isIntegral A B (N ≃ₐ[E] N)
   -- the maximal ideal of `A` and the prime of `B` cut out by `W`
   set P : Ideal A := IsLocalRing.maximalIdeal A with hP
   have hmemP : ∀ a : A, a ∈ P ↔ W (algebraMap E N (a : E)) < 1 := by
@@ -282,7 +282,7 @@ theorem exists_algEquiv_residue_of_isGalois {L : Type*} [Field L] [Algebra N L]
             mul_le_mul_of_nonneg_right hc (W.nonneg _)
         _ < 1 := by rw [one_mul]; exact hb } with hQ
   have hmemQ : ∀ b : B, b ∈ Q ↔ W (b : N) < 1 := fun b ↦ Iff.rfl
-  haveI : Q.IsPrime := by
+  have : Q.IsPrime := by
     constructor
     · intro h
       have : (1 : B) ∈ Q := h ▸ Submodule.mem_top
@@ -302,12 +302,12 @@ theorem exists_algEquiv_residue_of_isGalois {L : Type*} [Field L] [Algebra N L]
       push_cast at hab
       rw [this] at hab
       exact lt_irrefl _ hab
-  haveI : Q.LiesOver P := by
+  have : Q.LiesOver P := by
     constructor
     ext a
     rw [hmemP, Ideal.mem_under, hmemQ]
     exact Iff.rfl
-  haveI : Q.IsMaximal := Ideal.IsMaximal.of_liesOver_isMaximal Q P
+  have : Q.IsMaximal := Ideal.IsMaximal.of_liesOver_isMaximal Q P
   -- the residue field of `L`
   set O : ValuationSubring L := valSubring hw with hO
   have hiB : ∀ b : B, algebraMap N L (b : N) ∈ O := fun b ↦
@@ -334,7 +334,7 @@ theorem exists_algEquiv_residue_of_isGalois {L : Type*} [Field L] [Algebra N L]
   -- the two induced embeddings of `B ⧸ Q` into the residue field of `L`
   set iQ : (B ⧸ Q) →+* IsLocalRing.ResidueField O := Ideal.Quotient.lift Q ii hiiker with hiQ
   set jQ : (B ⧸ Q) →+* IsLocalRing.ResidueField O := Ideal.Quotient.lift Q jj hjjker with hjQ
-  letI : Algebra (A ⧸ P) (IsLocalRing.ResidueField O) :=
+  let : Algebra (A ⧸ P) (IsLocalRing.ResidueField O) :=
     (Ideal.Quotient.lift P (ii.comp (algebraMap A B)) (by
       intro a ha
       refine hiiker _ ?_
@@ -359,7 +359,7 @@ theorem exists_algEquiv_residue_of_isGalois {L : Type*} [Field L] [Algebra N L]
           refine (residue_eq_iff hw _ _).2 ?_
           exact hE a ((mem_valSubring_iff hw _).1 (hiB (algebraMap A B a))) } with hjA
   -- the residue extension is normal, so the two embeddings have the same image
-  haveI : Normal (A ⧸ P) (B ⧸ Q) := Ideal.Quotient.normal (N ≃ₐ[E] N) P Q
+  have : Normal (A ⧸ P) (B ⧸ Q) := Ideal.Quotient.normal (N ≃ₐ[E] N) P Q
   have hrange : jA.fieldRange = iA.fieldRange := AlgHom.fieldRange_eq_of_normal iA jA
   set eA : (B ⧸ Q) ≃ₐ[A ⧸ P] iA.fieldRange := AlgEquiv.ofInjectiveField iA with heA
   set sig : (B ⧸ Q) →ₐ[A ⧸ P] (B ⧸ Q) :=
@@ -509,8 +509,8 @@ theorem exists_algEquiv_residue_of_normal
       ∀ x : N, w (algebraMap N L x) ≤ 1 → w (j (ρ x) - algebraMap N L x) < 1 := by
   set Ns := separableClosure E N with hNs
   obtain ⟨q, hq⟩ := ExpChar.exists E
-  haveI : ExpChar N q := expChar_of_injective_algebraMap (algebraMap E N).injective q
-  haveI : ExpChar L q := expChar_of_injective_algebraMap (algebraMap N L).injective q
+  have : ExpChar N q := expChar_of_injective_algebraMap (algebraMap E N).injective q
+  have : ExpChar L q := expChar_of_injective_algebraMap (algebraMap N L).injective q
   have hq1 : 0 < q := expChar_pos E q
   have hqn : ∀ n : ℕ, q ^ n ≠ 0 := fun n ↦ pow_ne_zero n hq1.ne'
   have htower : ∀ x : Ns, algebraMap Ns L x = algebraMap N L (algebraMap Ns N x) :=
@@ -656,7 +656,7 @@ theorem exists_algHom_residue {w : AbsoluteValue L ℝ} (hw : IsNonarchimedean w
   have hcar : ϕ.carrier = ⊤ := by
     by_contra hne
     obtain ⟨α, -, hα⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.2 hne)
-    haveI hEnormal : Normal F ϕ.carrier := hϕ.1.2.1
+    have hEnormal : Normal F ϕ.carrier := hϕ.1.2.1
     set E := ϕ.carrier with hE
     set tau0 : L →ₐ[F] L := ϕ.emb.liftNormal L with htau0
     have htau0E : ∀ x : E, tau0 (x : L) = ϕ.emb x := by
@@ -673,11 +673,11 @@ theorem exists_algHom_residue {w : AbsoluteValue L ℝ} (hw : IsNonarchimedean w
     set N : IntermediateField E L := adjoin E (p.rootSet L) with hN
     have hsp : ((p.map (algebraMap F E)).map (algebraMap E L)).Splits := by
       rw [Polynomial.map_map, ← IsScalarTower.algebraMap_eq]; exact hsplits
-    haveI hNsf : IsSplittingField E N (p.map (algebraMap F E)) := by
+    have hNsf : IsSplittingField E N (p.map (algebraMap F E)) := by
       have h6 := adjoin_rootSet_isSplittingField (K := E) (L := L) hsp
       rwa [hrs] at h6
-    haveI hNnormal : Normal E N := Normal.of_isSplittingField (p.map (algebraMap F E))
-    haveI hNfin : FiniteDimensional E N := by
+    have hNnormal : Normal E N := Normal.of_isSplittingField (p.map (algebraMap F E))
+    have hNfin : FiniteDimensional E N := by
       refine finiteDimensional_adjoin ?_
       intro y _
       exact (Algebra.IsIntegral.isIntegral (R := F) y).tower_top
@@ -739,7 +739,7 @@ theorem exists_algHom_residue {w : AbsoluteValue L ℝ} (hw : IsNonarchimedean w
       refine ⟨le_trans hϕ.1.1 hle, ?_, ?_, ?_⟩
       · show Normal F (N.restrictScalars F)
         rw [hN, IntermediateField.restrictScalars_adjoin_eq_sup]
-        haveI : Normal F (adjoin F (p.rootSet L)) :=
+        have : Normal F (adjoin F (p.rootSet L)) :=
           Normal.of_isSplittingField (E := adjoin F (p.rootSet L)) p
             (hFEp := adjoin_rootSet_isSplittingField hsplits)
         exact IntermediateField.normal_sup F L _ _

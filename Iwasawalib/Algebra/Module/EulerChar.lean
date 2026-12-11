@@ -328,8 +328,8 @@ theorem finite_quotSMulTop_range : Finite (QuotSMulTop g (LinearMap.range φ)) :
     (LinearMap.exact_subtype_mkQ _) (Submodule.subtype_injective _) (Submodule.mkQ_surjective _)
 
 theorem chi_range_eq : chi p g (LinearMap.range φ) = chi p g N := by
-  haveI := finite_torsionBy_range g φ
-  haveI := finite_quotSMulTop_range g φ
+  have := finite_torsionBy_range g φ
+  have := finite_quotSMulTop_range g φ
   have := chi_eq_add_of_exact p g (LinearMap.range φ).subtype (LinearMap.range φ).mkQ
     (LinearMap.exact_subtype_mkQ _) (Submodule.subtype_injective _) (Submodule.mkQ_surjective _)
   rw [chi_eq_zero_of_finite p g (N ⧸ LinearMap.range φ), add_zero] at this
@@ -339,7 +339,7 @@ theorem chi_range_eq : chi p g (LinearMap.range φ) = chi p g N := by
 cokernel and `N[g]`, `N/gN` are finite, then `M[g]` is finite. -/
 theorem finite_torsionBy_of_finite_ker_of_finite_coker :
     Finite (Submodule.torsionBy R M g) := by
-  haveI := finite_torsionBy_range g φ
+  have := finite_torsionBy_range g φ
   exact finite_torsionBy_middle g (LinearMap.ker φ).subtype φ.rangeRestrict
     (exact_subtype_rangeRestrict φ) (Submodule.subtype_injective _)
     φ.surjective_rangeRestrict
@@ -347,7 +347,7 @@ theorem finite_torsionBy_of_finite_ker_of_finite_coker :
 /-- **Blueprint node `euler-char-lemma` (iii)**: if `φ : M → N` has finite kernel and finite
 cokernel and `N[g]`, `N/gN` are finite, then `M/gM` is finite. -/
 theorem finite_quotSMulTop_of_finite_ker_of_finite_coker : Finite (QuotSMulTop g M) := by
-  haveI := finite_quotSMulTop_range g φ
+  have := finite_quotSMulTop_range g φ
   exact finite_quotSMulTop_middle g (LinearMap.ker φ).subtype φ.rangeRestrict
     (exact_subtype_rangeRestrict φ) (Submodule.subtype_injective _)
     φ.surjective_rangeRestrict
@@ -355,10 +355,10 @@ theorem finite_quotSMulTop_of_finite_ker_of_finite_coker : Finite (QuotSMulTop g
 /-- **Blueprint node `euler-char-lemma` (iii)**: a map with finite kernel and cokernel
 preserves the `g`-Euler characteristic. -/
 theorem chi_eq_of_finite_ker_of_finite_coker : chi p g M = chi p g N := by
-  haveI := finite_torsionBy_range g φ
-  haveI := finite_quotSMulTop_range g φ
-  haveI := finite_torsionBy_of_finite_ker_of_finite_coker g φ
-  haveI := finite_quotSMulTop_of_finite_ker_of_finite_coker g φ
+  have := finite_torsionBy_range g φ
+  have := finite_quotSMulTop_range g φ
+  have := finite_torsionBy_of_finite_ker_of_finite_coker g φ
+  have := finite_quotSMulTop_of_finite_ker_of_finite_coker g φ
   have := chi_eq_add_of_exact p g (LinearMap.ker φ).subtype φ.rangeRestrict
     (exact_subtype_rangeRestrict φ) (Submodule.subtype_injective _)
     φ.surjective_rangeRestrict

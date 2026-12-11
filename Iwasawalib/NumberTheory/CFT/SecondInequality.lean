@@ -157,7 +157,7 @@ theorem finite_tateH1_ideleClassGroup
     [Finite (CyclicTate.TateH1 (L ≃ₐ[K] L)
       (Additive (IdeleGroup.sIdeleSubgroup L (placesOverSet K L S))) σ)] :
     Finite (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ) := by
-  haveI : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
+  have : Finite (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (SUnitGroup K L S)) σ) :=
     CyclicTate.finite_tateH0_of_moduleFinite hgen
   exact (isShortExact_sUnit_sIdele S hsup).finite_tateH1_right σ
 
@@ -186,7 +186,7 @@ theorem card_tateH0_ideleClassGroup_ge
         * ∏ v : S, (Nat.card (stabilizer (L ≃ₐ[K] L) (w₂ v)) : ℚ)) :
     Nat.card (L ≃ₐ[K] L)
       ≤ Nat.card (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ) := by
-  haveI := finite_tateH1_ideleClassGroup S hgen hsup
+  have := finite_tateH1_ideleClassGroup S hgen hsup
   have h := herbrand_ideleClassGroup_of_herbrand_sIdele S hgen hsup w₁ w₂ hidele
   have h' : (Nat.card (L ≃ₐ[K] L) : ℚ)
       ≤ (Nat.card (CyclicTate.TateH0 (L ≃ₐ[K] L)
@@ -219,8 +219,8 @@ theorem card_groupCohomology_two_ideleClassGroup_ge
     Nat.card (L ≃ₐ[K] L)
       ≤ Nat.card (groupCohomology
           (CyclicTate.rep (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L))) 2 : ModuleCat ℤ) := by
-  letI : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
-  haveI := finite_tateH1_ideleClassGroup S hgen hsup
+  let : CommGroup (L ≃ₐ[K] L) := CyclicTate.commGroupOfGen hgen
+  have := finite_tateH1_ideleClassGroup S hgen hsup
   have hσ : ∀ g : L ≃ₐ[K] L, g ∈ Subgroup.zpowers σ := fun g ↦ by
     obtain ⟨m, rfl⟩ := hgen g
     exact Subgroup.pow_mem _ (Subgroup.mem_zpowers σ) m

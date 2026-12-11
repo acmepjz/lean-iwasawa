@@ -125,7 +125,7 @@ injective because the inertia group is trivial. -/
 theorem exists_pow_eq_arithFrobAt (h : v.asIdeal.ramificationIdx' w.asIdeal = 1)
     {d : L ≃ₐ[K] L} (hd : d ∈ MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) :
     ∃ n : ℕ, arithFrobAt (𝓞 K) (L ≃ₐ[K] L) w.asIdeal ^ n = d := by
-  letI : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _
+  let : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _
   obtain ⟨n, hn⟩ := (FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow
     (𝓞 K ⧸ v.asIdeal) (𝓞 L ⧸ w.asIdeal)).2
       (Ideal.Quotient.stabilizerHom w.asIdeal v.asIdeal (L ≃ₐ[K] L) ⟨d, hd⟩)
@@ -230,7 +230,7 @@ theorem exists_mul_pow_mem_inertia (d : MulAction.stabilizer (L ≃ₐ[K] L) w.a
     ∃ n : ℕ, d * (⟨arithFrobAt (𝓞 K) (L ≃ₐ[K] L) w.asIdeal,
       arithFrobAt_mem_stabilizer (K := K) w⟩ : MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) ^ n
         ∈ w.asIdeal.inertia (MulAction.stabilizer (L ≃ₐ[K] L) w.asIdeal) := by
-  letI : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _
+  let : Fintype (𝓞 K ⧸ v.asIdeal) := Fintype.ofFinite _
   obtain ⟨n, hn⟩ := (FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow
     (𝓞 K ⧸ v.asIdeal) (𝓞 L ⧸ w.asIdeal)).2
       (Ideal.Quotient.stabilizerHom w.asIdeal v.asIdeal (L ≃ₐ[K] L) d⁻¹)

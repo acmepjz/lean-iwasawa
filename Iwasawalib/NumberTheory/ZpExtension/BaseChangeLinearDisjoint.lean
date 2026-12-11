@@ -13,6 +13,6 @@ theorem IntermediateField.finrank_adjoin_eq_finrank_of_linearDisjoint
     (h : A.LinearDisjoint F') :
     Module.finrank F' (IntermediateField.adjoin F' (A : Set E)) =
       Module.finrank F A := by
-  letI : Algebra.IsAlgebraic F (↥A) := Algebra.IsAlgebraic.of_finite F (↥A)
+  let : Algebra.IsAlgebraic F (↥A) := Algebra.IsAlgebraic.of_finite F (↥A)
   have hrank := h.adjoin_rank_eq_rank_left_of_isAlgebraic_left
   simpa only [Module.finrank] using congrArg Cardinal.toNat hrank

@@ -75,7 +75,7 @@ theorem card_nu_smul_YnSubmodule_eq_classNumber_pow_of_bridge
       (((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) •
         H.YnSubmodule γ e hTYe)) =
       p ^ multiplicity p (NumberField.classNumber (H.Kn n)) := by
-  letI := H.XinfLambdaModule γ
+  let := H.XinfLambdaModule γ
   rw [hnu, H.card_quotient_YnSubmodule γ n hTYn,
     hbridge.card_gal_Ln'_eq_classNumber_pow n]
 

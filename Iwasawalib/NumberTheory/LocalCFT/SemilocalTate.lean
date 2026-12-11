@@ -273,7 +273,7 @@ theorem subsingleton_tateH0_localProductIntegerUnits_of_forall (v : HeightOneSpe
     Subsingleton (CyclicTate.TateH0 (L ≃ₐ[K] L)
       (Additive (localProductIntegerUnits K L v)) σ) := by
   classical
-  haveI : IsCyclic (L ≃ₐ[K] L) := ⟨⟨σ, hσ⟩⟩
+  have : IsCyclic (L ≃ₐ[K] L) := ⟨⟨σ, hσ⟩⟩
   rw [CyclicTate.tateH0_subsingleton_iff]
   intro X hX
   have hX' : σ • (X.toMul : localProductIntegerUnits K L v) = X.toMul := hX
@@ -293,8 +293,8 @@ theorem subsingleton_tateH0_localProductIntegerUnits_of_forall (v : HeightOneSpe
     obtain ⟨k, rfl⟩ := CyclicCocycle.exists_pow_eq hσ g
     exact hpow k
   obtain ⟨w₀, hw₀⟩ := nonempty_placesOver (K := K) (L := L) v
-  haveI : Fintype (decompositionGroup K L w₀) := Fintype.ofFinite _
-  haveI : w₀.asIdeal.LiesOver v.asIdeal := ⟨(mem_placesOver.1 hw₀).symm⟩
+  have : Fintype (decompositionGroup K L w₀) := Fintype.ofFinite _
+  have : w₀.asIdeal.LiesOver v.asIdeal := ⟨(mem_placesOver.1 hw₀).symm⟩
   obtain ⟨τ, hτ⟩ := IsCyclic.exists_generator (α := decompositionGroup K L w₀)
   set X₀ : w₀.adicCompletion L := (U : LocalProduct K L v) ⟨w₀, hw₀⟩ with hX₀def
   have hX₀v : (Valued.v X₀ : ℤᵐ⁰) = 1 :=

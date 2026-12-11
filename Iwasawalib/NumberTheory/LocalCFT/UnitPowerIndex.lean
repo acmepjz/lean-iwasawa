@@ -248,9 +248,9 @@ theorem powIndex_integers_units [Finite (ResidueField (integers (F := F)))]
       _ = m * 1 := (mul_one m).symm
       _ ≤ m * (p - 1) := Nat.mul_le_mul_left m this
   have hn0 : p ^ a * s ≠ 0 := Nat.mul_ne_zero (pow_ne_zero a hp.pos.ne') hs0
-  haveI : Finite ((integers (F := F))ˣ ⧸ unitFiltration (F := F) m) :=
+  have : Finite ((integers (F := F))ˣ ⧸ unitFiltration (F := F) m) :=
     finite_quotient_unitFiltration hπ m
-  haveI := finite_quotient_range_unitFiltrationIncl (F := F) (m := m)
+  have := finite_quotient_range_unitFiltrationIncl (F := F) (m := m)
   have hker : powKer (p ^ a * s) (Additive (unitFiltration (F := F) m)) = 1 :=
     powKer_additive_eq_one _ fun x hx ↦ Subtype.ext
       (eq_one_of_pow_eq_one_unitFiltration hp hm he hpv hme hs x.2
@@ -371,7 +371,7 @@ theorem powIndex_adicCompletionIntegers_units {p a s e : ℕ} (hp : p.Prime) (he
         (Additive (LocalCFT.integers (F := v.adicCompletion K))ˣ)
       = Nat.card (rootsOfUnity (p ^ a * s) (LocalCFT.integers (F := v.adicCompletion K)))
         * Nat.card (ResidueField (LocalCFT.integers (F := v.adicCompletion K))) ^ (a * e) := by
-  haveI : Finite (ResidueField (LocalCFT.integers (F := v.adicCompletion K))) :=
+  have : Finite (ResidueField (LocalCFT.integers (F := v.adicCompletion K))) :=
     HeightOneSpectrum.finite_residueField (F := K) v
   obtain ⟨π, hπ⟩ := valuedAdicCompletion_surjective (K := K) v (exp (-1 : ℤ))
   rw [LocalCFT.powIndex_integers_units (π := π) hπ hp he hpv hs hs0,
@@ -398,7 +398,7 @@ theorem powIndex_adicCompletionIntegers_units_of_ne_zero {p e n : ℕ} (hp : p.P
       = Nat.card (rootsOfUnity n (LocalCFT.integers (F := v.adicCompletion K)))
         * Nat.card (ResidueField (LocalCFT.integers (F := v.adicCompletion K)))
             ^ (n.factorization p * e) := by
-  haveI : Finite (ResidueField (LocalCFT.integers (F := v.adicCompletion K))) :=
+  have : Finite (ResidueField (LocalCFT.integers (F := v.adicCompletion K))) :=
     HeightOneSpectrum.finite_residueField (F := K) v
   obtain ⟨π, hπ⟩ := valuedAdicCompletion_surjective (K := K) v (exp (-1 : ℤ))
   rw [LocalCFT.powIndex_integers_units_of_ne_zero (π := π) hπ hp he hpv hn,

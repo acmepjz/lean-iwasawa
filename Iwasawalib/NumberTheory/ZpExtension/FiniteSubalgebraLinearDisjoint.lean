@@ -21,7 +21,7 @@ theorem eq_bot_of_isUnramifiedEverywhere_of_inertiaSubgroup_eq_top
     (w : AbsoluteValue A ℝ) (hw : w.inertiaSubgroup F = ⊤) : A = ⊥ := by
   have hbot := AbsoluteValue.inertiaSubgroup_eq_bot_of_isUnramifiedEverywhere F w
   have hgal : (⊤ : Subgroup (Gal(↥A / F))) = ⊥ := hw.symm.trans hbot
-  haveI : Subsingleton (Gal(↥A / F)) := by
+  have : Subsingleton (Gal(↥A / F)) := by
     constructor
     intro σ τ
     have hσ : σ ∈ (⊥ : Subgroup (Gal(↥A / F))) := by rw [← hgal]; trivial
@@ -41,15 +41,15 @@ theorem linearDisjoint_of_isUnramifiedEverywhere_of_inertiaSubgroup_eq_top
     (w : AbsoluteValue B ℝ) (hw : w.inertiaSubgroup F = ⊤) :
     A.LinearDisjoint B := by
   let C : IntermediateField F E := A ⊓ B
-  letI : Algebra C A := RingHom.toAlgebra (IntermediateField.inclusion inf_le_left).toRingHom
-  letI : Algebra C B := RingHom.toAlgebra (IntermediateField.inclusion inf_le_right).toRingHom
-  haveI : IsScalarTower F C A := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsScalarTower F C B := IsScalarTower.of_algebraMap_eq' rfl
-  haveI : IsGalois F C := inferInstance
-  haveI : FiniteDimensional F C :=
+  let : Algebra C A := RingHom.toAlgebra (IntermediateField.inclusion inf_le_left).toRingHom
+  let : Algebra C B := RingHom.toAlgebra (IntermediateField.inclusion inf_le_right).toRingHom
+  have : IsScalarTower F C A := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsScalarTower F C B := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsGalois F C := inferInstance
+  have : FiniteDimensional F C :=
     Module.Finite.of_injective (IntermediateField.inclusion inf_le_left).toLinearMap
       (IntermediateField.inclusion_injective inf_le_left)
-  haveI : NumberField.IsUnramifiedEverywhere F C :=
+  have : NumberField.IsUnramifiedEverywhere F C :=
     NumberField.IsUnramifiedEverywhere.tower_bot F C A
   let wC : AbsoluteValue C ℝ := w.comp (algebraMap C B).injective
   have hmap : (w.inertiaSubgroup F).map (AlgEquiv.restrictNormalHom C) =
@@ -72,7 +72,7 @@ theorem linearDisjoint_of_isUnramifiedEverywhere_of_inertiaSubgroup_eq_top'
     A.LinearDisjoint L := by
   rw [IntermediateField.linearDisjoint_iff]
   let i : L →ₐ[F] E := IsScalarTower.toAlgHom F L E
-  letI : Algebra.IsIntegral F i.range :=
+  let : Algebra.IsIntegral F i.range :=
     Algebra.IsIntegral.of_surjective i.rangeRestrict (AlgHom.rangeRestrict_surjective i)
   change A.toSubalgebra.LinearDisjoint i.range
   apply Subalgebra.LinearDisjoint.of_linearDisjoint_finite_right
@@ -83,12 +83,12 @@ theorem linearDisjoint_of_isUnramifiedEverywhere_of_inertiaSubgroup_eq_top'
     exact hB' hx
   let e : L ≃ₐ[F] i.fieldRange := AlgEquiv.ofInjectiveField i
   let f : B →ₐ[F] L := e.symm.toAlgHom.comp (IntermediateField.inclusion hB_range)
-  haveI : IsAbelianGalois F B := IsAbelianGalois.of_algHom f
-  haveI : FiniteDimensional F B := hfin
+  have : IsAbelianGalois F B := IsAbelianGalois.of_algHom f
+  have : FiniteDimensional F B := hfin
   let R := i.fieldRange
-  haveI : IsAbelianGalois F R := IsAbelianGalois.of_algHom e.symm.toAlgHom
-  letI : Algebra B R := RingHom.toAlgebra (IntermediateField.inclusion hB_range).toRingHom
-  haveI : IsScalarTower F B R := IsScalarTower.of_algebraMap_eq' rfl
+  have : IsAbelianGalois F R := IsAbelianGalois.of_algHom e.symm.toAlgHom
+  let : Algebra B R := RingHom.toAlgebra (IntermediateField.inclusion hB_range).toRingHom
+  have : IsScalarTower F B R := IsScalarTower.of_algebraMap_eq' rfl
   let wR : AbsoluteValue R ℝ := w.comp (f := (e.symm : R →+* L)) e.symm.injective
   let wB : AbsoluteValue B ℝ := wR.comp (algebraMap B R).injective
   have hwR : wR.inertiaSubgroup F = ⊤ := by
@@ -125,10 +125,10 @@ theorem exists_eventually_linearDisjoint_Ln_Kinf_of_ramified_of_finite [Unique �
     ∃ e : ℕ, ∀ n, e ≤ n → (H.Ln n).LinearDisjoint Kinf := by
   obtain ⟨e, he⟩ := H.exists_totally_ramified (s := Unit) (fun _ ↦ w) (fun _ ↦ hw)
   refine ⟨e, fun n hn ↦ ?_⟩
-  letI : FiniteDimensional ↥(H.Kn n) ↥(H.Ln n) := hfinite n
+  let : FiniteDimensional ↥(H.Kn n) ↥(H.Ln n) := hfinite n
   have htot : w.inertiaSubgroup ↥(H.Kn n) = ⊤ := he n hn ()
-  letI : IsAbelianGalois ↥(H.Kn n) Kinf := (H.shift n).isAbelianGalois_Kinf
-  haveI : Algebra.IsAlgebraic ↥(H.Kn n) (SeparableClosure Kinf) :=
+  let : IsAbelianGalois ↥(H.Kn n) Kinf := (H.shift n).isAbelianGalois_Kinf
+  have : Algebra.IsAlgebraic ↥(H.Kn n) (SeparableClosure Kinf) :=
     Algebra.IsAlgebraic.trans ↥(H.Kn n) Kinf (SeparableClosure Kinf)
   exact IntermediateField.linearDisjoint_of_isUnramifiedEverywhere_of_inertiaSubgroup_eq_top'
     (H.Ln n) Kinf w htot

@@ -133,7 +133,7 @@ theorem herbrand_adicCompletion_eq_one
       rw [AddMonoidHom.range_eq_top]
       exact fun y ↦ ⟨b.equivFun y, b.equivFun.symm_apply_apply y⟩
     rw [htop]
-    haveI : Subsingleton (w.adicCompletion L ⧸ (⊤ : AddSubgroup (w.adicCompletion L))) :=
+    have : Subsingleton (w.adicCompletion L ⧸ (⊤ : AddSubgroup (w.adicCompletion L))) :=
       QuotientAddGroup.subsingleton_quotient_top
     infer_instance
 

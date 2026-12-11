@@ -54,7 +54,7 @@ theorem intermediateField_eq_bot_of_totallyRamified_of_isUnramifiedEverywhere
   have hgal : (⊤ : Subgroup (Gal(↥A / F))) = ⊥ := by
     let w : AbsoluteValue A ℝ := AbsoluteValue.trivial
     exact (htot w).symm.trans (hbot w)
-  haveI : Subsingleton (Gal(↥A / F)) := by
+  have : Subsingleton (Gal(↥A / F)) := by
     constructor
     intro σ τ
     have hσ : σ ∈ (⊥ : Subgroup (Gal(↥A / F))) := by

@@ -153,7 +153,7 @@ theorem finiteDimensional_of_surjective_artinMapOfReciprocal_candidate
     (hrec : IsArtinReciprocal F K)
     (hsurj : Function.Surjective (artinMapOfReciprocal F K hrec)) :
     FiniteDimensional F K := by
-  letI : Finite Gal(K/F) := Finite.of_surjective (artinMapOfReciprocal F K hrec) hsurj
+  let : Finite Gal(K/F) := Finite.of_surjective (artinMapOfReciprocal F K hrec) hsurj
   exact IsGalois.finiteDimensional_of_finite F K
 
 end NumberField

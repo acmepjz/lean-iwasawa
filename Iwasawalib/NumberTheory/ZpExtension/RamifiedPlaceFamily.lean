@@ -71,7 +71,7 @@ translated place `x ↦ v (τ x)` is equal to the inertia subgroup of `v`.  (In 
 conjugate; `Γ` is abelian.) -/
 theorem inertiaSubgroup_comp_Γ_eq (v : AbsoluteValue Kinf ℝ) (τ : H.Γ) :
     (v.comp (f := (τ : Kinf →+* Kinf)) τ.injective).inertiaSubgroup K = v.inertiaSubgroup K := by
-  haveI := H.isAbelianGalois_Kinf
+  have := H.isAbelianGalois_Kinf
   rw [AbsoluteValue.inertiaSubgroup_comp_algEquiv_eq_smul]
   ext σ
   rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, inv_inv, MulAut.smul_def, MulAut.conj_apply]
@@ -112,9 +112,9 @@ noncomputable def RamifiedBasePlaceData.orbitPlace (D : RamifiedBasePlaceData H)
 `MvZpExtension.RamifiedBasePlaceData.orbitPlace` is finite, for every `e`. -/
 instance RamifiedBasePlaceData.finite_orbitIndex [Unique ι] (D : RamifiedBasePlaceData H)
     (e : ℕ) : Finite (D.base × (H.Γ ⧸ (H.Γpow e : Subgroup H.Γ))) := by
-  haveI : (H.Γpow e : Subgroup H.Γ).FiniteIndex :=
+  have : (H.Γpow e : Subgroup H.Γ).FiniteIndex :=
     ⟨by rw [H.index_Γpow₁ e]; exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
-  haveI : Finite (H.Γ ⧸ (H.Γpow e : Subgroup H.Γ)) := Subgroup.finite_quotient_of_finiteIndex
+  have : Finite (H.Γ ⧸ (H.Γpow e : Subgroup H.Γ)) := Subgroup.finite_quotient_of_finiteIndex
   infer_instance
 
 /-- If `Γ^{p^e}` is contained in the inertia subgroup of every selected place `D.place q`, then
@@ -137,7 +137,7 @@ theorem RamifiedBasePlaceData.exists_isEquiv_orbitPlace [Unique ι]
     (he : ∀ q : D.base, (H.Γpow e : Subgroup H.Γ) ≤ (D.place q).inertiaSubgroup K)
     (w : AbsoluteValue Kinf ℝ) (hw : w.inertiaSubgroup K ≠ ⊥) :
     ∃ j, w.IsEquiv (RamifiedBasePlaceData.orbitPlace H D e j) := by
-  haveI := H.isAbelianGalois_Kinf
+  have := H.isAbelianGalois_Kinf
   obtain ⟨q, hq⟩ := D.covers w hw
   have hcomp : ((D.place q).comp (algebraMap K Kinf).injective).IsEquiv
       (w.comp (algebraMap K Kinf).injective) := by

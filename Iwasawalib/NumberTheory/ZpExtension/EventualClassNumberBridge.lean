@@ -119,9 +119,9 @@ theorem reindex_eventual_Yn_lambda_data
           (((((Polynomial.nu ℤ_[p] p n e' : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • Y').restrictScalars
               ℤ_[p])) =
             H.xinfZpSubmoduleOfSubgroup (H.YnIn n) (H.isClosed_YnIn n) := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
   let νe' : ℤ_[p]⟦X⟧ :=
     (Polynomial.nu ℤ_[p] p e' e : Polynomial ℤ_[p])
   refine ⟨νe' • Y, hYdata.2 e' hee', fun n he'n ↦ ?_⟩
@@ -173,12 +173,12 @@ theorem multiplicity_classNumber_Kn_eq₁_of_eventual_Yn_data
     ∃ (mu lambda : ℕ) (nu : ℤ) (N : ℕ), ∀ n > N,
       (multiplicity p (NumberField.classNumber (H.Kn n)) : ℤ) =
         (mu : ℤ) * (p : ℤ) ^ n + (lambda : ℤ) * n + nu := by
-  letI := H.XinfZpModule
-  letI := H.XinfLambdaModule γ
-  haveI := H.isScalarTower_Xinf γ
+  let := H.XinfZpModule
+  let := H.XinfLambdaModule γ
+  have := H.isScalarTower_Xinf γ
   obtain ⟨Y, hYe, hYn⟩ := hYdata
   have finiteYnIn (n : ℕ) (hn : e ≤ n) : Finite (↑H.Xinf ⧸ H.YnIn n) := by
-    haveI : Finite Gal(↑(H.Ln' n) / Kinf) := Nat.finite_of_card_ne_zero <| by
+    have : Finite Gal(↑(H.Ln' n) / Kinf) := Nat.finite_of_card_ne_zero <| by
       rw [hbridge.card_gal_Ln'_eq_classNumber_pow n hn]
       exact pow_ne_zero _ (Nat.Prime.ne_zero (Fact.out : Nat.Prime p))
     exact Finite.of_equiv _ (H.xinfInQuotientYnMulEquiv n).toEquiv.symm
@@ -195,7 +195,7 @@ theorem multiplicity_classNumber_Kn_eq₁_of_eventual_Yn_data
       rw [hmap n hn]
       exact H.finite_quotient_xinfZpSubmoduleOfSubgroup
         (H.YnIn n) (H.isClosed_YnIn n) (finiteYnIn n hn))
-  letI : Module.Finite ℤ_[p]⟦X⟧ (Additive ↑H.Xinf) := hfg.1
+  let : Module.Finite ℤ_[p]⟦X⟧ (Additive ↑H.Xinf) := hfg.1
   have hcarrier (n : ℕ) (hn : e ≤ n) :
       (((((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • Y) :
           Submodule ℤ_[p]⟦X⟧ (Additive ↑H.Xinf)) : Set (Additive ↑H.Xinf)) =
@@ -206,14 +206,14 @@ theorem multiplicity_classNumber_Kn_eq₁_of_eventual_Yn_data
         (H.coe_xinfZpSubmoduleOfSubgroup (H.YnIn n) (H.isClosed_YnIn n))
   have finiteNu (n : ℕ) (hn : e ≤ n) : Finite ((Additive ↑H.Xinf) ⧸
       (((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • Y)) := by
-    letI : Finite (↑H.Xinf ⧸ H.YnIn n) := finiteYnIn n hn
-    letI : Finite (Additive ↑H.Xinf ⧸ Subgroup.toAddSubgroup (H.YnIn n)) :=
+    let : Finite (↑H.Xinf ⧸ H.YnIn n) := finiteYnIn n hn
+    let : Finite (Additive ↑H.Xinf ⧸ Subgroup.toAddSubgroup (H.YnIn n)) :=
       Finite.of_equiv _ (Subgroup.additiveQuotientEquiv (H.YnIn n)).symm
     exact Finite.of_equiv _
       (IwasawaAlgebra.quotientEquivQuotientAddSubgroupOfCoe
         (((Polynomial.nu ℤ_[p] p n e : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) • Y)
         (Subgroup.toAddSubgroup (H.YnIn n)) (hcarrier n hn)).symm
-  letI : Finite ((Additive ↑H.Xinf) ⧸ Y) := by
+  let : Finite ((Additive ↑H.Xinf) ⧸ Y) := by
     simpa [IwasawaAlgebra.nu_self] using finiteNu e le_rfl
   refine H.exists_multiplicity_classNumber_of_card_eq hfg.2 Y e finiteNu ?_
   intro n hn

@@ -125,12 +125,12 @@ theorem charIdeal_quotient_span_singleton_pow (hq : Prime q)
     Module.charIdeal A (A ⧸ (Ideal.span {q ^ c} : Ideal A)) = Ideal.span {q} ^ c := by
   induction c with
   | zero =>
-    haveI : Subsingleton (A ⧸ (Ideal.span {q ^ 0} : Ideal A)) := by
+    have : Subsingleton (A ⧸ (Ideal.span {q ^ 0} : Ideal A)) := by
       rw [pow_zero, Ideal.span_singleton_one]
       exact Ideal.Quotient.subsingleton_iff.2 rfl
     rw [Module.charIdeal_eq_one_of_subsingleton, pow_zero]
   | succ c ih =>
-    haveI : (Ideal.span {q} : Ideal A).IsPrime := (Ideal.span_singleton_prime hq.ne_zero).2 hq
+    have : (Ideal.span {q} : Ideal A).IsPrime := (Ideal.span_singleton_prime hq.ne_zero).2 hq
     have hbase : Module.charIdeal A (A ⧸ (Ideal.span {q} : Ideal A)) = Ideal.span {q} := by
       have := Module.charIdeal_quotient_prime_eq_of_one_le_height
         (⟨Ideal.span {q}, inferInstance⟩ : PrimeSpectrum A) (le_of_eq hqh.symm)

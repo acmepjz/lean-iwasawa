@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: "v0.4"
 project:
-  name: "Formalization of Iwasawa Theory in Lean"
+  name: "A formal proof of Iwasawa's class-number growth theorem in Lean"
   description: >-
     A formal proof of Iwasawa's classical class-number growth theorem.
     For an increasing tower of finite cyclic Galois extensions K_n/K of a
@@ -128,6 +128,19 @@ automation:
         with the exact upstream Mathlib-only statement, construct the union's
         Z_p-extension structure, and recover the original layers without
         adding hypotheses or axioms.
+    - method: "agent"
+      models: "DeepSeek-V4.1-Flash"
+      framework: "pi"
+      tool_setup: >-
+        Fix compile warnings of root package 'Iwasawalib'.
+      prompting_notes: >-
+        Help me identify and classsify all the build warnings in this Lean project.
+        [...] fix the warnings category by category, when you fixed one category,
+        make sure the root package builds without errors, and then commit changes to
+        local repository to make sure they are not get lost.
+      cost:
+        wall_time: "2 hours."
+        spend_usd: "Unknown; token usage: input 20,907,471 (cached 20,633,088), output 74,218"
   notes: >-
     Model strings are literal identifiers in the recovered session records,
     not inferred product names. The session recovery covers the September completion

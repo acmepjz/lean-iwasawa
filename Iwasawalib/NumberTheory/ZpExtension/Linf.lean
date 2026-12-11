@@ -41,6 +41,7 @@ variable (H : MvZpExtension p ι K Kinf)
 noncomputable def Ln' (n : ℕ) : IntermediateField Kinf (SeparableClosure Kinf) :=
   IntermediateField.adjoin Kinf (H.Ln n : Set (SeparableClosure Kinf))
 
+omit [NumberField K] in
 theorem Ln_subset_Ln' (n : ℕ) :
     (H.Ln n : Set (SeparableClosure Kinf)) ⊆ (H.Ln' n : Set (SeparableClosure Kinf)) :=
   IntermediateField.subset_adjoin _ _
@@ -63,8 +64,10 @@ theorem monotone_Ln' : Monotone H.Ln' := fun _ _ h ↦
 /-- `L∞ = ⋃ₙ Lₙ`, as an intermediate field of the separable closure of `K∞` over `K∞`. -/
 noncomputable def Linf : IntermediateField Kinf (SeparableClosure Kinf) := ⨆ n, H.Ln' n
 
+omit [NumberField K] in
 theorem Ln'_le_Linf (n : ℕ) : H.Ln' n ≤ H.Linf := le_iSup _ n
 
+omit [NumberField K] in
 theorem Ln_subset_Linf (n : ℕ) :
     (H.Ln n : Set (SeparableClosure Kinf)) ⊆ (H.Linf : Set (SeparableClosure Kinf)) :=
   (H.Ln_subset_Ln' n).trans (H.Ln'_le_Linf n)
@@ -84,6 +87,7 @@ instance isSExtension_Linf : IsSExtension Kinf (H.Linf) {p} := by
 
 /-! ### `L∞` as an extension of `K` -/
 
+omit [NumberField K] in
 /-- Every element of `K∞` lies in some `Lₙ`. -/
 theorem exists_algebraMap_mem_Ln (x : Kinf) :
     ∃ n, algebraMap Kinf (SeparableClosure Kinf) x ∈ H.Ln n := by
@@ -96,6 +100,7 @@ theorem exists_algebraMap_mem_Ln (x : Kinf) :
   rw [IsScalarTower.algebraMap_apply (H.Kn n) Kinf (SeparableClosure Kinf) ⟨x, hx⟩] at h2
   simpa using h2
 
+omit [NumberField K] in
 /-- `L∞` is the supremum of the `Lₙ`, computed in the lattice of intermediate fields over `K`:
 the extra generators `K∞` are already there. -/
 theorem restrictScalars_Linf :
@@ -140,6 +145,7 @@ instance t2Space_GG : T2Space H.GG := by
 noncomputable def KinfIn : IntermediateField K ↥(H.Linf.restrictScalars K) :=
   (⊥ : IntermediateField Kinf ↥H.Linf).restrictScalars K
 
+omit [NumberField K] in
 theorem mem_KinfIn_iff (x : ↥(H.Linf.restrictScalars K)) :
     x ∈ H.KinfIn ↔ ∃ r : Kinf, algebraMap Kinf ↥H.Linf r = x := Iff.rfl
 
@@ -164,6 +170,7 @@ noncomputable def xinfHom : H.Xinf →* Gal(↥H.Linf/Kinf) where
   map_one' := rfl
   map_mul' _ _ := rfl
 
+omit [NumberField K] in
 theorem xinfHom_injective : Function.Injective H.xinfHom := by
   intro a b hab
   refine Subtype.ext (AlgEquiv.ext fun x ↦ ?_)
@@ -190,6 +197,7 @@ theorem toGamma_surjective : Function.Surjective H.toGamma :=
     (AlgEquiv.restrictNormalHom_surjective (F := K) (E := ↥(H.Linf.restrictScalars K))
       (K₁ := ↥H.KinfIn))
 
+omit [NumberField K] in
 theorem ker_toGamma : H.toGamma.ker = H.Xinf := by
   have h : H.toGamma.ker = (AlgEquiv.restrictNormalHom (F := K)
       (K₁ := ↥(H.Linf.restrictScalars K)) (↥H.KinfIn)).ker := by

@@ -60,10 +60,12 @@ variable {F F' Ω : Type*} [Field F] [Field F'] [Field Ω]
 
 local notation "ι" => IntermediateField.restrictRestrictAlgEquivMapHom F Ω F' Ω
 
+omit [Normal F' Ω] in
 /-- Applying the natural injection `Gal(Ω/F') → Gal(Ω/F)` does not change the action on `Ω`. -/
 theorem restrictRestrictAlgEquivMapHom_self_apply (σ : Gal(Ω/F')) (x : Ω) : (ι σ) x = σ x := by
   simpa using IntermediateField.alrebraMap_restrictRestrictAlgEquivMapHom_apply F Ω F' Ω σ x
 
+omit [Normal F' Ω] in
 /-- `σ ∈ Gal(Ω/F')` fixes `F'A` pointwise iff it fixes `A` pointwise. -/
 theorem mem_fixingSubgroup_adjoin_iff' (σ : Gal(Ω/F')) :
     σ ∈ (IntermediateField.adjoin F' (A : Set Ω)).fixingSubgroup ↔ ι σ ∈ A.fixingSubgroup := by
@@ -125,6 +127,7 @@ instance normal_adjoin [Normal F A] : Normal F' ↥(adjoin F' (A : Set Ω)) := b
     rw [← restrictRestrictAlgEquivMapHom_self_apply (F := F) σ x]; exact hx'
   exact IntermediateField.subset_adjoin F' _ hx'
 
+omit [Normal F Ω] [Normal F' Ω] in
 theorem ker_restrictRestrictAlgEquivMapHom_eq_fixingSubgroup_adjoin [Normal F A] :
     (IntermediateField.restrictRestrictAlgEquivMapHom F (↥A) F' Ω).ker =
       (IntermediateField.adjoin F' (A : Set Ω)).fixingSubgroup := by
@@ -248,6 +251,7 @@ variable {F F' Ω : Type*} [Field F] [Field F'] [Field Ω]
   [IsGalois F Ω] [IsGalois F' Ω] [Algebra.IsAlgebraic F Ω] (A : IntermediateField F Ω)
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Algebra.IsAlgebraic F Ω] in
 /-- If `A / F` is a Galois `{p}`-extension, then so is `F'A / F'`.
 
 Note that no finiteness of `A / F` is needed: `A` is the compositum of its finite Galois

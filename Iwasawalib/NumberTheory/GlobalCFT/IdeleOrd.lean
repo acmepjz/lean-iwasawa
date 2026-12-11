@@ -93,6 +93,7 @@ section Galois
 variable {K : Type*} [Field K] [NumberField K] {L : Type*} [Field L] [NumberField L]
   [Algebra K L]
 
+omit [NumberField K] in
 /-- **The Galois action on ideles moves the order along the action on places.** -/
 theorem ord_smul (σ : L ≃ₐ[K] L) (b : IdeleGroup (𝓞 L) L) (w : HeightOneSpectrum (𝓞 L)) :
     ord (σ • b) (σ • w) = ord b w := by
@@ -100,6 +101,7 @@ theorem ord_smul (σ : L ≃ₐ[K] L) (b : IdeleGroup (𝓞 L) L) (w : HeightOne
   rw [finiteAdele_smul_apply_smul, adicCompletionSmulEquiv, valued_adicCompletionCongr]
   rfl
 
+omit [NumberField K] in
 /-- The same, with the place on the source. -/
 theorem ord_smul' (σ : L ≃ₐ[K] L) (b : IdeleGroup (𝓞 L) L) (w : HeightOneSpectrum (𝓞 L)) :
     ord (σ • b) w = ord b (σ⁻¹ • w) := by

@@ -74,6 +74,7 @@ section PermLatticeUnit
 
 variable {G : Type*} [Group G] [Fintype G] {σ : G}
 
+omit [Fintype G] in
 theorem card_stabilizer_unit : Nat.card (stabilizer G (() : Unit)) = Nat.card G := by
   rw [show stabilizer G (() : Unit) = ⊤ by ext g; simp [MulAction.mem_stabilizer_iff],
     Nat.card_congr (Subgroup.topEquiv (G := G)).toEquiv]
@@ -170,6 +171,7 @@ attribute [local instance] decompositionIntegersMulSemiringAction
 
 variable [Fintype (decompositionGroup K L w)] {σ : decompositionGroup K L w}
 
+omit [IsGalois K L] [Fintype ↥(decompositionGroup K L w)] in
 theorem exists_pow_eq_of_mem_zpowers
     (hσ : ∀ d : decompositionGroup K L w, d ∈ Subgroup.zpowers σ)
     (d : decompositionGroup K L w) : ∃ k : ℕ, σ ^ k = d := by

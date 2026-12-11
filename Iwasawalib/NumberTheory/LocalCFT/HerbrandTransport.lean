@@ -73,10 +73,12 @@ theorem subHom_eq_of_group_mulEquiv (σ : G₁) :
   show σ • m - m = e σ • m - m
   rw [he σ m]
 
+omit [Fintype G₁] [Fintype G₂] in
 theorem kerSub_eq_of_group_mulEquiv (σ : G₁) :
     kerSub G₁ M σ = kerSub G₂ M (e σ) := by
   rw [kerSub, kerSub, subHom_eq_of_group_mulEquiv e he σ]
 
+omit [Fintype G₁] [Fintype G₂] in
 theorem rangeSub_eq_of_group_mulEquiv (σ : G₁) :
     rangeSub G₁ M σ = rangeSub G₂ M (e σ) := by
   rw [rangeSub, rangeSub, subHom_eq_of_group_mulEquiv e he σ]

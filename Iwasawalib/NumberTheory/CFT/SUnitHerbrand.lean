@@ -331,6 +331,7 @@ instance sHyperplaneSMulCommClass :
     SMulCommClass (L ≃ₐ[K] L) ℝ (sHyperplane L (placesOverSet K L S)) where
   smul_comm _ _ _ := Subtype.ext (funext fun _ ↦ rfl)
 
+omit [NumberField K] in
 /-- **The logarithmic embedding is `Gal(L/K)`-equivariant**, as a map into the hyperplane. -/
 theorem smul_sLogHyp (σ : L ≃ₐ[K] L) (x : Additive (SUnitGroup K L S)) :
     σ • sLogHyp L (placesOverSet K L S) x
@@ -364,6 +365,7 @@ instance isStableSubgroup_intHyper :
     obtain ⟨n, hn⟩ := hy
     exact ⟨fun p ↦ n (σ⁻¹ • p), fun p ↦ by rw [coe_smul_sHyperplane, hn]⟩
 
+omit [NumberField K] in
 /-- **Noether-Deuring comparison.**  The `S`-unit lattice and the integral lattice `ℤ[S_L]⁰`
 are two `Gal(L/K)`-stable lattices in the trace-zero hyperplane, each spanned by an `ℝ`-basis
 of it, so `CyclicTate.herbrand_intLattice_eq_of_stable` gives them the same Herbrand
@@ -393,10 +395,12 @@ def sLogEquivariant :
   map_zero' := Subtype.ext (map_zero _)
   map_add' x y := Subtype.ext (map_add _ _ _)
 
+omit [NumberField K] in
 theorem coe_sLogEquivariant (x : Additive (SUnitGroup K L S)) :
     ((sLogEquivariant L S x : NoetherDeuring.intLattice ⇑(sUnitBasis L (placesOverSet K L S)))
       : sHyperplane L (placesOverSet K L S)) = sLogHyp L (placesOverSet K L S) x := rfl
 
+omit [NumberField K] in
 theorem finite_ker_sLogEquivariant [Fintype (L ≃ₐ[K] L)] :
     Finite (sLogEquivariant L S).toAddMonoidHom.ker := by
   haveI := finite_ker_sLogHyp L (placesOverSet K L S)
@@ -414,6 +418,7 @@ theorem finite_ker_sLogEquivariant [Fintype (L ≃ₐ[K] L)] :
       (fun z : LinearMap.ker (sLogHyp L (placesOverSet K L S)).toIntLinearMap ↦
         (z : Additive (SUnitGroup K L S))) h)
 
+omit [NumberField K] in
 theorem range_sLogEquivariant : (sLogEquivariant L S).toAddMonoidHom.range = ⊤ := by
   rw [eq_top_iff]
   rintro ⟨y, hy⟩ -
@@ -421,6 +426,7 @@ theorem range_sLogEquivariant : (sLogEquivariant L S).toAddMonoidHom.range = ⊤
   obtain ⟨x, hx⟩ := (mem_sUnitLattice L (placesOverSet K L S)).1 hy
   exact ⟨Additive.ofMul x, Subtype.ext hx⟩
 
+omit [NumberField K] in
 /-- **The Herbrand quotient of the `S`-unit group equals that of the `S`-unit lattice**: the
 logarithmic embedding is surjective onto the lattice with finite (torsion) kernel. -/
 theorem herbrand_sUnitGroup_eq_lattice [Fintype (L ≃ₐ[K] L)] {σ : L ≃ₐ[K] L}

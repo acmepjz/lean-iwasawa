@@ -312,6 +312,7 @@ omit [NumberField L] [NumberField K] [Fintype (placesOverSet K L S)] in
 theorem sPerm_apply (σ : L ≃ₐ[K] L) (y : SPlace L (placesOverSet K L S) → ℝ)
     (p : SPlace L (placesOverSet K L S)) : sPerm L S σ y p = y (σ⁻¹ • p) := rfl
 
+omit [NumberField K] in
 omit [Fintype (placesOverSet K L S)] in
 /-- **The logarithmic embedding is `Gal(L/K)`-equivariant**, in vector form. -/
 theorem sPerm_sLogVec (σ : L ≃ₐ[K] L) (x : Lˣ) :
@@ -322,6 +323,7 @@ theorem sPerm_sLogVec (σ : L ≃ₐ[K] L) (x : Lˣ) :
   conv_rhs => rw [← smul_inv_smul σ p]
   exact (sLog_smul σ (σ⁻¹ • p) x).symm
 
+omit [NumberField K] in
 omit [Fintype (placesOverSet K L S)] in
 /-- **The `S`-unit span is a `Gal(L/K)`-submodule.** -/
 theorem map_sPerm_sUnitSpan (σ : L ≃ₐ[K] L) :
@@ -343,6 +345,7 @@ theorem map_sPerm_sUnitSpan (σ : L ≃ₐ[K] L) :
     rw [show ((σ⁻¹ • x : SUnitGroup K L S) : Lˣ) = σ⁻¹ • (x : Lˣ) from rfl,
       sPerm_sLogVec, smul_inv_smul]
 
+omit [NumberField K] in
 /-- **The trace-zero hyperplane is a `Gal(L/K)`-submodule**, and it is the `S`-unit span. -/
 theorem map_sPerm_sHyperplane (σ : L ≃ₐ[K] L) :
     (sHyperplane L (placesOverSet K L S)).map (sPerm L S σ).toLinearMap

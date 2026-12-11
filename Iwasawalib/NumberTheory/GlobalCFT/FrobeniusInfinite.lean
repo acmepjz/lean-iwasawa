@@ -94,6 +94,7 @@ theorem coe_globalFrobAt_inclusion (p : HeightOneSpectrum (𝓞 F))
 def finGalSubalgebra : FiniteGaloisIntermediateField F K → Subalgebra F K :=
   fun E => E.toIntermediateField.toSubalgebra
 
+omit [NumberField F] [IsAbelianGalois F K] [IsUnramifiedEverywhere F K] in
 theorem directed_finGalSubalgebra : Directed (· ≤ ·) (finGalSubalgebra F K) :=
   fun E E' => ⟨E ⊔ E',
     fun _ hx => le_sup_left (a := E.toIntermediateField) (b := E'.toIntermediateField) hx,

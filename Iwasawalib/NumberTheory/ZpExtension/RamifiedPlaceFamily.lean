@@ -79,6 +79,7 @@ theorem inertiaSubgroup_comp_Γ_eq (v : AbsoluteValue Kinf ℝ) (τ : H.Γ) :
     rw [IsMulCommutative.is_comm.comm τ σ, mul_inv_cancel_right]
   rw [h]
 
+set_option linter.unusedSectionVars false in
 omit [NumberField K] in
 /-- If the inertia subgroup in `Γ` of a place `v` of `K∞` contains `Γ^{p^e}`, then every
 `τ ∈ Γ^{p^e}` fixes `v`: the translated place `x ↦ v (τ x)` is equal to `v`, as absolute

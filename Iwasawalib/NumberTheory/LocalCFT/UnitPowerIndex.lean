@@ -114,6 +114,7 @@ theorem image_pow_unitFiltration (hp : p.Prime) (hm : 1 ≤ m) (he : 1 ≤ e)
   rw [hcomp, Set.image_comp, hd.image_pow_pow (le_refl m) a,
     hds.image_pow (k := m + a * e) (by omega), Nat.add_zero]
 
+omit [CompleteSpace F] in
 /-- **The principal units `U^(m)` have no `n`-torsion.** -/
 theorem eq_one_of_pow_eq_one_unitFiltration (hp : p.Prime) (hm : 1 ≤ m) (he : 1 ≤ e)
     (hpv : (Valued.v ((p : F)) : ℤᵐ⁰) = exp (-(e : ℤ))) (hme : e < m * (p - 1))
@@ -180,11 +181,13 @@ def unitFiltrationIncl (m : ℕ) :
   map_zero' := rfl
   map_add' _ _ := rfl
 
+omit [CompleteSpace F] in
 theorem unitFiltrationIncl_injective (m : ℕ) :
     Function.Injective (unitFiltrationIncl F m) := by
   intro x y h
   exact Additive.toMul.injective (Subtype.ext (congrArg Additive.toMul h))
 
+omit [CompleteSpace F] in
 theorem finite_quotient_range_unitFiltrationIncl
     [Finite ((integers (F := F))ˣ ⧸ unitFiltration (F := F) m)] :
     Finite (Additive (integers (F := F))ˣ ⧸ (unitFiltrationIncl F m).range) := by
@@ -205,6 +208,7 @@ theorem finite_quotient_range_unitFiltrationIncl
 
 /-! ## Anti-vacuity: the image is a proper subgroup -/
 
+omit [CompleteSpace F] in
 /-- **The `n`-th power map on `U^(m)` is not onto** as soon as `a e ≥ 1` and the residue field
 has more than one element: its image `U^(m + a e)` has index `q^{a e} > 1` in `U^(m)`.  So
 `LocalCFT.image_pow_unitFiltration` is not the vacuous statement that every unit is an `n`-th
@@ -257,6 +261,7 @@ theorem powIndex_integers_units [Finite (ResidueField (integers (F := F)))]
   rw [hker, mul_one] at hmain
   rw [← hmain, powIndex_unitFiltration hπ hp hm he hpv hme hs, mul_comm]
 
+omit [CompleteSpace F] in
 /-- **`v n = exp (-(a e))`** for `n = p^a · s` with `p ∤ s`: the factor `q^{a e}` of
 `LocalCFT.powIndex_integers_units` is exactly `|n|_F^{-1}`. -/
 theorem valued_natCast_eq_of_factorization (_hp : p.Prime) (he : 1 ≤ e)

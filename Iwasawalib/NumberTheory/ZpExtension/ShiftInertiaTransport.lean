@@ -207,6 +207,7 @@ theorem mem_inertiaSubgroup_shift_iff (n : ℕ) (σ : (H.shift n).GG)
 
 /-! ### The projection to `Γ` -/
 
+omit [NumberField K] in
 /-- For `σ ∈ Gal(L∞/K)`, `x ∈ K∞` and `y ∈ L∞` the same element as `x`: the image of `σ` in
 `Γ` applied to `x` is, as an element of the separable closure of `K∞`, the element `σ y`. -/
 private theorem Internal.algebraMap_toGamma_apply_eq (σ : H.GG) (x : Kinf)

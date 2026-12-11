@@ -41,6 +41,7 @@ variable (F M L : Type*) [Field F] [NumberField F] [Field M] [NumberField M]
   [IsAbelianGalois F M] [IsUnramifiedEverywhere F M]
 
 variable {F M L} in
+omit [NumberField F] [NumberField M] [NumberField L] [IsAbelianGalois F L] [IsUnramifiedEverywhere F L] [IsUnramifiedEverywhere F M] in
 /-- The inclusion `𝓞 M → 𝓞 L` is equivariant for the restriction `Gal(L/F) → Gal(M/F)`. -/
 theorem algebraMap_restrictNormalHom_smul (σ : Gal(L/F)) (x : 𝓞 M) :
     algebraMap (𝓞 M) (𝓞 L) (AlgEquiv.restrictNormalHom M σ • x) =
@@ -57,6 +58,7 @@ theorem algebraMap_restrictNormalHom_smul (σ : Gal(L/F)) (x : 𝓞 M) :
   show algebraMap M L ((AlgEquiv.restrictNormalHom M σ) (algebraMap (𝓞 M) M x)) = _
   exact AlgEquiv.restrictNormal_commutes σ M _
 
+omit [IsUnramifiedEverywhere F L] in
 /-- **The Frobenius is compatible with restriction along a tower.** -/
 theorem restrictNormalHom_globalFrobAt (p : HeightOneSpectrum (𝓞 F)) :
     AlgEquiv.restrictNormalHom M (globalFrobAt F L p) = globalFrobAt F M p := by

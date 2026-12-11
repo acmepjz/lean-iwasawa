@@ -222,18 +222,22 @@ def gammaEnd (γ : Γ) : Module.End ℤ_[p] Z where
   map_add' := smul_add γ
   map_smul' a z := smul_comm γ a z
 
+omit [UniformSpace Z] [IsUniformAddGroup Z] [CompactSpace Z] [T2Space Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] [TopologicalSpace Γ] [ContinuousSMul Γ Z] in
 @[simp]
 theorem gammaEnd_apply (γ : Γ) (z : Z) : gammaEnd (p := p) γ z = γ • z := rfl
 
+omit [UniformSpace Z] [IsUniformAddGroup Z] [CompactSpace Z] [T2Space Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] [TopologicalSpace Γ] [ContinuousSMul Γ Z] in
 theorem gammaEnd_pow (γ : Γ) (k : ℕ) :
     (gammaEnd (p := p) (Z := Z) γ) ^ k = gammaEnd (γ ^ k) := by
   induction k with
   | zero => ext z; simp
   | succ k ih => ext z; simp [pow_succ, Module.End.mul_apply, ih, mul_smul]
 
+omit [IsUniformAddGroup Z] [CompactSpace Z] [T2Space Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] in
 theorem continuous_gammaEnd (γ : Γ) : Continuous (gammaEnd (p := p) (Z := Z) γ) :=
   continuous_smul.comp (continuous_const.prodMk continuous_id)
 
+omit [ContinuousSMul ℤ_[p] Z] [SMulCommClass Γ ℤ_[p] Z] in
 /-- **Step 1.**  Tube lemma: for a continuous action of a group on a compact module, every
 open submodule `V` absorbs `σ • z - z` for `σ` near `1`, uniformly in `z`.  Hence if
 `γ ^ (p ^ n) → 1` then some `γ ^ (p ^ n)` is trivial modulo `V`. -/

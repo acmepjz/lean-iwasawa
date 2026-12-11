@@ -77,6 +77,7 @@ theorem exists_isOpen_isClosed_submodule_subset {U : Set Z} (hU : U ∈ 𝓝 (0 
       (H.toAddSubgroup.isOpen_moduleCore H.isOpen), ?_⟩
   exact (H.toAddSubgroup.moduleCore_le).trans hHU
 
+omit [IsUniformAddGroup Z] [CompactSpace Z] [T2Space Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] in
 /-- An infinite sum of elements of a closed submodule lies in that submodule. -/
 theorem mem_of_hasSum_mem {ι : Type*} (V : Submodule ℤ_[p] Z) (hV : IsClosed (V : Set Z))
     {f : ι → Z} {a : Z} (hf : HasSum f a) (hmem : ∀ i, f i ∈ V) : a ∈ V :=
@@ -94,6 +95,7 @@ def IsUnifTopNilpotent : Prop := ∀ U ∈ 𝓝 (0 : Z), ∃ N : ℕ, ∀ z : Z,
 
 variable {d}
 
+omit [IsUniformAddGroup Z] [CompactSpace Z] [T2Space Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] in
 /-- All sufficiently large powers of a uniformly topologically nilpotent operator have image
 inside a given neighbourhood of `0`. -/
 theorem IsUnifTopNilpotent.exists_forall_le (hd : IsUnifTopNilpotent d) {U : Set Z}
@@ -128,10 +130,12 @@ theorem hasSum_lsmul (hd : IsUnifTopNilpotent d) (f : ℤ_[p]⟦X⟧) (z : Z) :
     HasSum (fun i : ℕ ↦ (coeff i f) • ((d ^ i) z)) (lsmul d f z) :=
   (summable_lsmul hd f z).hasSum
 
+omit [IsUniformAddGroup Z] [CompactSpace Z] [T2Space Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] in
 @[simp]
 theorem lsmul_zero_right (f : ℤ_[p]⟦X⟧) : lsmul d f (0 : Z) = 0 := by
   simp [lsmul]
 
+omit [IsUniformAddGroup Z] [CompactSpace Z] [T2Space Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] in
 @[simp]
 theorem lsmul_zero_left (z : Z) : lsmul d (0 : ℤ_[p]⟦X⟧) z = 0 := by
   simp [lsmul]
@@ -158,6 +162,7 @@ theorem lsmul_smul_right (hd : IsUnifTopNilpotent d) (f : ℤ_[p]⟦X⟧) (a : �
     rw [map_smul, smul_comm]
   exact h.tsum_eq
 
+omit [IsUniformAddGroup Z] [CompactSpace Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] in
 theorem lsmul_monomial (_hd : IsUnifTopNilpotent d) (n : ℕ) (a : ℤ_[p]) (z : Z) :
     lsmul d ((Polynomial.monomial n a : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧) z = a • ((d ^ n) z) := by
   have hfun : (fun i : ℕ ↦ (coeff i ((Polynomial.monomial n a : Polynomial ℤ_[p]) : ℤ_[p]⟦X⟧))
@@ -171,12 +176,14 @@ theorem lsmul_monomial (_hd : IsUnifTopNilpotent d) (n : ℕ) (a : ℤ_[p]) (z :
   rw [hfun]
   exact (hasSum_ite_eq n (a • ((d ^ n) z))).tsum_eq
 
+omit [IsUniformAddGroup Z] [CompactSpace Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] in
 @[simp]
 theorem lsmul_one (hd : IsUnifTopNilpotent d) (z : Z) : lsmul d (1 : ℤ_[p]⟦X⟧) z = z := by
   have h := lsmul_monomial hd 0 (1 : ℤ_[p]) z
   rw [Polynomial.monomial_zero_left, Polynomial.C_1, Polynomial.coe_one] at h
   simpa using h
 
+omit [IsUniformAddGroup Z] [CompactSpace Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] in
 @[simp]
 theorem lsmul_C (hd : IsUnifTopNilpotent d) (a : ℤ_[p]) (z : Z) :
     lsmul d (PowerSeries.C a : ℤ_[p]⟦X⟧) z = a • z := by
@@ -184,6 +191,7 @@ theorem lsmul_C (hd : IsUnifTopNilpotent d) (a : ℤ_[p]) (z : Z) :
   rw [Polynomial.monomial_zero_left, Polynomial.coe_C] at h
   simpa using h
 
+omit [IsUniformAddGroup Z] [CompactSpace Z] [TotallyDisconnectedSpace Z] [ContinuousSMul ℤ_[p] Z] in
 @[simp]
 theorem lsmul_X (hd : IsUnifTopNilpotent d) (z : Z) : lsmul d (X : ℤ_[p]⟦X⟧) z = d z := by
   have h := lsmul_monomial hd 1 (1 : ℤ_[p]) z
@@ -354,6 +362,7 @@ theorem lambdaModule_smul (hd : IsUnifTopNilpotent d) (hdc : Continuous d)
 
 /-! ### Joint continuity of the action -/
 
+omit [IsUniformAddGroup Z] [T2Space Z] [TotallyDisconnectedSpace Z] in
 /-- On a compact `ℤ_p`-module, high powers of `p` move everything into a given open
 submodule.  (Tube lemma.) -/
 theorem exists_pow_smul_mem (V : Submodule ℤ_[p] Z) (hV : IsOpen (V : Set Z)) :

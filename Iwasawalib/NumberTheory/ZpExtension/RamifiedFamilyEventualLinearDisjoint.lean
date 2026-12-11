@@ -59,6 +59,7 @@ theorem exists_eventually_totallyRamified_and_linearDisjoint
   have hn₁ : e₁ ≤ n := le_trans (le_max_right _ _) hn
   exact ⟨he₁ n hn₁, hld n hn₀⟩
 
+omit [NumberField K] in
 /-- The same composition using the finiteness-of-the-ramified-set interface.
 
 **Warning**: `hfin` ranges over raw absolute values of `K∞`, and holds only when no place of

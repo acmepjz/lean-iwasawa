@@ -34,6 +34,7 @@ theorem inertiaSubgroup_normalization [CharZero L] (v : AbsoluteValue L ℝ) :
     v.normalization.inertiaSubgroup F = v.inertiaSubgroup F := by
   exact inertiaSubgroup_eq_of_equiv v.isEquiv_normalization.symm
 
+omit [Algebra F L] in
 /-- Equivalence remains sufficient after restriction along an injective field homomorphism. -/
 theorem inertiaSubgroup_comp_eq_of_equiv
     [Field E] [Algebra F E] {f : E →+* L} (hf : Function.Injective f)

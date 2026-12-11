@@ -118,6 +118,7 @@ theorem mulNorm_eq_pow_card {u : (integers (F := F))ˣ} (hfix : σ • u = u) :
 
 include hG
 
+omit hG in
 /-- **`Ĥ⁰` of the graded piece vanishes in the tame case.**  A `σ`-invariant `u ∈ U n` differs
 from the norm of `u ^ a` by `u ^ (b p)`, which lies in `U (n+1)`. -/
 theorem exists_mulNorm_mem_succ_tame {p n : ℕ} (hn : 1 ≤ n)
@@ -359,7 +360,7 @@ theorem exists_mulNorm_eq_of_smul_eq_tame {u : (integers (F := F))ˣ}
     have hfx' : σ • (x : (integers (F := F))ˣ) = (x : (integers (F := F))ˣ) :=
       congrArg (fun t : unitFiltration (F := F) 1 ↦ (t : (integers (F := F))ˣ)) hfx
     obtain ⟨z, hz1, hz2⟩ := exists_mulNorm_mem_succ_tame (G := G)
-      IsIsometricSMul.valued_smul hgen (Nat.le_add_left 1 m) hp hab hx' hfx'
+      hgen (Nat.le_add_left 1 m) hp hab hx' hfx'
     refine ⟨⟨z, unitFiltration_mem_of_le (by omega) hz1⟩, hz1, ?_⟩
     show ((x : (integers (F := F))ˣ)) / ((mulNorm (G := G)
       (⟨z, unitFiltration_mem_of_le (by omega) hz1⟩ : unitFiltration (F := F) 1)

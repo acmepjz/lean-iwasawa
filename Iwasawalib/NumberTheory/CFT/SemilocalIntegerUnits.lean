@@ -159,6 +159,7 @@ def localProductIntegerUnitsEquivPiUnits (v : HeightOneSpectrum (𝓞 K)) :
 
 variable {K L}
 
+omit [NumberField K] in
 theorem coe_localProductIntegerUnitsEquivPiUnits (v : HeightOneSpectrum (𝓞 K))
     (x : localProductIntegerUnits K L v) (w : placesOver K L v) :
     ((localProductIntegerUnitsEquivPiUnits K L v x : ∀ w : placesOver K L v,
@@ -195,13 +196,16 @@ attribute [local instance] localIntegerPiAction localIntegerStabilizerAction
 
 variable {K L}
 
+omit [NumberField K] in
 theorem localIntegerFamily_isPiAction (v : HeightOneSpectrum (𝓞 K)) :
     (localIntegerFamily K L v).IsPiAction := fun _ _ _ ↦ rfl
 
+omit [NumberField K] in
 theorem localIntegerFamily_isStabilizerAction {v : HeightOneSpectrum (𝓞 K)}
     (w₀ : placesOver K L v) :
     (localIntegerFamily K L v).IsStabilizerAction (w₀ := w₀) := fun _ _ ↦ rfl
 
+omit [NumberField K] in
 /-- **The identification of the two descriptions of `∏_{w ∣ v} O_w^×` is `Gal(L/K)`-equivariant.**
 -/
 theorem localProductIntegerUnitsEquivPiUnits_smul (v : HeightOneSpectrum (𝓞 K))

@@ -116,6 +116,7 @@ noncomputable def ggShiftRestrictHom (n : ℕ) : (H.shift n).GG →* H.GG := by
 
 namespace Internal
 
+omit [NumberField K] in
 /-- For `σ ∈ Gal(L∞/K)` and `x ∈ K∞`, the image of `σ` in `Γ` applied to `x` is, as an element
 of the separable closure of `K∞`, the value of `σ` at `x` viewed in `L∞`. -/
 theorem toGamma_action_in_Linf (σ : H.GG) (x : Kinf) :
@@ -143,6 +144,7 @@ theorem toGamma_action_in_Linf (σ : H.GG) (x : Kinf) :
   rw [bridge, bridge]
   simp [IntermediateField.restrictScalarsAutEquiv, AlgEquiv.autCongr_apply]
 
+omit [NumberField K] in
 private theorem mem_GGOverKn_iff_fixes_Kn (n : ℕ) (σ : H.GG) :
     σ ∈ H.GGOverKn n ↔
       ∀ x : H.Kn n,

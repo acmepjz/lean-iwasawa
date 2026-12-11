@@ -298,6 +298,7 @@ def sIdeleProdEquiv :
 
 variable {K L S}
 
+omit [NumberField K] in
 /-- The splitting of the `S`-ideles into archimedean and finite parts is
 `Gal(L/K)`-equivariant. -/
 theorem sIdeleProdEquiv_smul (σ : L ≃ₐ[K] L)

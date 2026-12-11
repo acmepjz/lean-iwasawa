@@ -72,12 +72,14 @@ namespace CyclicTate
 variable {G M : Type*} [Group G] [Fintype G] [AddCommGroup M] [DistribMulAction G M]
   (σ : G) [Finite (TateH0 G M σ)] [Finite (TateH1 G M σ)]
 
+omit [Finite (TateH0 G M σ)] in
 /-- **`#Ĥ⁰ = n · #Ĥ¹` when the Herbrand quotient is the natural number `n`.** -/
 theorem card_tateH0_eq_mul_of_herbrand_eq_natCast {n : ℕ} (h : herbrand G M σ = (n : ℚ)) :
     Nat.card (TateH0 G M σ) = n * Nat.card (TateH1 G M σ) := by
   rw [herbrand_def, div_eq_iff (by exact_mod_cast (card_tateH1_pos (M := M) σ).ne')] at h
   exact_mod_cast h
 
+omit [Finite (TateH0 G M σ)] in
 /-- **`Ĥ¹` has order `1` exactly when `#Ĥ⁰` attains the Herbrand quotient.** -/
 theorem card_tateH1_eq_one_iff_of_herbrand_eq_natCast {n : ℕ} (hn : n ≠ 0)
     (h : herbrand G M σ = (n : ℚ)) :
@@ -91,6 +93,7 @@ theorem card_tateH1_eq_one_iff_of_herbrand_eq_natCast {n : ℕ} (hn : n ≠ 0)
     have h2 : n * 1 = n * Nat.card (TateH1 G M σ) := by rw [mul_one]; exact hmul
     exact (Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hn) h2).symm
 
+omit [Finite (TateH0 G M σ)] in
 /-- **`Ĥ¹` has order `1` exactly when `#Ĥ⁰` is at most the Herbrand quotient.**  The reverse
 inequality `#Ĥ⁰ ≥ n` always holds. -/
 theorem card_tateH1_eq_one_iff_card_tateH0_le {n : ℕ} (hn : n ≠ 0)
@@ -102,6 +105,7 @@ theorem card_tateH1_eq_one_iff_card_tateH0_le {n : ℕ} (hn : n ≠ 0)
   rw [hmul]
   exact Nat.le_mul_of_pos_right n (Nat.card_pos (α := TateH1 G M σ))
 
+omit [Finite (TateH0 G M σ)] in
 /-- **The vanishing of `Ĥ¹`, as an equivalence with the upper bound on `#Ĥ⁰`.** -/
 theorem subsingleton_tateH1_iff_of_herbrand_eq_natCast {n : ℕ} (hn : n ≠ 0)
     (h : herbrand G M σ = (n : ℚ)) :
@@ -109,6 +113,7 @@ theorem subsingleton_tateH1_iff_of_herbrand_eq_natCast {n : ℕ} (hn : n ≠ 0)
   rw [← card_tateH1_eq_one_iff_card_tateH0_le σ hn h, Nat.card_eq_one_iff_unique]
   exact ⟨fun hs ↦ ⟨hs, ⟨0⟩⟩, fun hs ↦ hs.1⟩
 
+omit [Finite (TateH0 G M σ)] in
 /-- **The Herbrand quotient divides `#Ĥ⁰`.** -/
 theorem dvd_card_tateH0_of_herbrand_eq_natCast {n : ℕ} (h : herbrand G M σ = (n : ℚ)) :
     n ∣ Nat.card (TateH0 G M σ) :=
@@ -152,6 +157,7 @@ variable
 
 include hgen hsup w₁ w₂ τ₂ hτ₂ hram
 
+omit [Finite (TateH0 Gal(L/K) (Additive (IdeleClassGroup (𝓞 L) L)) σ)] in
 /-- **`#Ĥ⁰(Gal(L/K), C_L) = [L : K] · #Ĥ¹(Gal(L/K), C_L)`** for a cyclic extension unramified
 at every place.  This is `NumberField.herbrand_ideleClassGroup_eq_card_of_unramified` read as a
 statement about orders. -/
@@ -162,6 +168,7 @@ theorem card_tateH0_ideleClassGroup_eq_mul :
   CyclicTate.card_tateH0_eq_mul_of_herbrand_eq_natCast σ
     (herbrand_ideleClassGroup_eq_card_of_unramified hgen hsup w₁ w₂ τ₂ hτ₂ hram)
 
+omit [Finite (TateH0 Gal(L/K) (Additive (IdeleClassGroup (𝓞 L) L)) σ)] in
 /-- **The second fundamental inequality `#Ĥ⁰(Gal(L/K), C_L) ≥ [L : K]`**, for a cyclic
 extension unramified at every place, with no further hypothesis: it is the divisibility
 `[L : K] ∣ #Ĥ⁰(C_L)` together with `#Ĥ¹ ≥ 1`. -/
@@ -172,12 +179,14 @@ theorem card_tateH0_ideleClassGroup_ge_of_unramified :
   exact Nat.le_mul_of_pos_right _ (Nat.card_pos (α := CyclicTate.TateH1 (L ≃ₐ[K] L)
     (Additive (IdeleClassGroup (𝓞 L) L)) σ))
 
+omit [Finite (TateH0 Gal(L/K) (Additive (IdeleClassGroup (𝓞 L) L)) σ)] in
 /-- **`[L : K]` divides `#Ĥ⁰(Gal(L/K), C_L)`.** -/
 theorem card_dvd_card_tateH0_ideleClassGroup :
     Nat.card (L ≃ₐ[K] L)
       ∣ Nat.card (CyclicTate.TateH0 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ) :=
   ⟨_, card_tateH0_ideleClassGroup_eq_mul hgen hsup w₁ w₂ τ₂ hτ₂ hram⟩
 
+omit [Finite (TateH0 Gal(L/K) (Additive (IdeleClassGroup (𝓞 L) L)) σ)] in
 /-- **The first fundamental inequality is equivalent to the norm-index upper bound.**
 
 `Ĥ¹(Gal(L/K), C_L) = 0` holds exactly when `#Ĥ⁰(Gal(L/K), C_L) ≤ [L : K]`.  Since the reverse
@@ -194,6 +203,7 @@ theorem subsingleton_tateH1_ideleClassGroup_iff :
     (Nat.card_pos (α := L ≃ₐ[K] L)).ne'
     (herbrand_ideleClassGroup_eq_card_of_unramified hgen hsup w₁ w₂ τ₂ hτ₂ hram)
 
+omit [Finite (TateH0 Gal(L/K) (Additive (IdeleClassGroup (𝓞 L) L)) σ)] in
 /-- **The first fundamental inequality is equivalent to `#Ĥ⁰(C_L) = [L : K]`.** -/
 theorem subsingleton_tateH1_ideleClassGroup_iff_card_eq :
     Subsingleton (CyclicTate.TateH1 (L ≃ₐ[K] L) (Additive (IdeleClassGroup (𝓞 L) L)) σ)

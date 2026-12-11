@@ -50,6 +50,7 @@ noncomputable def Yn (n : ℕ) : Subgroup Gal(↥H.Linf/Kinf) :=
 instance normal_Yn (n : ℕ) : (H.Yn n).Normal :=
   IsGalois.fixingSubgroup_normal_of_isGalois (E := H.Ln'In n)
 
+omit [NumberField K] in
 theorem mem_Yn_iff (n : ℕ) (σ : Gal(↥H.Linf/Kinf)) :
     σ ∈ H.Yn n ↔ ∀ x ∈ H.Ln'In n, σ x = x :=
   IntermediateField.mem_fixingSubgroup_iff _ _
@@ -93,6 +94,7 @@ theorem iInf_Yn : ⨅ n, H.Yn n = ⊥ := by
 noncomputable def YnIn (n : ℕ) : Subgroup ↥H.Xinf :=
   (H.Yn n).comap (H.xinfMulEquiv : ↥H.Xinf →* Gal(↥H.Linf/Kinf))
 
+omit [NumberField K] in
 theorem mem_YnIn_iff (n : ℕ) (σ : ↥H.Xinf) :
     σ ∈ H.YnIn n ↔ H.xinfHom σ ∈ H.Yn n := Iff.rfl
 

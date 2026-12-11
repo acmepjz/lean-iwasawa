@@ -57,6 +57,7 @@ namespace IsDedekindDomain.HeightOneSpectrum
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Algebra R K]
   [IsFractionRing R K] [Finite (ClassGroup R)]
 
+omit [Finite (ClassGroup R)] in
 /-- **Triviality of the `S`-class group, in divisorial form.**
 
 If `S` contains the support `classRepSupport` of the chosen ideal class representatives, then
@@ -70,6 +71,7 @@ theorem exists_ord_eq_of_notMem_of_classRepSupport_subset
   obtain ⟨x, hx⟩ := exists_ord_eq_of_notMem_classRepSupport K d hd
   exact ⟨x, fun w hw ↦ hx w fun h ↦ hw (hS h)⟩
 
+omit [Finite (ClassGroup R)] in
 /-- **Triviality of the `S`-class group, in ideal-theoretic form.**
 
 If `S ⊇ classRepSupport`, then every fractional ideal `I` agrees outside `S` with a principal

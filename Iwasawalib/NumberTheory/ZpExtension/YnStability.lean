@@ -22,6 +22,7 @@ variable {H : MvZpExtension p ι K Kinf}
 noncomputable def LnInK (n : ℕ) : IntermediateField K (H.Linf.restrictScalars K) :=
   (H.Ln'In n).restrictScalars K
 
+omit [NumberField K] in
 private theorem restrictScalars_Ln'_eq_sup (n : ℕ) :
     (H.Ln' n).restrictScalars K =
       ((IsScalarTower.toAlgHom K Kinf (SeparableClosure Kinf)).fieldRange ⊔
@@ -62,6 +63,7 @@ instance isGalois_K_LnInK (n : ℕ) : IsGalois K (H.LnInK n) := by
   unfold LnInK
   exact ((IntermediateField.restrictAlgEquiv (H.Ln'_le_Linf n)).restrictScalars K).transfer_galois.1 hG
 
+omit [NumberField K] in
 /-- S2: the fixing subgroup of `LnInK n`, restricted to `Xinf`, is exactly `YnIn n`. -/
 theorem fixingSubgroup_LnInK_subgroupOf_Xinf_eq_YnIn (n : ℕ) :
     (H.LnInK n).fixingSubgroup.subgroupOf H.Xinf = H.YnIn n := by

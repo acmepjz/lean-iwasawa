@@ -50,6 +50,7 @@ theorem Xinf_eq_range :
       ↥(H.Linf.restrictScalars K) ↥H.KinfIn ↥(H.Linf.restrictScalars K)).range :=
   (IntermediateField.range_restrictRestrictAlgEquivMapHom_eq_fixingSubgroup' K H.KinfIn).symm
 
+omit [NumberField K] in
 /-- `X∞` is the kernel of `G → Γ`. -/
 theorem Xinf_eq_ker :
     H.Xinf = (AlgEquiv.restrictNormalHom (F := K)
@@ -95,6 +96,7 @@ theorem exists_mem_Xinf_mul_mem_inertiaSubgroup
 
 /-! ### All inertia subgroups of `G` lie in `Gal(L∞/L₀)` -/
 
+omit [NumberField K] in
 /-- Every place of `K = K₀` is unramified in `K₀ / K`: `K₀ = ⊥`. -/
 theorem isUnramifiedEverywhere_K_Kn_zero : NumberField.IsUnramifiedEverywhere K ↥(H.Kn 0) := by
   have hsub : Subsingleton Gal(↥(H.Kn 0)/K) := by
@@ -110,6 +112,7 @@ theorem isUnramifiedEverywhere_K_Ln_zero : NumberField.IsUnramifiedEverywhere K 
   haveI := H.isUnramifiedEverywhere_K_Kn_zero
   NumberField.IsUnramifiedEverywhere.trans K ↥(H.Kn 0) ↥(H.Ln 0)
 
+omit [NumberField K] in
 theorem Ln_zero_le_Linf :
     (H.Ln 0).restrictScalars K ≤ H.Linf.restrictScalars K := fun _ hx ↦ H.Ln_subset_Linf 0 hx
 
@@ -140,6 +143,7 @@ theorem inertiaSubgroup_le_fixingSubgroup_L0In
     w.inertiaSubgroup K ≤ H.L0In.fixingSubgroup :=
   AbsoluteValue.inertiaSubgroup_le_fixingSubgroup K H.L0In w
 
+omit [NumberField K] in
 /-- `K₀ = ⊥` also as an intermediate field of a `K₀`-extension. -/
 theorem restrictScalars_bot_Kn_zero {M : Type*} [Field M] [Algebra K M] [Algebra ↥(H.Kn 0) M]
     [IsScalarTower K ↥(H.Kn 0) M] :
@@ -154,6 +158,7 @@ theorem restrictScalars_bot_Kn_zero {M : Type*} [Field M] [Algebra K M] [Algebra
   · rintro ⟨s, rfl⟩
     exact ⟨algebraMap K ↥(H.Kn 0) s, by rw [← IsScalarTower.algebraMap_apply]⟩
 
+omit [NumberField K] in
 /-- `Gal(M/K₀) → Gal(M/K)` is bijective, because `K₀ = K`. -/
 theorem bijective_restrictRestrict_Kn_zero {M : Type*} [Field M] [Algebra K M]
     [Algebra ↥(H.Kn 0) M] [IsScalarTower K ↥(H.Kn 0) M] [Normal K M] :
@@ -208,6 +213,7 @@ noncomputable def placeBelow (w : AbsoluteValue ↥(H.Linf.restrictScalars K) �
   (w.comp (algebraMap ↥H.KinfIn ↥(H.Linf.restrictScalars K)).injective).comp
     (f := (H.kinfInEquiv.symm : Kinf →+* ↥H.KinfIn)) H.kinfInEquiv.symm.injective
 
+omit [NumberField K] in
 theorem comp_placeBelow (w : AbsoluteValue ↥(H.Linf.restrictScalars K) ℝ) :
     w.comp (algebraMap ↥H.KinfIn ↥(H.Linf.restrictScalars K)).injective =
       (H.placeBelow w).comp (f := (H.kinfInEquiv : ↥H.KinfIn →+* Kinf))

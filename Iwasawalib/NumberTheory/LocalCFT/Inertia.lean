@@ -70,6 +70,7 @@ attribute [local instance] IsLocalRing.residueMulSemiringAction
     MulSemiringAction (decompositionGroup K L w) (w.adicCompletionIntegers L) :=
   decompositionIntegersMulSemiringAction w
 
+omit [NumberField K] [IsGalois K L] in
 /-- The identification `𝓞_L ⧸ w ≃+* 𝒪_w / 𝔪_w` intertwines the two actions of the
 decomposition group. -/
 theorem quotientEquivResidueField_smul (d : decompositionGroup K L w) (a : 𝓞 L) :

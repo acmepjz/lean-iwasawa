@@ -139,9 +139,11 @@ attribute [local instance] localFieldStabilizerAction localCFTIntegersStabilizer
 
 variable {K L}
 
+omit [NumberField K] in
 theorem localFieldFamily_isPiAction (v : HeightOneSpectrum (𝓞 K)) :
     (localFieldFamily K L v).IsPiAction := fun _ _ _ ↦ rfl
 
+omit [NumberField K] in
 theorem localFieldFamily_isStabilizerAction {v : HeightOneSpectrum (𝓞 K)}
     (w₀ : placesOver K L v) :
     (localFieldFamily K L v).IsStabilizerAction (w₀ := w₀) := fun _ _ ↦ rfl

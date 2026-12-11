@@ -252,6 +252,7 @@ theorem herbrand_ideleClassGroup_eq_card_of_unramified
   exact herbrand_ideleClassGroup_of_herbrand_sIdele S hgen hsup w₁
     (fun v : S ↦ placesOverToFibre (w₂ (v : HeightOneSpectrum (𝓞 K)))) hidele
 
+omit [IsGalois K L] [Fintype ↑S] in
 /-- `Ĥ⁰(Gal(L/K), C_L)` is finite as soon as `Ĥ⁰(Gal(L/K), 𝕀_{L,S})` is, by the same argument
 as `NumberField.finite_tateH1_ideleClassGroup`. -/
 theorem finite_tateH0_ideleClassGroup

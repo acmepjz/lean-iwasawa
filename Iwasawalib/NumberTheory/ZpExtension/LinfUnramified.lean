@@ -59,6 +59,7 @@ theorem inertiaSubgroup_Linf_eq_bot (w : AbsoluteValue ↥H.Linf ℝ) :
 
 /-! ### The same, inside `L∞ / K` -/
 
+omit [NumberField K] in
 /-- The bridge `K∞ ≅ K∞In` is compatible with the bridge `L∞ ≅ L∞` across `restrictScalars`. -/
 theorem algebraMap_comp_kinfInEquiv :
     (algebraMap Kinf ↥H.Linf).comp (H.kinfInEquiv : ↥H.KinfIn →+* Kinf) =

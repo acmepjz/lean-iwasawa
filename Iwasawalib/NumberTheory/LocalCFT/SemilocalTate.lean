@@ -50,6 +50,7 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 
 variable (v : HeightOneSpectrum (𝓞 K))
 
+omit [IsGalois K L] in
 /-- The coercion of the norm of a semilocal integral unit. -/
 theorem coe_mulNorm_localProductIntegerUnits (x : localProductIntegerUnits K L v) :
     ((mulNorm (G := L ≃ₐ[K] L) x : localProductIntegerUnits K L v)
@@ -99,19 +100,23 @@ unique `Gal(L/K)`-invariant element whose component at `w₀` is the `D_{w₀}`-
 def pointFun (hw₀ : w₀ ∈ placesOver K L v) (z : w₀.adicCompletion L) : LocalProduct K L v :=
   Pi.mulSingle (⟨w₀, hw₀⟩ : placesOver K L v) z
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 theorem pointFun_same (hw₀ : w₀ ∈ placesOver K L v) (z : w₀.adicCompletion L) :
     pointFun hw₀ z ⟨w₀, hw₀⟩ = z := by
   classical exact Pi.mulSingle_eq_same _ _
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 theorem pointFun_ne (hw₀ : w₀ ∈ placesOver K L v) (z : w₀.adicCompletion L)
     {w : placesOver K L v} (hw : w ≠ ⟨w₀, hw₀⟩) : pointFun hw₀ z w = 1 := by
   classical exact Pi.mulSingle_eq_of_ne hw _
 
+omit [NumberField K] [NumberField L] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 theorem invSmulPlace_eq_base {w : placesOver K L v} {g : L ≃ₐ[K] L}
     (hw₀ : w₀ ∈ placesOver K L v) (hg : g • w₀ = (w : HeightOneSpectrum (𝓞 L))) :
     invSmulPlace g w = (⟨w₀, hw₀⟩ : placesOver K L v) :=
   Subtype.ext (by rw [invSmulPlace_coe, ← hg, inv_smul_smul])
 
+omit [NumberField K] [NumberField L] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 theorem invSmulPlace_ne_base {w : placesOver K L v} {g : L ≃ₐ[K] L}
     (hw₀ : w₀ ∈ placesOver K L v) (hg : ¬ g • w₀ = (w : HeightOneSpectrum (𝓞 L))) :
     invSmulPlace g w ≠ (⟨w₀, hw₀⟩ : placesOver K L v) := by
@@ -121,6 +126,7 @@ theorem invSmulPlace_ne_base {w : placesOver K L v} {g : L ≃ₐ[K] L}
   rw [invSmulPlace_coe] at hc
   rw [← hc, smul_inv_smul]
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 /-- Off the fibre of `w₀` the translate of `pointFun` has trivial component. -/
 theorem smul_pointFun_apply_eq_one (hw₀ : w₀ ∈ placesOver K L v) (z : w₀.adicCompletion L)
     {w : placesOver K L v} {g : L ≃ₐ[K] L} (hg : ¬ g • w₀ = (w : HeightOneSpectrum (𝓞 L))) :
@@ -128,6 +134,7 @@ theorem smul_pointFun_apply_eq_one (hw₀ : w₀ ∈ placesOver K L v) (z : w₀
   rw [localProduct_smul_apply, pointFun_ne hw₀ z (invSmulPlace_ne_base hw₀ hg), map_one]
 
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 /-- **At the base place the decomposition group acts by the local action.** -/
 theorem localProduct_smul_apply_base (hw₀ : w₀ ∈ placesOver K L v)
     (d : decompositionGroup K L w₀) (y : LocalProduct K L v) :
@@ -138,6 +145,7 @@ theorem localProduct_smul_apply_base (hw₀ : w₀ ∈ placesOver K L v)
     (((d : L ≃ₐ[K] L) : L ≃+* L)) _ (valuation_of_mem_decompositionGroup d) y).trans ?_
   rw [decomposition_smul_def, decompositionRingAut_apply]
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 /-- **The component at `w` of `g₀ • y`, for `g₀` carrying `w₀` to `w`.** -/
 theorem localProduct_smul_apply_of_smul_eq (hw₀ : w₀ ∈ placesOver K L v)
     (y : LocalProduct K L v) (w : placesOver K L v) {g₀ : L ≃ₐ[K] L}
@@ -149,12 +157,14 @@ theorem localProduct_smul_apply_of_smul_eq (hw₀ : w₀ ∈ placesOver K L v)
   exact adicCompletionCongr_index_congr' Subtype.val (invSmulPlace_eq_base hw₀ hg₀)
     (w : HeightOneSpectrum (𝓞 L)) (((g₀ : L ≃ₐ[K] L) : L ≃+* L)) _ hval y
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 /-- At the base place, the `D_{w₀}`-translate of `pointFun` is the local translate. -/
 theorem smul_pointFun_apply_base (hw₀ : w₀ ∈ placesOver K L v) (z : w₀.adicCompletion L)
     (d : decompositionGroup K L w₀) :
     ((d : L ≃ₐ[K] L) • pointFun hw₀ z) (⟨w₀, hw₀⟩ : placesOver K L v) = d • z := by
   rw [localProduct_smul_apply_base hw₀ d (pointFun hw₀ z), pointFun_same]
 
+omit [IsGalois K L] in
 /-- **The component at `w` of the `Gal(L/K)`-norm of `pointFun hw₀ z`** is the `D_{w₀}`-norm of
 `z`, transported to `w` by any `g₀` carrying `w₀` to `w`.  Only the `#D_{w₀}` automorphisms
 carrying `w₀` to `w` contribute to the product, and they are the coset `g₀ D_{w₀}`. -/
@@ -198,10 +208,12 @@ theorem prod_smul_pointFun_apply (hw₀ : w₀ ∈ placesOver K L v) (z : w₀.a
 
 /-! ### The integral unit supported at one place -/
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 theorem pointFun_mul (hw₀ : w₀ ∈ placesOver K L v) (a b : w₀.adicCompletion L) :
     pointFun hw₀ (a * b) = pointFun hw₀ a * pointFun hw₀ b := by
   classical exact Pi.mulSingle_mul _ _ _
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 theorem pointFun_one (hw₀ : w₀ ∈ placesOver K L v) :
     pointFun hw₀ (1 : w₀.adicCompletion L) = 1 := by
   classical exact Pi.mulSingle_one _
@@ -216,10 +228,12 @@ def pointUnit (hw₀ : w₀ ∈ placesOver K L v) (z : (w₀.adicCompletion L)ˣ
   inv_val := by
     rw [← pointFun_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, pointFun_one]
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 @[simp] theorem coe_pointUnit (hw₀ : w₀ ∈ placesOver K L v) (z : (w₀.adicCompletion L)ˣ) :
     ((pointUnit hw₀ z : (LocalProduct K L v)ˣ) : LocalProduct K L v)
       = pointFun hw₀ (z : w₀.adicCompletion L) := rfl
 
+omit [NumberField K] [IsGalois K L] [Fintype ↥(decompositionGroup K L w₀)] in
 /-- `pointUnit` of a unit of valuation one is a semilocal *integral* unit. -/
 theorem pointUnit_mem_localProductIntegerUnits (hw₀ : w₀ ∈ placesOver K L v)
     (z : (w₀.adicCompletion L)ˣ) (hz : (Valued.v (z : w₀.adicCompletion L) : ℤᵐ⁰) = 1) :
@@ -231,6 +245,7 @@ theorem pointUnit_mem_localProductIntegerUnits (hw₀ : w₀ ∈ placesOver K L 
   · subst h; rw [pointFun_same]; exact hz
   · rw [pointFun_ne hw₀ _ h, map_one]
 
+omit [IsGalois K L] in
 /-- The coordinatewise form of the `Gal(L/K)`-norm of a semilocal unit. -/
 theorem coe_mulNorm_apply (y : (LocalProduct K L v)ˣ) (w : placesOver K L v) :
     ((mulNorm (G := L ≃ₐ[K] L) y : (LocalProduct K L v)ˣ) : LocalProduct K L v) w

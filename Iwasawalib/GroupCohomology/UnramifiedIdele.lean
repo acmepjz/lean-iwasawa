@@ -67,10 +67,12 @@ def diagLocalProduct (v : HeightOneSpectrum (𝓞 K)) : K →+* LocalProduct K L
   RingHom.pi fun w ↦
     (algebraMap L ((w : HeightOneSpectrum (𝓞 L)).adicCompletion L)).comp (algebraMap K L)
 
+omit [NumberField K] in
 theorem diagLocalProduct_apply {v : HeightOneSpectrum (𝓞 K)} (k : K) (w : placesOver K L v) :
     diagLocalProduct K L v k w
       = algebraMap L ((w : HeightOneSpectrum (𝓞 L)).adicCompletion L) (algebraMap K L k) := rfl
 
+omit [NumberField K] in
 /-- **The diagonal image of `K` is `Gal(L/K)`-invariant.** -/
 theorem smul_diagLocalProduct {v : HeightOneSpectrum (𝓞 K)} (σ : L ≃ₐ[K] L) (k : K) :
     σ • diagLocalProduct K L v k = diagLocalProduct K L v k := by
@@ -82,12 +84,14 @@ theorem smul_diagLocalProduct {v : HeightOneSpectrum (𝓞 K)} (σ : L ≃ₐ[K]
   rw [adicCompletionCongr_coe,
     show ((σ : L ≃ₐ[K] L) : L ≃+* L) (algebraMap K L k) = algebraMap K L k from σ.commutes k]
 
+omit [NumberField K] in
 /-- The valuation of the diagonal image of `k : K` at a place `w ∣ v` is `v(k)^{e(w|v)}`. -/
 theorem valued_diagLocalProduct {v : HeightOneSpectrum (𝓞 K)} (k : K) (w : placesOver K L v) :
     (Valued.v (diagLocalProduct K L v k w) : ℤᵐ⁰)
       = (w : HeightOneSpectrum (𝓞 L)).valuation L (algebraMap K L k) :=
   valuedAdicCompletion_eq_valuation' (v := (w : HeightOneSpectrum (𝓞 L))) _
 
+omit [NumberField K] in
 /-- The valuation of the `w`-component of `σ • x` is the valuation of the `σ⁻¹ • w`-component
 of `x`. -/
 theorem valued_localProduct_smul {v : HeightOneSpectrum (𝓞 K)} (σ : L ≃ₐ[K] L)
@@ -96,6 +100,7 @@ theorem valued_localProduct_smul {v : HeightOneSpectrum (𝓞 K)} (σ : L ≃ₐ
   rw [localProduct_smul_apply]
   exact valued_adicCompletionCongr _ _ _ _ _
 
+omit [NumberField K] in
 /-- The components of a unit of `∏_{w ∣ v} L_w` have nonzero valuation. -/
 theorem valued_units_ne_zero {v : HeightOneSpectrum (𝓞 K)} (u : (LocalProduct K L v)ˣ)
     (w : placesOver K L v) : (Valued.v ((u : LocalProduct K L v) w) : ℤᵐ⁰) ≠ 0 := by
@@ -106,6 +111,7 @@ theorem valued_units_ne_zero {v : HeightOneSpectrum (𝓞 K)} (u : (LocalProduct
   simp only [map_mul, map_one, h, zero_mul] at this
   exact zero_ne_one this
 
+omit [NumberField K] in
 /-- An integral unit has valuation one at every place. -/
 theorem valued_eq_one_of_mem_localProductIntegerUnits {v : HeightOneSpectrum (𝓞 K)}
     {u : (LocalProduct K L v)ˣ} (hu : u ∈ localProductIntegerUnits K L v)
@@ -123,6 +129,7 @@ theorem valued_eq_one_of_mem_localProductIntegerUnits {v : HeightOneSpectrum (�
     _ = _ := mul_one _
 
 
+omit [NumberField K] in
 /-- A unit of `∏_{w ∣ v} L_w` all of whose components have valuation one is an integral
 unit. -/
 theorem mem_localProductIntegerUnits_of_valued_eq_one {v : HeightOneSpectrum (𝓞 K)}
@@ -217,6 +224,7 @@ theorem exists_integral_trivialisation (v : HeightOneSpectrum (𝓞 K))
 
 /-! ## Almost every place is unramified -/
 
+omit [IsGalois K L] in
 /-- **All but finitely many finite places of `K` are unramified in `L`.**  A ramified prime
 divides the different ideal, and only finitely many primes divide a nonzero ideal. -/
 theorem eventually_ramificationIdx_eq_one :

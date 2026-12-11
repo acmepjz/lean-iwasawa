@@ -55,9 +55,11 @@ applied to at `H.shift n`. -/
 noncomputable def YnInShift (n : ℕ) : Subgroup (H.shift n).GG :=
   ((H.shift n).YnIn 0).map (H.shift n).Xinf.subtype
 
+omit [NumberField K] in
 theorem YnInShift_le (n : ℕ) : H.YnInShift n ≤ (H.shift n).Xinf :=
   Subgroup.map_subtype_le _
 
+omit [NumberField K] in
 theorem subgroupOf_YnInShift (n : ℕ) :
     (H.YnInShift n).subgroupOf (H.shift n).Xinf = (H.shift n).YnIn 0 :=
   Subgroup.comap_map_eq_self_of_injective (Subgroup.subtype_injective _) _

@@ -88,6 +88,7 @@ theorem eq_of_apply_generator_eq (hg : ∀ x : G, x ∈ Subgroup.zpowers σ) {f 
   obtain ⟨n, rfl⟩ := (mem_powers_iff_mem_zpowers (x := σ) (y := g)).2 (hg g)
   rw [isMulCocycle₁_pow hf, isMulCocycle₁_pow hf', h]
 
+omit [Fintype G] in
 /-- `x ↦ (g • x / x)` is a multiplicative 1-cocycle. -/
 theorem isMulCocycle₁_smul_div (y : M) : IsMulCocycle₁ fun g : G ↦ g • y / y := by
   intro g h

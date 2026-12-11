@@ -105,6 +105,7 @@ def valHom : Additive Fˣ →+[G] PermLattice G Unit where
     simp only [PermLattice.eval_ofFun, PermLattice.eval_add]
     exact congrArg Multiplicative.toAdd (map_mul valZ u.toMul u'.toMul)
 
+omit [Fintype G] in
 /-- **The short exact sequence `0 → 𝒪ˣ → Fˣ → ℤ → 0`** given by the valuation. -/
 theorem isShortExact_valHom (hπ : ∃ π : F, (Valued.v π : ℤᵐ⁰) = exp (-1 : ℤ)) :
     CyclicTate.IsShortExact (unitsInclusion hcompat) (valHom hG) where

@@ -61,6 +61,7 @@ variable (H : MvZpExtension p ι K Kinf)
 noncomputable def Ln'In (n : ℕ) : IntermediateField Kinf ↥H.Linf :=
   IntermediateField.restrict (H.Ln'_le_Linf n)
 
+omit [NumberField K] in
 /-- Membership in `MvZpExtension.Ln'In` is membership in `MvZpExtension.Ln'`. -/
 theorem mem_Ln'In (n : ℕ) (x : ↥H.Linf) :
     x ∈ H.Ln'In n ↔ (x : SeparableClosure Kinf) ∈ H.Ln' n :=
@@ -96,6 +97,7 @@ noncomputable def xinfContinuousMulEquivInvLimit :
 
 /-! ### `X∞ ⊆ G` is all of `Gal(L∞/K∞)` -/
 
+omit [NumberField K] in
 /-- Every `K∞`-automorphism of `L∞` comes from `X∞ ⊆ G`.  The `K`-automorphism it produces is
 manufactured with `IntermediateField.restrictScalarsAutEquiv`. -/
 theorem xinfHom_surjective : Function.Surjective H.xinfHom := by
@@ -122,6 +124,7 @@ theorem xinfHom_surjective : Function.Surjective H.xinfHom := by
 noncomputable def xinfMulEquiv : H.Xinf ≃* Gal(↥H.Linf/Kinf) :=
   MulEquiv.ofBijective H.xinfHom ⟨H.xinfHom_injective, H.xinfHom_surjective⟩
 
+omit [NumberField K] in
 /-- `MvZpExtension.xinfMulEquiv` is `MvZpExtension.xinfHom`. -/
 @[simp]
 theorem xinfMulEquiv_apply (x : H.Xinf) : H.xinfMulEquiv x = H.xinfHom x := rfl

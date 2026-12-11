@@ -369,6 +369,7 @@ theorem smul_sPlace_inr {S : Set (HeightOneSpectrum (𝓞 K))} (σ : L ≃ₐ[K]
     (w : placesOverSet K L S) :
     (σ • (Sum.inr w : SPlace L (placesOverSet K L S))) = Sum.inr (σ • w) := rfl
 
+omit [NumberField K] in
 /-- **The normalised absolute values are Galois equivariant.**  This is what makes the
 logarithmic embedding a homomorphism of `Gal(L/K)`-modules. -/
 theorem sNorm_smul {S : Set (HeightOneSpectrum (𝓞 K))} (σ : L ≃ₐ[K] L)
@@ -377,11 +378,13 @@ theorem sNorm_smul {S : Set (HeightOneSpectrum (𝓞 K))} (σ : L ≃ₐ[K] L)
   | inl w => rw [smul_sPlace_inl, sNorm_inl, sNorm_inl, infinitePlace_smul, mult_smul]
   | inr w => rw [smul_sPlace_inr, sNorm_inr, sNorm_inr, coe_smul_placesOverSet, adicAbv_smul]
 
+omit [NumberField K] in
 /-- **The logarithmic embedding is `Gal(L/K)`-equivariant.** -/
 theorem sLog_smul {S : Set (HeightOneSpectrum (𝓞 K))} (σ : L ≃ₐ[K] L)
     (p : SPlace L (placesOverSet K L S)) (x : Lˣ) : sLog (σ • p) (σ • x) = sLog p x := by
   rw [sLog, sLog, coe_smul_units, sNorm_smul]
 
+omit [NumberField K] in
 /-- **The logarithmic embedding is `Gal(L/K)`-equivariant.** -/
 theorem sLogEmbedding_smul {S : Set (HeightOneSpectrum (𝓞 K))} (σ : L ≃ₐ[K] L)
     (p : SPlace L (placesOverSet K L S)) (x : Lˣ) :

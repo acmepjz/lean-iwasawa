@@ -91,6 +91,7 @@ theorem coe_inv_finiteIdeleEquivSemilocal (u : (FiniteAdeleRing (𝓞 L) L)ˣ)
       = ((u⁻¹ : (FiniteAdeleRing (𝓞 L) L)ˣ) : FiniteAdeleRing (𝓞 L) L)
           (w : HeightOneSpectrum (𝓞 L)) := rfl
 
+omit [NumberField K] in
 theorem mem_localProductIntegerUnits {v : HeightOneSpectrum (𝓞 K)}
     {x : (LocalProduct K L v)ˣ} :
     x ∈ localProductIntegerUnits K L v ↔

@@ -46,6 +46,7 @@ namespace NumberField
 
 variable (F L : Type*) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
 
+omit [NumberField F] [NumberField L] in
 /-- Every prime of `𝓞 F` lies under a prime of `𝓞 L` (universe-polymorphic restatement of
 `NumberField.exists_heightOneSpectrum_under_eq`). -/
 theorem exists_heightOneSpectrum_under_eq' (p : HeightOneSpectrum (𝓞 F)) :

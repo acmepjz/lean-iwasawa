@@ -64,6 +64,7 @@ def preim {b : B} (hb : p b = 0) : A := ((h.exact b).1 hb).choose
 omit [Fintype G] in
 @[simp] theorem i_preim {b : B} (hb : p b = 0) : i (h.preim hb) = b := ((h.exact b).1 hb).choose_spec
 
+omit [Fintype G] in
 theorem preim_eq {b : B} (hb : p b = 0) {a : A} (ha : i a = b) : h.preim hb = a :=
   h.inj (by rw [i_preim, ha])
 
@@ -73,6 +74,7 @@ theorem p_eq_zero_of_mem_range {a : A} : p (i a) = 0 := (h.exact _).2 ⟨a, rfl�
 
 /-! ### The connecting map `Ĥ⁰(C) → Ĥ¹(A)` -/
 
+omit [Fintype G] in
 theorem p_smul_sub_sec {c : C} (hc : σ • c = c) : p (σ • h.sec c - h.sec c) = 0 := by
   rw [map_sub, map_smul, h.p_sec, hc, sub_self]
 

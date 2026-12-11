@@ -62,6 +62,7 @@ theorem exists_GG_conjugating_places
   rw [IsScalarTower.algebraMap_apply K ↥H.KinfIn ↥(H.Linf.restrictScalars K)]
   exact h
 
+omit [NumberField K] in
 /-- Conjugate inertia subgroups have the same image modulo the commutator subgroup. -/
 theorem inertiaSubgroup_le_commutator_sup_of_conjugate
     {v w : AbsoluteValue ↥(H.Linf.restrictScalars K) ℝ}

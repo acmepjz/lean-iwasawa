@@ -77,6 +77,7 @@ theorem finite_basePrimesAbove_p :
   rw [Set.mem_ofPred_eq, Ideal.dvd_iff_le]
   exact (Ideal.span_singleton_le_iff_mem q.asIdeal).2 hq
 
+omit [NumberField K] in
 include H in
 private theorem inertiaSubgroup_eq_bot_of_archimedean_aux [Unique ι]
     (w : AbsoluteValue Kinf ℝ) (hw : ¬IsNonarchimedean w) :
@@ -94,12 +95,14 @@ private theorem inertiaSubgroup_eq_bot_of_archimedean_aux [Unique ι]
         (fun z : w.decompositionSubgroup K ↦ (z : Gal(Kinf / K))) h))
   exact MvZpExtension.inertiaSubgroup_eq_bot_of_finite H w
 
+omit [NumberField K] in
 /-- An archimedean place has trivial inertia in a `Z_p`-extension. -/
 theorem inertiaSubgroup_eq_bot_of_archimedean [Unique ι]
     (w : AbsoluteValue Kinf ℝ) (hw : ¬IsNonarchimedean w) :
     w.inertiaSubgroup K = (⊥ : Subgroup H.Γ) := by
   exact inertiaSubgroup_eq_bot_of_archimedean_aux H w hw
 
+omit [IsGalois K Kinf] in
 /-- Replace an equivalent lift by one lying literally over the canonical finite place. -/
 private theorem exists_equiv_lift_comp_eq
     (w : AbsoluteValue Kinf ℝ) (q : HeightOneSpectrum (𝓞 K))
@@ -204,6 +207,7 @@ structure RamifiedBasePlaceData (H : MvZpExtension p ι K Kinf) where
       (w.comp (algebraMap K Kinf).injective).IsEquiv
         (HeightOneSpectrum.adicAbv K q.1)
 
+omit [Finite ι] in
 include H in
 private theorem exists_ramifiedBasePlaceData_aux [Unique ι]
     (hS1 : ∀ w : AbsoluteValue Kinf ℝ,
@@ -322,6 +326,7 @@ private theorem exists_algEquiv_comp_isEquiv_of_comp_isEquiv
     funext x
     exact Real.rpow_inv_rpow (w.nonneg x) hc.ne'
 
+omit [Finite ι] [NumberField K] in
 /-- Equivalent restrictions to `K` are conjugate-equivalent over `K∞`. -/
 theorem exists_Γ_conjugating_of_comp_equiv
     {v w : AbsoluteValue Kinf ℝ}
@@ -330,6 +335,7 @@ theorem exists_Γ_conjugating_of_comp_equiv
     ∃ τ : H.Γ, (v.comp (f := τ) τ.injective).IsEquiv w := by
   exact exists_algEquiv_comp_isEquiv_of_comp_isEquiv h
 
+omit [NumberField K] in
 /-- Total inertia gives uniqueness of a lift as a place class. -/
 theorem isEquiv_of_inertia_eq_top_of_comp_isEquiv
     {n : ℕ} {v w : AbsoluteValue Kinf ℝ}
@@ -389,6 +395,7 @@ theorem exists_GG_conjugating_places_of_comp_equiv
   obtain ⟨τ, hτ⟩ := AbsoluteValue.exists_algEquiv_comp_eq_of_comp_eq hv'K.under_eq
   exact ⟨τ, (hv'v.comp τ.injective).symm.trans (hτ ▸ AbsoluteValue.IsEquiv.rfl)⟩
 
+omit [NumberField K] in
 /-- Inertia at conjugate-equivalent places is controlled modulo the commutator. -/
 theorem inertiaSubgroup_le_commutator_sup_of_conjugate_equiv
     {v w : AbsoluteValue ↥(H.Linf.restrictScalars K) ℝ}

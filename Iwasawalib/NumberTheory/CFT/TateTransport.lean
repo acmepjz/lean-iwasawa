@@ -106,6 +106,7 @@ theorem kerNorm_eq_of_groupEquiv (e : G ≃* G') (he : ∀ (g : G) (x : M), e g 
   simp only [mem_kerNorm]
   rw [normHom_eq_of_groupEquiv e he x]
 
+omit [Fintype G] [Fintype G'] in
 /-- The two invariant subgroups coincide. -/
 theorem kerSub_eq_of_groupEquiv (e : G ≃* G') (he : ∀ (g : G) (x : M), e g • x = g • x) (σ : G) :
     kerSub G M σ = kerSub G' M (e σ) := by
@@ -113,6 +114,7 @@ theorem kerSub_eq_of_groupEquiv (e : G ≃* G') (he : ∀ (g : G) (x : M), e g �
   simp only [mem_kerSub]
   rw [he σ x]
 
+omit [Fintype G] [Fintype G'] in
 /-- The two coboundary subgroups coincide. -/
 theorem rangeSub_eq_of_groupEquiv (e : G ≃* G') (he : ∀ (g : G) (x : M), e g • x = g • x)
     (σ : G) : rangeSub G M σ = rangeSub G' M (e σ) := by

@@ -116,6 +116,7 @@ namespace MvZpExtension
 
 variable (H : MvZpExtension p ι K Kinf)
 
+omit [NumberField K] in
 /-- A ramified place and finiteness of the unramified layers make `Lₙ` and `K∞` linearly
 disjoint over `Kₙ` above some layer. -/
 theorem exists_eventually_linearDisjoint_Ln_Kinf_of_ramified_of_finite [Unique ι]

@@ -71,6 +71,7 @@ theorem eq_of_forall_sub_mem {u v : A} (h : ∀ U : OpenAddSubgroup A, u - v ∈
     ((isClosed_singleton (x := u - v)).isOpen_compl.mem_nhds (by simpa [eq_comm] using hne))
   exact hU (h U) rfl
 
+omit [Fact (Nat.Prime p)] [IsUniformAddGroup A] [CompactSpace A] [T2Space A] [TotallyDisconnectedSpace A] in
 /-- If `p ^ n` divides `k` with `n` large, then `k • x` lies in a prescribed open subgroup,
 uniformly in `x`. -/
 theorem exists_forall_zsmul_mem (hA : IsAddProP p A) (U : OpenAddSubgroup A) :
@@ -146,6 +147,7 @@ theorem tendsto_appr_smul (hA : IsAddProP p A) (a : ℤ_[p]) (x : A) :
 
 /-! ### Approximation by integers -/
 
+omit [Fact (Nat.Prime p)] in
 /-- The uniform key estimate: an integer divisible by a large power of `p` moves every element
 of `A` into a prescribed open subgroup. -/
 theorem tendsto_zsmul_zero_of_dvd (hA : IsAddProP p A) {f : ℕ → ℤ}
@@ -209,6 +211,7 @@ theorem padicSMul_zero_left (x : A) : padicSMul (0 : ℤ_[p]) x = 0 := by
 theorem padicSMul_one_left (x : A) : padicSMul (1 : ℤ_[p]) x = x := by
   simpa using padicSMul_intCast hA 1 x
 
+omit [IsUniformAddGroup A] [CompactSpace A] [T2Space A] [TotallyDisconnectedSpace A] hA in
 @[simp]
 theorem padicSMul_zero_right (a : ℤ_[p]) : padicSMul a (0 : A) = 0 := by
   simp [padicSMul]
@@ -263,7 +266,7 @@ pro-`p` predicate and no such construction. -/
   smul := padicSMul
   one_smul := padicSMul_one_left hA
   mul_smul := padicSMul_mul_left hA
-  smul_zero := padicSMul_zero_right hA
+  smul_zero := padicSMul_zero_right
   smul_add := padicSMul_add_right hA
   add_smul := padicSMul_add_left hA
   zero_smul := padicSMul_zero_left hA
@@ -309,7 +312,7 @@ theorem exists_forall_sub_padicSMul_mem (U : OpenAddSubgroup A) :
 theorem continuous_padicSMul (a : ℤ_[p]) : Continuous (padicSMul a : A → A) := by
   let f : A →+ A :=
     { toFun := padicSMul a
-      map_zero' := padicSMul_zero_right hA a
+      map_zero' := padicSMul_zero_right a
       map_add' := padicSMul_add_right hA a }
   refine continuous_of_continuousAt_zero f ?_
   simp only [ContinuousAt, map_zero, f, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
@@ -349,7 +352,7 @@ theorem continuous_padicSMul_uncurry :
     have hc : Continuous (fun x : A ↦ padicSMul a₀ (x - x₀)) :=
       (continuous_padicSMul hA a₀).comp (continuous_sub_right x₀)
     refine (U.isOpen.preimage hc).mem_nhds ?_
-    simp [padicSMul_zero_right hA]
+    simp [padicSMul_zero_right]
   filter_upwards [Filter.prod_mem_prod hS hT] with q hq
   have h1 : padicSMul q.1 q.2 - padicSMul a₀ q.2 ∈ U := hN q.1 a₀ hq.1 q.2
   have h2 : padicSMul a₀ q.2 - padicSMul a₀ x₀ ∈ U := by

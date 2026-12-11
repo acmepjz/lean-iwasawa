@@ -191,12 +191,14 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 
 attribute [local instance] stabilizerCompletionMulSemiringAction Units.mulDistribMulActionRight
 
+omit [NumberField L] in
 omit [NumberField K] [IsGalois K L] [w.LiesOver v] in
 /-- The identification `L_w ≃+* ℂ` at a complex place is an isometry. -/
 theorem isometry_ringEquivComplexOfIsComplex (hw : w.IsComplex) :
     Isometry (Completion.ringEquivComplexOfIsComplex hw) :=
   Completion.isometry_extensionEmbedding w
 
+omit [NumberField L] in
 omit [NumberField K] [IsGalois K L] [w.LiesOver v] in
 /-- Its inverse is an isometry too, so `L_w ≃+* ℂ` is a homeomorphism. -/
 theorem isometry_ringEquivComplexOfIsComplex_symm (hw : w.IsComplex) :
@@ -262,6 +264,7 @@ theorem herbrand_completion_units_eq_one_of_isReal
 
 /-! ### The archimedean local norm index -/
 
+omit [NumberField L] in
 omit [NumberField K] [IsGalois K L] [w.LiesOver v] in
 /-- **`Ĥ¹(D_w, L_wˣ) = 0` at every infinite place**: Hilbert 90 for the faithful action of the
 decomposition group on `L_w`.  No hypothesis on the ramification. -/
@@ -273,6 +276,7 @@ theorem subsingleton_tateH1_completion_units
       (Additive (w.Completion)ˣ) σ) :=
   LocalCFT.subsingleton_tateH1_units_of_faithful hσ (stabilizer_smul_injective w)
 
+omit [NumberField L] in
 omit [NumberField K] [IsGalois K L] [w.LiesOver v] in
 /-- `#Ĥ¹(D_w, L_wˣ) = 1` at every infinite place. -/
 theorem card_tateH1_completion_units

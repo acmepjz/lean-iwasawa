@@ -345,6 +345,7 @@ theorem apply_lsmul (hd : IsUnifTopNilpotent d) (hdc : Continuous d) (f : ℤ_[p
 /-- **Blueprint node `profinite-Gamma-module-is-Lambda-module`, analytic core.**  A profinite
 `ℤ_p`-module `Z` with a continuous, uniformly topologically nilpotent `ℤ_p`-linear operator
 `d` is a `Λ = ℤ_p⟦X⟧`-module, with `X` acting as `d`. -/
+@[instance_reducible]
 noncomputable def lambdaModule (hd : IsUnifTopNilpotent d) (hdc : Continuous d) :
     Module ℤ_[p]⟦X⟧ Z where
   smul := lsmul d

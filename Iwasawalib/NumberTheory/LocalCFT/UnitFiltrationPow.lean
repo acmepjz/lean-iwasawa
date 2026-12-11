@@ -449,7 +449,6 @@ theorem isPowData_prime {p m e : ℕ} (hp : p.Prime) (hm : 1 ≤ m)
       (le_of_eq hpv) ?_ ?_
     · rw [← exp_add, ← exp_add, exp_le_exp]
       have hk1 : 1 ≤ k := le_trans hm hk
-      push_cast
       omega
     · rw [← exp_nsmul, exp_le_exp, nsmul_eq_mul]
       have hkq : e + 1 ≤ k * (p - 1) := le_trans hme (Nat.mul_le_mul_right _ hk)
@@ -460,7 +459,6 @@ theorem isPowData_prime {p m e : ℕ} (hp : p.Prime) (hm : 1 ≤ m)
       have h1 : ((e : ℤ) + 1) + (k : ℤ) ≤ ((k : ℤ) * (p : ℤ)) := by
         have h2 : e + 1 + k ≤ k * p := by omega
         exact_mod_cast h2
-      push_cast
       nlinarith [h1]
 
 /-- **An exponent of valuation one acts bijectively on every step of the unit filtration.**

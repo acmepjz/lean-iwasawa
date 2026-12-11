@@ -266,7 +266,6 @@ theorem valued_natCast_eq_of_factorization (hp : p.Prime) (he : 1 ≤ e)
   rw [map_mul, map_pow, hpv, valued_natCast_eq_one_of_coprime he hpv hs, mul_one, ← exp_nsmul]
   congr 1
   rw [nsmul_eq_mul]
-  push_cast
   ring
 
 /-- **`[F^× : (F^×)^n] = n · #μ_n(F) · q^{a e}`.**  The complete local power index in mixed

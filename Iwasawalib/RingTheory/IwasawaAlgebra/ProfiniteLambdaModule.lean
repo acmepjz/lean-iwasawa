@@ -213,7 +213,7 @@ theorem continuous_lsmul_left (hd : IsUnifTopNilpotent d) (z : Z) :
   have hW0 : (0 : ℤ_[p]⟦X⟧) ∈ W := by
     simp only [hW, Set.mem_iInter, Set.mem_preimage, Set.mem_ofPred_eq]
     intro i _
-    simpa using V.zero_mem
+    simp
   rw [Filter.mem_map]
   refine Filter.mem_of_superset (hWopen.mem_nhds hW0) fun f hf ↦ ?_
   show lsmul d f z ∈ U
@@ -249,7 +249,7 @@ theorem continuous_lsmul_right (hd : IsUnifTopNilpotent d) (hdc : Continuous d)
   have hW0 : (0 : Z) ∈ W := by
     simp only [hW, Set.mem_iInter, Set.mem_preimage, SetLike.mem_coe]
     intro i _
-    simpa using V.zero_mem
+    simp
   rw [Filter.mem_map]
   refine Filter.mem_of_superset (hWopen.mem_nhds hW0) fun w hw ↦ ?_
   show lsmul d f w ∈ U
@@ -386,7 +386,7 @@ theorem exists_nhds_zero_lsmul_mem (hd : IsUnifTopNilpotent d) (V : Submodule �
   have hW0 : (0 : ℤ_[p]⟦X⟧) ∈ W := by
     simp only [hWdef, Set.mem_iInter, Set.mem_preimage, SetLike.mem_coe]
     intro i _
-    simpa using Submodule.zero_mem _
+    simp
   refine ⟨W, hWopen.mem_nhds hW0, fun f hf z ↦ ?_⟩
   refine mem_of_hasSum_mem V hVclosed (hasSum_lsmul hd f z) fun i ↦ ?_
   by_cases hi : i < N
@@ -410,7 +410,7 @@ theorem continuous_lsmul_uncurry (hd : IsUnifTopNilpotent d) (hdc : Continuous d
     have hc : Continuous fun f : ℤ_[p]⟦X⟧ ↦ f - f₀ := continuous_id.sub continuous_const
     simpa using hc.continuousAt.preimage_mem_nhds (by simpa using hW)
   have hT : {w : Z | lsmul d f₀ w - lsmul d f₀ w₀ ∈ V} ∈ 𝓝 w₀ := by
-    refine IsOpen.mem_nhds (hVopen.preimage ?_) (by simpa using V.zero_mem)
+    refine IsOpen.mem_nhds (hVopen.preimage ?_) (by simp)
     exact (continuous_lsmul_right hd hdc f₀).sub continuous_const
   refine Filter.mem_of_superset (prod_mem_nhds hS hT) ?_
   rintro ⟨f, w⟩ ⟨hf, hw⟩

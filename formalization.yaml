@@ -7,10 +7,12 @@ project:
     For an increasing tower of finite cyclic Galois extensions K_n/K of a
     number field with degrees p^n, the p-adic multiplicity of the class number
     of K_n equals mu*p^n + lambda*n + nu for all sufficiently large n, with
-    natural mu and lambda and integer nu. The compared statement uses only
-    Mathlib concepts. Its proof constructs the union as a Z_p-extension and
-    discharges the Hilbert class field inputs using the external Nyll class
-    field theory library. The library also contains the cyclotomic specialization.
+    natural mu and lambda and integer nu. The two compared statements use only
+    Mathlib concepts: one is the increasing cyclic-tower formulation, and one
+    is stated for the canonical layers of a Z_p-extension. The proofs construct
+    the union as a Z_p-extension, recover the layers, and discharge the Hilbert
+    class field inputs using the external Nyll class field theory library. The
+    library also contains the cyclotomic specialization.
     This formalizes a known theorem and makes no claim of a new mathematical result.
   authors:
     - "Jz Pan (acmepjz / acme_pjz)"
@@ -56,12 +58,18 @@ classification:
 status:
   scope: >-
     The nested IwasawalibCFT package proves the growth theorem for increasing
-    cyclic Galois towers with layer degrees p^n using only Mathlib concepts
-    in its statement. Comparator checks this single endpoint. Its one
-    deliberate Challenge hole is a specification, not an unresolved proof.
-    The structure-based theorem and cyclotomic corollary remain library results.
+    cyclic Galois towers with layer degrees p^n, and for the canonical layers
+    of a Z_p-extension, using only Mathlib concepts in its statements.
+    Comparator checks these two endpoints. Their two deliberate Challenge
+    holes are specifications, not unresolved proofs. The structure-based
+    theorem and cyclotomic corollary remain library results.
   main_results:
     - declaration: "NumberField.multiplicity_classNumber_eq_of_finrank_eq_pow"
+      file: "IwasawalibCFT/IwasawalibCFT/MathlibIwasawa.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "IwasawalibCFT/comparator.json"
+    - declaration: "IwasawaChallenge.ZpExtension.multiplicity_classNumber_layer_eq"
       file: "IwasawalibCFT/IwasawalibCFT/MathlibIwasawa.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -170,7 +178,12 @@ fidelity:
     acmepjz/lean-iwasawa revision aef1a74ec13d5a5684367e9c43668fae276c7cd9,
     including its explicit NumberField instances on the layers. The proof
     constructs the union rather than assuming the ambient field is algebraic
-    or Galois. Comparator does not itself certify correspondence to literature.
+    or Galois. The second Mathlib-only endpoint packages the classical
+    Z_p-extension formulation: it defines ZpExtension by a topological group
+    isomorphism Gal(L/K) ≃ₜ* Multiplicative ℤ_[p], constructs the layers as
+    fixed fields of reduction modulo p^n, and states the same growth formula.
+    Its proof identifies those layers with the layers of an MvZpExtension.
+    Comparator does not itself certify correspondence to literature.
 review:
   status: "agent-reviewed"
   notes: >-
@@ -198,6 +211,10 @@ alignment:
   statements:
     - source: "Washington, Theorem 13.13; increasing cyclic Galois tower formulation"
       lean: "NumberField.multiplicity_classNumber_eq_of_finrank_eq_pow"
+      module: "IwasawalibCFT.MathlibIwasawa"
+      status: "proved"
+    - source: "Washington, Theorem 13.13; Iwasawa, Theorem 11; Z_p-extension formulation"
+      lean: "IwasawaChallenge.ZpExtension.multiplicity_classNumber_layer_eq"
       module: "IwasawalibCFT.MathlibIwasawa"
       status: "proved"
     - source: "Washington, Theorem 13.13; Iwasawa, Theorem 11"

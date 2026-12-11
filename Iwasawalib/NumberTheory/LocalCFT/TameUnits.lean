@@ -275,7 +275,7 @@ theorem isCompleteFiltration_shift [CompleteSpace F] (n : ℕ) :
         have hmem : ((f (j - n) : (integers (F := F))ˣ)) / (f ((j - n) + 1))
             ∈ unitFiltration (F := F) ((j - n) + n) := this
         rwa [show (j - n) + n = j by omega] at hmem
-      · push_neg at hj
+      · push Not at hj
         by_cases hj1 : n ≤ j + 1
         · rw [hgdef]
           simp only [if_pos hj, if_neg (Nat.not_lt.2 hj1),

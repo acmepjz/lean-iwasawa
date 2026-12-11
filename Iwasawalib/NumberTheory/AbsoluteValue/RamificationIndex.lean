@@ -517,7 +517,7 @@ theorem tower_top
     {v : AbsoluteValue F ℝ} (H : v.IsUnramifiedIn K M) :
     haveI := Algebra.IsAlgebraic.tower_top (K := K) (L := L) (A := M); v.IsUnramifiedIn L M := by
   simp only [IsUnramifiedIn] at H ⊢
-  peel H with w _ h
+  gconvert H with w _ h
   exact h.tower_top L
 
 theorem tower_bot
@@ -539,7 +539,7 @@ theorem trans
     {v : AbsoluteValue F ℝ} (H1 : v.IsUnramifiedIn K L) (H2 : v.IsUnramifiedIn L M) :
     haveI := Algebra.IsAlgebraic.trans K L M; v.IsUnramifiedIn K M := by
   simp only [IsUnramifiedIn] at H1 H2 ⊢
-  peel H2 with w _ h
+  gconvert H2 with w _ h
   exact (H1 _ (.tower_bot w (w.comp (algebraMap L M).injective) v)).trans h
 
 end IsUnramifiedIn

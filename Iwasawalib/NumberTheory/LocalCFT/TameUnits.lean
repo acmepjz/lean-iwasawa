@@ -162,7 +162,7 @@ theorem exists_smul_div_mem_succ_tame {p n : ℕ} (hn : 1 ≤ n)
         show σ • w i * (σ ^ (i + 1)) • u / (w i * (σ ^ i) • u)
             = (σ • w i / w i) * ((σ ^ (i + 1)) • u / (σ ^ i) • u) by
           simp [div_eq_mul_inv, mul_inv_rev, mul_comm, mul_left_comm, mul_assoc], ih]
-      simp [div_eq_mul_inv, mul_inv_rev, mul_comm, mul_left_comm, mul_assoc]
+      simp [div_eq_mul_inv, mul_left_comm, mul_assoc]
   set W : (integers (F := F))ˣ := (∏ i ∈ range (Nat.card G), w i)⁻¹ with hWdef
   have hWmem : W ∈ unitFiltration (F := F) n :=
     Subgroup.inv_mem _ (Subgroup.prod_mem _ fun i _ ↦ hwmem i)

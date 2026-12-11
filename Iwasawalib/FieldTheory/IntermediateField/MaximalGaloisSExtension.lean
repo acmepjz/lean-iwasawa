@@ -540,7 +540,7 @@ theorem isGalois_maximalGaloisSExtension_of_isGalois
   intro σ
   let σH := ((restrictScalars F H).map σ.toAlgHom).toSubfield.toIntermediateField
       fun (x : K) ↦ by
-    simp only [toSubfield_map, AlgHomClass.toRingHom_ofClass, restrictScalars_toSubfield,
+    simp only [toSubfield_map, restrictScalars_toSubfield,
       Subfield.mem_map, mem_toSubfield, RingHom.coe_coe]
     use algebraMap K L (σ.symm.restrictNormal K x), algebraMap_mem ..
     simp
@@ -626,7 +626,7 @@ theorem finrank_maximalGaloisSExtension_singleton_bot :
 theorem maximalGaloisSExtension_singleton_eq_bot_iff :
     maximalGaloisSExtension F K {p} = ⊥ ↔ ¬p ∣ Module.finrank F K := by
   simp [← finrank_eq_one_iff, finrank_maximalGaloisSExtension_singleton_bot, Module.finrank_pos.ne',
-    Nat.factorization_eq_zero_iff, ‹Fact p.Prime›.out, ‹Fact p.Prime›.out.ne_one]
+    ‹Fact p.Prime›.out, ‹Fact p.Prime›.out.ne_one]
 
 theorem not_dvd_finrank_maximalGaloisSExtension_singleton_top :
     ¬p ∣ Module.finrank (maximalGaloisSExtension F K {p}) K := by

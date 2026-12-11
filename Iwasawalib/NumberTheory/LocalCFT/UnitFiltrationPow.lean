@@ -347,7 +347,7 @@ theorem IsPowData.exists_pow_eq [CompleteSpace F] (hd : IsPowData F n m δ) {k :
     intro j
     have h1 := (hs j (u j) (hinv j).2).1
     rw [husucc, show u j / (u j * s j (u j)) = (s j (u j))⁻¹ by
-      simp [div_eq_mul_inv, mul_inv_rev, mul_comm, mul_left_comm, mul_assoc]]
+      simp [div_eq_mul_inv, mul_inv_rev, mul_comm]]
     exact unitFiltration_mem_of_le (by omega) (Subgroup.inv_mem _ h1)
   obtain ⟨y, hy⟩ := unitFiltration_complete u hstep
   have hyk : y ∈ unitFiltration (F := F) k := by
@@ -364,7 +364,7 @@ theorem IsPowData.exists_pow_eq [CompleteSpace F] (hd : IsPowData F n m δ) {k :
       rwa [inv_div] at this
     have h3 : w / y ^ n = (w / (u j) ^ n) * (u j / y) ^ n := by
       rw [div_pow]
-      simp [div_eq_mul_inv, mul_inv_rev, mul_comm, mul_left_comm, mul_assoc]
+      simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
     rw [h3]
     exact mul_mem h1 h2
   have := unitFiltration_separated hsep
@@ -455,7 +455,7 @@ theorem isPowData_prime {p m e : ℕ} (hp : p.Prime) (hm : 1 ≤ m)
       have hprod : k * (p - 1) + k = k * p := by
         cases p with
         | zero => omega
-        | succ q => simp [Nat.succ_sub_one, Nat.mul_succ]
+        | succ q => simp [Nat.mul_succ]
       have h1 : ((e : ℤ) + 1) + (k : ℤ) ≤ ((k : ℤ) * (p : ℤ)) := by
         have h2 : e + 1 + k ≤ k * p := by omega
         exact_mod_cast h2

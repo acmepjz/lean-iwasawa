@@ -346,7 +346,7 @@ theorem adic_eq_of_liesOver
     v.adic = w.adic := by
   have : v.comp (algebraMap ℚ K).injective = w.comp (algebraMap ℚ L).injective := by
     ext
-    simp [← LiesOver.under_eq w v, AbsoluteValue.under, ← IsScalarTower.algebraMap_apply ℚ K L]
+    simp [← LiesOver.under_eq w v, AbsoluteValue.under]
   simp only [adic]; congr!
 
 theorem adic_eq_of_equiv

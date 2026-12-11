@@ -185,8 +185,7 @@ def negOneIsoOfIsTrivial :
   TateCohomology.negOneIso M ≪≫
     (LinearEquiv.toModuleIso (Submodule.quotEquivOfEqBot _ (by
       ext m
-      simp [Submodule.submoduleOf, ← Module.End.one_eq_id,
-        Representation.Coinvariants.ker, Representation.isTrivial_apply]) ≪≫ₗ
+      simp [Submodule.submoduleOf, Representation.Coinvariants.ker, Representation.isTrivial_apply]) ≪≫ₗ
       LinearEquiv.ofEq _ _ (by ext m; simp [Representation.norm, Representation.isTrivial_apply])))
 
 variable {G : Type} [Group G] [Fintype G]

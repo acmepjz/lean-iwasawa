@@ -307,7 +307,7 @@ set_option backward.isDefEq.respectTransparency false in
   g := map₁.app M ≫ (ind₁'_iso_coind₁'.app M).inv
   zero := by
     ext
-    simp [map₁, ind₁'_iso_coind₁', Representation.map₁, funext_iff, ← Pi.zero_def]
+    simp [map₁, ind₁'_iso_coind₁', Representation.map₁, ← Pi.zero_def]
     exact (Representation.ind₁'_lequiv_coind₁' (R := R) (G := G) (V := M)).symm.toLinearMap.map_zero
 
 set_option backward.isDefEq.respectTransparency false in
@@ -341,11 +341,7 @@ lemma exact_periodSeq₁ : (periodSeq₁ M).Exact := by
   -- This step transfers our task to exactness in `ModuleCat R[G]`.
   simp only [M.periodSeq₁.rep_exact_iff, periodSeq₁_X₂, coind₁'_obj, periodSeq₁_X₃, ind₁'_obj,
     periodSeq₁_g, map₁, ind₁'_iso_coind₁', NatIso.ofComponents.app, hom_comp, hom_ofHom,
-    periodSeq₁_X₁, periodSeq₁_f, coind₁'_ι_app, IsConcreteLE.le_iff,
-    Representation.IntertwiningMap.mem_ker, Representation.IntertwiningMap.comp_apply,
-    Representation.IntertwiningMap.coe_mk, mkIso_inv_hom_apply _, Representation.Equiv.mk_symm,
-    Representation.Equiv.mk_apply, EmbeddingLike.map_eq_zero_iff,
-    Representation.IntertwiningMap.mem_range]
+    periodSeq₁_X₁, periodSeq₁_f, coind₁'_ι_app]
   intro w hw
   have hw' : Representation.map₁ (R := R) w = 0 := by
     apply (Representation.ind₁'_lequiv_coind₁' (R := R) (G := G) (V := M)).symm.injective
@@ -358,10 +354,7 @@ set_option backward.isDefEq.respectTransparency false in
 lemma exact_periodSeq₂ : (periodSeq₂ M).Exact := by
   simp only [M.periodSeq₂.rep_exact_iff, periodSeq₂_X₂, ind₁'_obj, periodSeq₂_X₃, periodSeq₂_g,
     periodSeq₂_X₁, coind₁'_obj, periodSeq₂_f, map₁, ind₁'_iso_coind₁', NatIso.ofComponents.app,
-    hom_comp, hom_ofHom, IsConcreteLE.le_iff, Representation.IntertwiningMap.mem_ker,
-    Representation.IntertwiningMap.mem_range, Representation.IntertwiningMap.comp_apply,
-    Representation.IntertwiningMap.coe_mk, mkIso_inv_hom_apply _, Representation.Equiv.mk_symm,
-    Representation.Equiv.mk_apply]
+    hom_comp, hom_ofHom]
   intro w hw_ker
   change w ∈ LinearMap.ker (Representation.ind₁'_π (R := R)) at hw_ker
   rw [← Representation.map₂_range] at hw_ker

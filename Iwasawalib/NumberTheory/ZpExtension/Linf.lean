@@ -194,7 +194,7 @@ theorem ker_toGamma : H.toGamma.ker = H.Xinf := by
   have h : H.toGamma.ker = (AlgEquiv.restrictNormalHom (F := K)
       (K₁ := ↥(H.Linf.restrictScalars K)) (↥H.KinfIn)).ker := by
     ext σ
-    simp [toGamma, MonoidHom.mem_ker, map_eq_one_iff _ (MulEquiv.injective _)]
+    simp [toGamma, MonoidHom.mem_ker]
   rw [h, IntermediateField.restrictNormalHom_ker]
   rfl
 

@@ -320,7 +320,7 @@ theorem continuous_padicSMul (a : ℤ_[p]) : Continuous (padicSMul a : A → A) 
   have hpre : IsOpen ((fun x : A ↦ ((a.appr N : ℤ)) • x) ⁻¹' (U : Set A)) :=
     U.isOpen.preimage (continuous_zsmul _)
   have h0 : (0 : A) ∈ (fun x : A ↦ ((a.appr N : ℤ)) • x) ⁻¹' (U : Set A) := by
-    simp [U.zero_mem]
+    simp
   refine Filter.mem_of_superset (hpre.mem_nhds h0) fun x hx ↦ hUW ?_
   have h1 := hN N le_rfl a x
   simpa using U.toAddSubgroup.add_mem h1 hx
@@ -349,7 +349,7 @@ theorem continuous_padicSMul_uncurry :
     have hc : Continuous (fun x : A ↦ padicSMul a₀ (x - x₀)) :=
       (continuous_padicSMul hA a₀).comp (continuous_sub_right x₀)
     refine (U.isOpen.preimage hc).mem_nhds ?_
-    simp [padicSMul_zero_right hA, U.zero_mem]
+    simp [padicSMul_zero_right hA]
   filter_upwards [Filter.prod_mem_prod hS hT] with q hq
   have h1 : padicSMul q.1 q.2 - padicSMul a₀ q.2 ∈ U := hN q.1 a₀ hq.1 q.2
   have h2 : padicSMul a₀ q.2 - padicSMul a₀ x₀ ∈ U := by

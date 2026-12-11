@@ -352,7 +352,7 @@ theorem isGalois_maximalExtensionUnramifiedOutside_of_isGalois
   intro σ
   let σH := ((restrictScalars F H).map σ.toAlgHom).toSubfield.toIntermediateField
       fun (x : K) ↦ by
-    simp only [toSubfield_map, AlgHomClass.toRingHom_ofClass, restrictScalars_toSubfield,
+    simp only [toSubfield_map, restrictScalars_toSubfield,
       Subfield.mem_map, mem_toSubfield, RingHom.coe_coe]
     use algebraMap K M (σ.symm.restrictNormal K x), _root_.algebraMap_mem ..
     simp

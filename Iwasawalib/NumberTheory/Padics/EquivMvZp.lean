@@ -125,7 +125,7 @@ theorem strictAnti_Γpow' [Nonempty ι] : StrictAnti H.Γpow' := by
   · exact this n' n h.symm h'.symm (h'.lt_or_gt.resolve_left h'')
   simp_rw [Γpow'] at h
   replace h := congr(AddSubgroup.toSubgroup.symm <|
-    ($h).map (MonoidHomClass.toMonoidHom H.continuousMulEquiv))
+    ($h).map (MonoidHom.ofClass H.continuousMulEquiv))
   repeat rw [Subgroup.map_comap_eq_self_of_surjective H.continuousMulEquiv.surjective] at h
   simp only [OrderIso.symm_apply_apply, Submodule.toAddSubgroup_inj] at h
   obtain ⟨i⟩ := ‹Nonempty ι›

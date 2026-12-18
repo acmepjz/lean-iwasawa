@@ -10,6 +10,7 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.Topology.Algebra.ClopenNhdofOne
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+public import Mathlib.Topology.Separation.Connected
 public import Iwasawalib.Topology.Algebra.OpenSubgroup
 
 @[expose] public section
@@ -152,8 +153,8 @@ theorem augmentation_apply (x : R⟦G⟧) :
     QuotientGroup.subsingleton_quotient_top
   induction y using MonoidAlgebra.induction_on with
   | of g => simp [Subsingleton.elim g 1]
-  | add x y hx hy => rw [map_add, hx, hy]; simp
-  | smul r x hx => rw [map_smul, hx]; simp
+  | add x y hx hy => rw [map_add, hx, hy]; rfl
+  | smul r x hx => rw [map_smul, hx]; rfl
 
 theorem augmentation_eq_augmentation_comp_proj (N : OpenNormalSubgroup G) :
     augmentation R G = (MonoidAlgebra.augmentation R _).comp (proj R G N) := by
@@ -192,7 +193,8 @@ theorem eq_lift_of_proj_comp_eq (g : S →ₐ[R] R⟦G⟧)
   Algebra.InverseLimit.eq_lift_of_proj_comp_eq _ g hg
 
 theorem ker_lift_eq_iInf :
-    RingHom.ker (lift R G f hf) = ⨅ N : OpenNormalSubgroup G, RingHom.ker (f N) :=
+    RingHom.ker (lift R G f hf : S →+* R⟦G⟧) =
+      ⨅ N : OpenNormalSubgroup G, RingHom.ker (f N : S →+* R[G ⧸ N.toSubgroup]) :=
   Algebra.InverseLimit.ker_lift_eq_iInf ..
 
 end lift
@@ -227,8 +229,9 @@ theorem augmentation_surjective : Function.Surjective (augmentation R G) :=
   (MonoidAlgebra.augmentation_surjective R _).comp (proj_surjective R G ⊤)
 
 theorem ker_ofMonoidAlgebra_eq_iInf :
-    RingHom.ker (ofMonoidAlgebra R G) = ⨅ N : OpenNormalSubgroup G,
-      RingHom.ker (MonoidAlgebra.mapDomainAlgHom R R (QuotientGroup.mk' N.toSubgroup)) :=
+    RingHom.ker (ofMonoidAlgebra R G : R[G] →+* R⟦G⟧) = ⨅ N : OpenNormalSubgroup G,
+      RingHom.ker (MonoidAlgebra.mapDomainAlgHom R R (QuotientGroup.mk' N.toSubgroup) :
+        R[G] →+* R[G ⧸ N.toSubgroup]) :=
   ker_lift_eq_iInf ..
 
 /-- If `G` is a profinite group (i.e. it is `CompactSpace` and `TotallyDisconnectedSpace`),
@@ -483,7 +486,8 @@ then `CompleteGroupAlgebra.InverseLimit` is the inverse limit of `R[G/N_i]`. -/
 abbrev InverseLimit := Algebra.InverseLimit
   fun (i i' : I) (hle : i ≤ i') ↦ MonoidAlgebra.mapDomainAlgHom R R
     (QuotientGroup.map (N i').toSubgroup (N i).toSubgroup (MonoidHom.id G)
-      (hN.antitone hle))
+      (show (N i').toSubgroup ≤ Subgroup.comap (MonoidHom.id G) (N i).toSubgroup from
+        fun _ hx ↦ hN.antitone hle hx))
 
 /-- If `{ N_i }` is a family of open normal subgroups forming a neighborhood basis of `1`,
 then there is a map from `R⟦G⟧` to the inverse limit of `R[G/N_i]`. -/

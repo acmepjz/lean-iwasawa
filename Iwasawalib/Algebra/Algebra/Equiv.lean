@@ -65,20 +65,20 @@ noncomputable def autCongrOfSurjective : (E ≃ₐ[F] E) ≃* N ≃ₐ[M] N wher
   toFun t :=
     letI s := g.symm.trans (t.toRingEquiv.trans g)
     { s with
-      commutes' x := by
-        obtain ⟨y, rfl⟩ := hsurj x
+      map_smul' r x := by
+        obtain ⟨y, rfl⟩ := hsurj r
         replace hcomp := congr($hcomp y)
         simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply] at hcomp
-        simp [s, hcomp]
+        simp [s, Algebra.smul_def, hcomp]
     }
   invFun t :=
     letI s := g.trans (t.toRingEquiv.trans g.symm)
     { s with
-      commutes' x := by
-        replace hcomp := congr($hcomp x)
+      map_smul' r x := by
+        replace hcomp := congr($hcomp r)
         simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply] at hcomp
         apply_fun _ using g.injective
-        simp [s, ← hcomp]
+        simp [s, Algebra.smul_def, ← hcomp]
     }
   left_inv t := by ext; simp
   right_inv t := by ext; simp

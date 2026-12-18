@@ -114,9 +114,10 @@ theorem eq_lift_of_proj_comp_eq (g : B →ₐ[R] InverseLimit f)
   ext x i : 3
   simpa using congr($(hg i) x)
 
-theorem ker_lift_eq_iInf : RingHom.ker (lift f φ hφ) = ⨅ i : I, RingHom.ker (φ i) := by
+theorem ker_lift_eq_iInf :
+    RingHom.ker (lift f φ hφ : B →+* InverseLimit f) = ⨅ i : I, RingHom.ker (φ i : B →+* A i) := by
   ext x
-  simp only [RingHom.mem_ker, Ideal.mem_iInf]
+  simp only [RingHom.mem_ker, Ideal.mem_iInf, RingHom.coe_coe]
   refine ⟨fun h i ↦ ?_, fun h ↦ ?_⟩
   · -- congr() macro does not work in this case
     rw [← lift_apply_coe (hφ := hφ), h, ZeroMemClass.coe_zero, Pi.zero_apply]
